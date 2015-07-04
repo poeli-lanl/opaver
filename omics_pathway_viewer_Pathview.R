@@ -1,9 +1,57 @@
-dir <- getwd()
+#!/usr/bin/env Rscript
+
+## Collect arguments
+args <- commandArgs(TRUE)
+ 
+## Default setting when no arguments passed
+if(length(args) < 1) {
+  args <- c("--help")
+}
+ 
+## Help section
+if("--help" %in% args) {
+  cat("
+      omics_pathway_viewer_Pathview.R
+ 
+      Arguments:
+      --pwy=<PATH>     - path of exp_pathway.txt
+      --exp=<PATH>     - path of exp_gene.txt
+      --outdir=<DIR>   - output directory
+      --help           - print this help
+ 
+      Example:
+	  ./omics_pathway_viewer_Pathview.R --pwy=exp_pathway.txt --exp=exp_gene.txt --outdir=output\n\n
+")
+	q(save="no")
+}
+
+## Parse arguments (we expect the form --arg=value)
+parseArgs <- function(x) strsplit(sub("^--", "", x), "=")
+argsDF <- as.data.frame(do.call("rbind", parseArgs(args)))
+argsL <- as.list(as.character(argsDF$V2))
+names(argsL) <- argsDF$V1
+
+## pwy
+if(is.null(args$pwy)) {
+	pwyFile <- "exp_pathway.txt";
+}
+ 
+## exp 
+if(is.null(args$exp)) {
+	expFile <- "exp_gene.txt";
+}
+
+## outdir
+if(is.null(args$outdir)) {
+	dir <- getwd()
+}
+
 setwd(dir)
+
 library(pathview) 
 options(bitmapType="cairo")
-pathway<-read.table(file="exp_pathway.txt",sep="\t",colClasses="character",quote="") 
-exp_matrix_table<-read.table(file="exp_gene.txt",sep="\t",header=TRUE)
+pathway<-read.table(file=pwyFile, sep="\t", colClasses="character", quote="") 
+exp_matrix_table<-read.table(file=expFile, sep="\t", header=TRUE)
 #only keep sample log FC columns
 exp_matrix <- as.matrix(exp_matrix_table[,4:length(exp_matrix_table[1,])])
 #exp_matrix[,1] <- log2(exp_matrix[,1])
