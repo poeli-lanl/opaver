@@ -20,8 +20,8 @@ if("--help" %in% args) {
       --help           - print this help
  
       Example:
-	  ./omics_pathway_viewer_Pathview.R --pwy=exp_pathway.txt --exp=exp_gene.txt --outdir=output\n\n
-")
+	  ./omics_pathway_viewer_Pathview.R --pwy=exp_pathway.txt --exp=exp_gene.txt --outdir=output\n\n")
+
 	q(save="no")
 }
 
@@ -31,20 +31,28 @@ argsDF <- as.data.frame(do.call("rbind", parseArgs(args)))
 argsL <- as.list(as.character(argsDF$V2))
 names(argsL) <- argsDF$V1
 
+pwyFile <- argsL$pwy
+expFile <- argsL$exp
+dir     <- argsL$outdir
+
 ## pwy
-if(is.null(args$pwy)) {
+if(is.null(argsL$pwy)) {
 	pwyFile <- "exp_pathway.txt";
 }
  
 ## exp 
-if(is.null(args$exp)) {
+if(is.null(argsL$exp)) {
 	expFile <- "exp_gene.txt";
 }
 
 ## outdir
-if(is.null(args$outdir)) {
+if(is.null(argsL$outdir)) {
 	dir <- getwd()
 }
+
+print(pwyFile);
+print(expFile);
+print(dir);
 
 setwd(dir)
 
@@ -57,7 +65,7 @@ exp_matrix <- as.matrix(exp_matrix_table[,4:length(exp_matrix_table[1,])])
 #exp_matrix[,1] <- log2(exp_matrix[,1])
 
 #proxy settings
-#Sys.getenv(http_proxy="")
+Sys.setenv(http_proxy="")
 #Sys.getenv("https_proxy")
 
 #normalize by 3rd Quantile.

@@ -1,0 +1,3153 @@
+{
+   "K12845" : {
+      "name" : "SNU13, NHP2L",
+      "pathway" : "03008, 03040",
+      "definition" : "U4/U6 small nuclear ribonucleoprotein SNU13"
+   },
+   "K01698" : {
+      "name" : "hemB, ALAD",
+      "pathway" : "00860",
+      "definition" : "porphobilinogen synthase [EC:4.2.1.24]"
+   },
+   "K04508" : {
+      "name" : "TBL1",
+      "pathway" : "04310",
+      "definition" : "transducin (beta)-like 1"
+   },
+   "K00991" : {
+      "name" : "ispD",
+      "pathway" : "00900",
+      "definition" : "2-C-methyl-D-erythritol 4-phosphate cytidylyltransferase [EC:2.7.7.60]"
+   },
+   "K00764" : {
+      "name" : "purF, PPAT",
+      "pathway" : "00230, 00250",
+      "definition" : "amidophosphoribosyltransferase [EC:2.4.2.14]"
+   },
+   "K12489" : {
+      "name" : "ACAP",
+      "pathway" : "04144",
+      "definition" : "Arf-GAP with coiled-coil, ANK repeat and PH domain-containing protein"
+   },
+   "K00939" : {
+      "name" : "adk, AK",
+      "pathway" : "00230",
+      "definition" : "adenylate kinase [EC:2.7.4.3]"
+   },
+   "K08506" : {
+      "name" : "SYP7",
+      "pathway" : "04130",
+      "definition" : "syntaxin of plants SYP7"
+   },
+   "K04799" : {
+      "name" : "FEN1, RAD2",
+      "pathway" : "03030, 03410, 03450",
+      "definition" : "flap endonuclease-1 [EC:3.-.-.-]"
+   },
+   "K11126" : {
+      "name" : "TERT, EST2",
+      "pathway" : "05166",
+      "definition" : "telomerase reverse transcriptase [EC:2.7.7.49]"
+   },
+   "K02922" : {
+      "name" : "RP-L37e, RPL37",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L37e"
+   },
+   "K03104" : {
+      "name" : "SRP14",
+      "pathway" : "03060",
+      "definition" : "signal recognition particle subunit SRP14"
+   },
+   "K12446" : {
+      "name" : "E2.7.1.46",
+      "pathway" : "00520",
+      "definition" : "L-arabinokinase [EC:2.7.1.46]"
+   },
+   "K11089" : {
+      "name" : "TROVE2, SSA2",
+      "pathway" : "05322",
+      "definition" : "60 kDa SS-A/Ro ribonucleoprotein"
+   },
+   "K13094" : {
+      "name" : "RBM5_10",
+      "pathway" : "",
+      "definition" : "RNA-binding protein 5/10"
+   },
+   "K11275" : {
+      "name" : "H1_5",
+      "pathway" : "",
+      "definition" : "histone H1/5"
+   },
+   "K12822" : {
+      "name" : "RBM25, S164",
+      "pathway" : "03040",
+      "definition" : "RNA-binding protein 25"
+   },
+   "K06640" : {
+      "name" : "ATR",
+      "pathway" : "03460, 04110, 04115, 05166",
+      "definition" : "serine/threonine-protein kinase ATR [EC:2.7.11.1]"
+   },
+   "K03006" : {
+      "name" : "RPB1, POLR2A",
+      "pathway" : "00230, 00240, 03020, 05016, 05168, 05169",
+      "definition" : "DNA-directed RNA polymerase II subunit RPB1 [EC:2.7.7.6]"
+   },
+   "K00514" : {
+      "name" : "ZDS, crtQ",
+      "pathway" : "00906",
+      "definition" : "zeta-carotene desaturase [EC:1.3.5.6]"
+   },
+   "K10639" : {
+      "name" : "CCNB1IP1, HEI10",
+      "pathway" : "",
+      "definition" : "E3 ubiquitin-protein ligase CCNP1IP1 [EC:6.3.2.19]"
+   },
+   "K02910" : {
+      "name" : "RP-L31e, RPL31",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L31e"
+   },
+   "K01736" : {
+      "name" : "aroC",
+      "pathway" : "00400, 01230",
+      "definition" : "chorismate synthase [EC:4.2.3.5]"
+   },
+   "K00680" : {
+      "name" : "E2.3.1.-",
+      "pathway" : "00350, 00362, 00627, 00642, 00903"
+   },
+   "K02438" : {
+      "name" : "treX, glgX",
+      "pathway" : "00500",
+      "definition" : "glycogen operon protein [EC:3.2.1.-]"
+   },
+   "K03510" : {
+      "name" : "POLI",
+      "pathway" : "03460",
+      "definition" : "DNA polymerase iota [EC:2.7.7.7]"
+   },
+   "K08906" : {
+      "name" : "petJ",
+      "pathway" : "00195",
+      "definition" : "cytochrome c6"
+   },
+   "K02875" : {
+      "name" : "RP-L14e, RPL14",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L14e"
+   },
+   "K01487" : {
+      "name" : "E3.5.4.3, guaD",
+      "pathway" : "00230",
+      "definition" : "guanine deaminase [EC:3.5.4.3]"
+   },
+   "K00813" : {
+      "name" : "aspC",
+      "pathway" : "00250, 00270, 00330, 00350, 00360, 00400, 00401, 00950, 00960, 01210, 01230",
+      "definition" : "aspartate aminotransferase [EC:2.6.1.1]"
+   },
+   "K00507" : {
+      "name" : "SCD, desC",
+      "pathway" : "01040, 01212, 03320, 04152",
+      "definition" : "stearoyl-CoA desaturase (delta-9 desaturase) [EC:1.14.19.1]"
+   },
+   "K00297" : {
+      "name" : "metF, MTHFR",
+      "pathway" : "00670, 00720, 01200",
+      "definition" : "methylenetetrahydrofolate reductase (NADPH) [EC:1.5.1.20]"
+   },
+   "K12571" : {
+      "name" : "PAN2",
+      "pathway" : "03018",
+      "definition" : "PAB-dependent poly(A)-specific ribonuclease subunit 2 [EC:3.1.13.4]"
+   },
+   "K10391" : {
+      "name" : "TUBE",
+      "pathway" : "",
+      "definition" : "tubulin epsilon"
+   },
+   "K05528" : {
+      "name" : "OCH1",
+      "pathway" : "00513",
+      "definition" : "alpha 1,6-mannosyltransferase [EC:2.4.1.232]"
+   },
+   "K07007" : {
+      "name" : "K07007",
+      "pathway" : ""
+   },
+   "K10606" : {
+      "name" : "FANCL, PHF9",
+      "pathway" : "03460, 04120",
+      "definition" : "E3 ubiquitin-protein ligase FANCL [EC:6.3.2.19]"
+   },
+   "K02893" : {
+      "name" : "RP-L23Ae, RPL23A",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L23Ae"
+   },
+   "K14006" : {
+      "name" : "SEC23",
+      "pathway" : "04141",
+      "definition" : "protein transport protein SEC23"
+   },
+   "K00856" : {
+      "name" : "E2.7.1.20, ADK",
+      "pathway" : "00230",
+      "definition" : "adenosine kinase [EC:2.7.1.20]"
+   },
+   "K00789" : {
+      "name" : "metK",
+      "pathway" : "00270, 01230",
+      "definition" : "S-adenosylmethionine synthetase [EC:2.5.1.6]"
+   },
+   "K04532" : {
+      "name" : "APPBP1",
+      "pathway" : "05010",
+      "definition" : "amyloid beta precursor protein binding protein 1"
+   },
+   "K04487" : {
+      "name" : "iscS, NFS1",
+      "pathway" : "00730, 04122",
+      "definition" : "cysteine desulfurase [EC:2.8.1.7]"
+   },
+   "K02976" : {
+      "name" : "RP-S26e, RPS26",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S26e"
+   },
+   "K11662" : {
+      "name" : "ACTR6, ARP6",
+      "pathway" : "",
+      "definition" : "actin-related protein 6"
+   },
+   "K03439" : {
+      "name" : "trmB, METTL1",
+      "pathway" : "",
+      "definition" : "tRNA (guanine-N7-)-methyltransferase [EC:2.1.1.33]"
+   },
+   "K01530" : {
+      "name" : "E3.6.3.1",
+      "pathway" : "",
+      "definition" : "phospholipid-translocating ATPase [EC:3.6.3.1]"
+   },
+   "K00548" : {
+      "name" : "metH, MTR",
+      "pathway" : "00270, 00450, 00670, 01230",
+      "definition" : "5-methyltetrahydrofolate--homocysteine methyltransferase [EC:2.1.1.13]"
+   },
+   "K09838" : {
+      "name" : "ZEP, ABA1",
+      "pathway" : "00906",
+      "definition" : "zeaxanthin epoxidase [EC:1.14.13.90]"
+   },
+   "K02492" : {
+      "name" : "hemA",
+      "pathway" : "00860",
+      "definition" : "glutamyl-tRNA reductase [EC:1.2.1.70]"
+   },
+   "K02923" : {
+      "name" : "RP-L38e, RPL38",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L38e"
+   },
+   "K10742" : {
+      "name" : "DNA2",
+      "pathway" : "03030",
+      "definition" : "DNA replication ATP-dependent helicase Dna2 [EC:3.6.4.12]"
+   },
+   "K01082" : {
+      "name" : "E3.1.3.7, cysQ, MET22, BPNT1",
+      "pathway" : "00920",
+      "definition" : "3'(2'), 5'-bisphosphate nucleotidase [EC:3.1.3.7]"
+   },
+   "K13091" : {
+      "name" : "RBM39, RNPC2",
+      "pathway" : "",
+      "definition" : "RNA-binding protein 39"
+   },
+   "K03231" : {
+      "name" : "EEF1A",
+      "pathway" : "03013, 05134",
+      "definition" : "elongation factor 1-alpha"
+   },
+   "K00645" : {
+      "name" : "fabD",
+      "pathway" : "00061, 01212",
+      "definition" : "[acyl-carrier-protein] S-malonyltransferase [EC:2.3.1.39]"
+   },
+   "K09015" : {
+      "name" : "sufD",
+      "pathway" : "",
+      "definition" : "Fe-S cluster assembly protein SufD"
+   },
+   "K11262" : {
+      "name" : "ACAC",
+      "pathway" : "00061, 00254, 00620, 00640, 01212, 04152, 04910, 04922",
+      "definition" : "acetyl-CoA carboxylase / biotin carboxylase [EC:6.4.1.2 6.3.4.14]"
+   },
+   "K01648" : {
+      "name" : "ACLY",
+      "pathway" : "00020, 00720",
+      "definition" : "ATP citrate (pro-S)-lyase [EC:2.3.3.8]"
+   },
+   "K00616" : {
+      "name" : "E2.2.1.2, talA, talB",
+      "pathway" : "00030, 01200, 01230",
+      "definition" : "transaldolase [EC:2.2.1.2]"
+   },
+   "K01662" : {
+      "name" : "dxs",
+      "pathway" : "00730, 00900",
+      "definition" : "1-deoxy-D-xylulose-5-phosphate synthase [EC:2.2.1.7]"
+   },
+   "K00799" : {
+      "name" : "GST, gst",
+      "pathway" : "00480, 00980, 00982, 05204",
+      "definition" : "glutathione S-transferase [EC:2.5.1.18]"
+   },
+   "K00281" : {
+      "name" : "GLDC, gcvP",
+      "pathway" : "00260, 00630, 01200",
+      "definition" : "glycine dehydrogenase [EC:1.4.4.2]"
+   },
+   "K08794" : {
+      "name" : "CAMK1",
+      "pathway" : "04921",
+      "definition" : "calcium/calmodulin-dependent protein kinase I [EC:2.7.11.17]"
+   },
+   "K00108" : {
+      "name" : "betA, CHDH",
+      "pathway" : "00260",
+      "definition" : "choline dehydrogenase [EC:1.1.99.1]"
+   },
+   "K00549" : {
+      "name" : "metE",
+      "pathway" : "00270, 00450, 01230",
+      "definition" : "5-methyltetrahydropteroyltriglutamate--homocysteine methyltransferase [EC:2.1.1.14]"
+   },
+   "K06259" : {
+      "name" : "CD36",
+      "pathway" : "03320, 04145, 04152, 04512, 04640, 04920, 04975, 05144",
+      "definition" : "CD36 antigen"
+   },
+   "K03097" : {
+      "name" : "CSNK2A",
+      "pathway" : "03008, 04064, 04310, 04520, 04530, 04712, 05162, 05168, 05169",
+      "definition" : "casein kinase II subunit alpha [EC:2.7.11.1]"
+   },
+   "K04498" : {
+      "name" : "EP300, CREBBP, KAT3",
+      "pathway" : "04024, 04066, 04068, 04110, 04310, 04330, 04350, 04520, 04630, 04720, 04916, 04919, 04922, 05016, 05152, 05161, 05164, 05166, 05168, 05169, 05200, 05203, 05206, 05211, 05215",
+      "definition" : "E1A/CREB-binding protein [EC:2.3.1.48]"
+   },
+   "K02137" : {
+      "name" : "ATPeF0O, ATP5O, ATP5",
+      "pathway" : "00190, 05010, 05012, 05016",
+      "definition" : "F-type H+-transporting ATPase subunit O"
+   },
+   "K02134" : {
+      "name" : "ATPeF1D, ATP5D, ATP16",
+      "pathway" : "00190, 05010, 05012, 05016",
+      "definition" : "F-type H+-transporting ATPase subunit delta"
+   },
+   "K13917" : {
+      "name" : "RNGTT",
+      "pathway" : "03015",
+      "definition" : "mRNA-capping enzyme [EC:2.7.7.50 3.6.1.-]"
+   },
+   "K01783" : {
+      "name" : "rpe, RPE",
+      "pathway" : "00030, 00040, 00710, 01200, 01230",
+      "definition" : "ribulose-phosphate 3-epimerase [EC:5.1.3.1]"
+   },
+   "K00697" : {
+      "name" : "otsA",
+      "pathway" : "00500",
+      "definition" : "trehalose 6-phosphate synthase [EC:2.4.1.15]"
+   },
+   "K04856" : {
+      "name" : "CACNA1I",
+      "pathway" : "04010, 04020, 04713",
+      "definition" : "voltage-dependent calcium channel T type alpha-1I"
+   },
+   "K08911" : {
+      "name" : "LHCA5",
+      "pathway" : "00196",
+      "definition" : "light-harvesting complex I chlorophyll a/b binding protein 5"
+   },
+   "K00227" : {
+      "name" : "SC5DL, ERG3",
+      "pathway" : "00100",
+      "definition" : "lathosterol oxidase [EC:1.14.21.6]"
+   },
+   "K14442" : {
+      "name" : "DHX36, RHAU",
+      "pathway" : "03018",
+      "definition" : "ATP-dependent RNA helicase DHX36 [EC:3.6.4.13]"
+   },
+   "K01519" : {
+      "name" : "ITPA",
+      "pathway" : "00230, 00240, 00983",
+      "definition" : "inosine triphosphate pyrophosphatase [EC:3.6.1.19]"
+   },
+   "K03872" : {
+      "name" : "TCEB1",
+      "pathway" : "04066, 04120, 05200, 05211",
+      "definition" : "transcription elongation factor B, polypeptide 1"
+   },
+   "K12603" : {
+      "name" : "CNOT6, CCR4",
+      "pathway" : "03018",
+      "definition" : "CCR4-NOT transcription complex subunit 6 [EC:3.1.13.4]"
+   },
+   "K08292" : {
+      "name" : "EEF2K",
+      "pathway" : "04152, 04921",
+      "definition" : "elongation factor 2 kinase [EC:2.7.11.20]"
+   },
+   "K01739" : {
+      "name" : "metB",
+      "pathway" : "00270, 00450, 00920, 01230",
+      "definition" : "cystathionine gamma-synthase [EC:2.5.1.48]"
+   },
+   "K00765" : {
+      "name" : "hisG",
+      "pathway" : "00340, 01230",
+      "definition" : "ATP phosphoribosyltransferase [EC:2.4.2.17]"
+   },
+   "K00671" : {
+      "name" : "E2.3.1.97, NMT",
+      "pathway" : "",
+      "definition" : "glycylpeptide N-tetradecanoyltransferase [EC:2.3.1.97]"
+   },
+   "K01623" : {
+      "name" : "ALDO",
+      "pathway" : "00010, 00030, 00051, 00680, 00710, 01200, 01230",
+      "definition" : "fructose-bisphosphate aldolase, class I [EC:4.1.2.13]"
+   },
+   "K10411" : {
+      "name" : "DNAL1",
+      "pathway" : "05016",
+      "definition" : "dynein light chain 1, axonemal"
+   },
+   "K03454" : {
+      "name" : "SLC25A46",
+      "pathway" : "",
+      "definition" : "solute carrier family 25, member 46"
+   },
+   "K09013" : {
+      "name" : "sufC",
+      "pathway" : "",
+      "definition" : "Fe-S cluster assembly ATP-binding protein"
+   },
+   "K02942" : {
+      "name" : "RP-LP1, RPLP1",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein LP1"
+   },
+   "K13110" : {
+      "name" : "MFAP1",
+      "pathway" : "",
+      "definition" : "microfibrillar-associated protein 1"
+   },
+   "K03404" : {
+      "name" : "chlD, bchD",
+      "pathway" : "00860",
+      "definition" : "magnesium chelatase subunit D [EC:6.6.1.1]"
+   },
+   "K03118" : {
+      "name" : "tatC",
+      "pathway" : "03060, 03070",
+      "definition" : "sec-independent protein translocase protein TatC"
+   },
+   "K09520" : {
+      "name" : "DNAJB14",
+      "pathway" : "",
+      "definition" : "DnaJ homolog subfamily B member 14"
+   },
+   "K02993" : {
+      "name" : "RP-S7e, RPS7",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S7e"
+   },
+   "K00872" : {
+      "name" : "thrB1",
+      "pathway" : "00260, 01230",
+      "definition" : "homoserine kinase [EC:2.7.1.39]"
+   },
+   "K08242" : {
+      "name" : "E2.1.1.143",
+      "pathway" : "00100",
+      "definition" : "24-methylenesterol C-methyltransferase [EC:2.1.1.143]"
+   },
+   "K02989" : {
+      "name" : "RP-S5e, RPS5",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S5e"
+   },
+   "K03539" : {
+      "name" : "RPP1, RPP30",
+      "pathway" : "03008, 03013",
+      "definition" : "ribonuclease P/MRP protein subunit RPP1 [EC:3.1.26.5]"
+   },
+   "K02898" : {
+      "name" : "RP-L26e, RPL26",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L26e"
+   },
+   "K10765" : {
+      "name" : "ALKBH1",
+      "pathway" : "",
+      "definition" : "alkylated DNA repair protein alkB homolog 1 [EC:1.14.11.- 4.2.99.18]"
+   },
+   "K12657" : {
+      "name" : "ALDH18A1, P5CS",
+      "pathway" : "00330, 01230",
+      "definition" : "delta-1-pyrroline-5-carboxylate synthetase [EC:2.7.2.11 1.2.1.41]"
+   },
+   "K10771" : {
+      "name" : "APEX1",
+      "pathway" : "03410",
+      "definition" : "AP endonuclease 1 [EC:4.2.99.18]"
+   },
+   "K01431" : {
+      "name" : "UPB1",
+      "pathway" : "00240, 00410, 00770, 00983",
+      "definition" : "beta-ureidopropionase [EC:3.5.1.6]"
+   },
+   "K00600" : {
+      "name" : "glyA, SHMT",
+      "pathway" : "00260, 00460, 00630, 00670, 00680, 01200, 01230",
+      "definition" : "glycine hydroxymethyltransferase [EC:2.1.2.1]"
+   },
+   "K08681" : {
+      "name" : "pdxT, pdx2",
+      "pathway" : "00750",
+      "definition" : "5'-phosphate synthase pdxT subunit [EC:4.3.3.6]"
+   },
+   "K02947" : {
+      "name" : "RP-S10e, RPS10",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S10e"
+   },
+   "K03243" : {
+      "name" : "EIF5B",
+      "pathway" : "03013",
+      "definition" : "translation initiation factor 5B"
+   },
+   "K00273" : {
+      "name" : "DAO, aao",
+      "pathway" : "00260, 00311, 00330, 00472, 04146",
+      "definition" : "D-amino-acid oxidase [EC:1.4.3.3]"
+   },
+   "K10756" : {
+      "name" : "RFC3_5",
+      "pathway" : "03030, 03420, 03430",
+      "definition" : "replication factor C subunit 3/5"
+   },
+   "K02962" : {
+      "name" : "RP-S17e, RPS17",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S17e"
+   },
+   "K02894" : {
+      "name" : "RP-L23e, RPL23",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L23e"
+   },
+   "K02641" : {
+      "name" : "petH",
+      "pathway" : "00195",
+      "definition" : "ferredoxin--NADP+ reductase [EC:1.18.1.2]"
+   },
+   "K08907" : {
+      "name" : "LHCA1",
+      "pathway" : "00196",
+      "definition" : "light-harvesting complex I chlorophyll a/b binding protein 1"
+   },
+   "K13950" : {
+      "name" : "pabAB",
+      "pathway" : "00790",
+      "definition" : "para-aminobenzoate synthetase [EC:2.6.1.85]"
+   },
+   "K00058" : {
+      "name" : "serA, PHGDH",
+      "pathway" : "00260, 00680, 01200, 01230",
+      "definition" : "D-3-phosphoglycerate dehydrogenase [EC:1.1.1.95]"
+   },
+   "K00800" : {
+      "name" : "aroA",
+      "pathway" : "00400, 01230",
+      "definition" : "3-phosphoshikimate 1-carboxyvinyltransferase [EC:2.5.1.19]"
+   },
+   "K02969" : {
+      "name" : "RP-S20e, RPS20",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S20e"
+   },
+   "K02945" : {
+      "name" : "RP-S1, rpsA",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S1"
+   },
+   "K02519" : {
+      "name" : "infB, MTIF2",
+      "pathway" : "",
+      "definition" : "translation initiation factor IF-2"
+   },
+   "K10317" : {
+      "name" : "FBXO42",
+      "pathway" : "",
+      "definition" : "F-box protein 42"
+   },
+   "K01183" : {
+      "name" : "E3.2.1.14",
+      "pathway" : "00520",
+      "definition" : "chitinase [EC:3.2.1.14]"
+   },
+   "K12900" : {
+      "name" : "FUSIP1",
+      "pathway" : "03040",
+      "definition" : "FUS-interacting serine-arginine-rich protein 1"
+   },
+   "K13525" : {
+      "name" : "VCP, CDC48",
+      "pathway" : "04141, 05134",
+      "definition" : "transitional endoplasmic reticulum ATPase"
+   },
+   "K01493" : {
+      "name" : "comEB",
+      "pathway" : "00240",
+      "definition" : "dCMP deaminase [EC:3.5.4.12]"
+   },
+   "K02915" : {
+      "name" : "RP-L34e, RPL34",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L34e"
+   },
+   "K01529" : {
+      "pathway" : ""
+   },
+   "K03011" : {
+      "name" : "RPB3, POLR2C",
+      "pathway" : "00230, 00240, 03020, 05016, 05169",
+      "definition" : "DNA-directed RNA polymerase II subunit RPB3"
+   },
+   "K00827" : {
+      "name" : "AGXT2",
+      "pathway" : "00250, 00260",
+      "definition" : "alanine-glyoxylate transaminase / (R)-3-amino-2-methylpropionate-pyruvate transaminase [EC:2.6.1.44 2.6.1.40]"
+   },
+   "K01079" : {
+      "name" : "serB, PSPH",
+      "pathway" : "00260, 00680, 01200, 01230",
+      "definition" : "phosphoserine phosphatase [EC:3.1.3.3]"
+   },
+   "K09586" : {
+      "name" : "ERP29",
+      "pathway" : "04141",
+      "definition" : "endoplasmic reticulum protein 29"
+   },
+   "K00868" : {
+      "name" : "pdxK, pdxY",
+      "pathway" : "00750",
+      "definition" : "pyridoxine kinase [EC:2.7.1.35]"
+   },
+   "K07555" : {
+      "name" : "ATPeAF1, ATPAF1, ATP11",
+      "pathway" : "",
+      "definition" : "ATP synthase mitochondrial F1 complex assembly factor 1"
+   },
+   "K14455" : {
+      "name" : "GOT2",
+      "pathway" : "00250, 00270, 00330, 00350, 00360, 00400, 00710, 00950, 00960, 01200, 01210, 01230, 04975",
+      "definition" : "aspartate aminotransferase, mitochondrial [EC:2.6.1.1]"
+   },
+   "K09422" : {
+      "name" : "MYBP",
+      "pathway" : "",
+      "definition" : "myb proto-oncogene protein, plant"
+   },
+   "K03353" : {
+      "name" : "APC6, CDC16",
+      "pathway" : "04110, 04111, 04113, 04114, 04120, 04914, 05166",
+      "definition" : "anaphase-promoting complex subunit 6"
+   },
+   "K00700" : {
+      "name" : "glgB",
+      "pathway" : "00500",
+      "definition" : "1,4-alpha-glucan branching enzyme [EC:2.4.1.18]"
+   },
+   "K00620" : {
+      "name" : "argJ",
+      "pathway" : "00330, 01210, 01230",
+      "definition" : "glutamate N-acetyltransferase / amino-acid N-acetyltransferase [EC:2.3.1.35 2.3.1.1]"
+   },
+   "K06258" : {
+      "name" : "SV2",
+      "pathway" : "04512",
+      "definition" : "MFS transporter, VNT family, synaptic vesicle glycoprotein 2"
+   },
+   "K06127" : {
+      "name" : "COQ5",
+      "pathway" : "00130",
+      "definition" : "2-methoxy-6-polyprenyl-1,4-benzoquinol methylase [EC:2.1.1.201]"
+   },
+   "K01103" : {
+      "name" : "PFKFB3",
+      "pathway" : "00051, 04066, 04152",
+      "definition" : "6-phosphofructo-2-kinase / fructose-2,6-biphosphatase 3&#160; [EC:2.7.1.105 3.1.3.46]"
+   },
+   "K03937" : {
+      "name" : "NDUFS4",
+      "pathway" : "00190, 04932, 05010, 05012, 05016",
+      "definition" : "NADH dehydrogenase (ubiquinone) Fe-S protein 4"
+   },
+   "K02606" : {
+      "name" : "ORC4",
+      "pathway" : "04110, 04111, 04113",
+      "definition" : "origin recognition complex subunit 4"
+   },
+   "K01974" : {
+      "name" : "RTCA, rtcA",
+      "pathway" : "",
+      "definition" : "RNA 3'-terminal phosphate cyclase (ATP) [EC:6.5.1.4]"
+   },
+   "K00528" : {
+      "name" : "fpr",
+      "pathway" : "",
+      "definition" : "ferredoxin--NADP+ reductase [EC:1.18.1.2]"
+   },
+   "K01006" : {
+      "name" : "ppdK",
+      "pathway" : "00620, 00710, 00720, 01200",
+      "definition" : "pyruvate, orthophosphate dikinase [EC:2.7.9.1]"
+   },
+   "K07034" : {
+      "name" : "K07034",
+      "pathway" : ""
+   },
+   "K01265" : {
+      "name" : "map",
+      "pathway" : "",
+      "definition" : "methionyl aminopeptidase [EC:3.4.11.18]"
+   },
+   "K03217" : {
+      "name" : "yidC, spoIIIJ, OXA1",
+      "pathway" : "03060, 03070",
+      "definition" : "YidC/Oxa1 family membrane protein insertase"
+   },
+   "K01100" : {
+      "name" : "E3.1.3.37",
+      "pathway" : "00710, 01200",
+      "definition" : "sedoheptulose-bisphosphatase [EC:3.1.3.37]"
+   },
+   "K10900" : {
+      "name" : "WRN, RECQL2",
+      "pathway" : "",
+      "definition" : "werner syndrome ATP-dependent helicase [EC:3.6.4.12]"
+   },
+   "K13121" : {
+      "name" : "FRA10AC1",
+      "pathway" : "",
+      "definition" : "protein FRA10AC1"
+   },
+   "K11339" : {
+      "name" : "MORF4L1, MRG15, EAF3",
+      "pathway" : "",
+      "definition" : "mortality factor 4-like protein 1"
+   },
+   "K12417" : {
+      "name" : "ACOT11",
+      "pathway" : "",
+      "definition" : "acyl-CoA thioesteraes 11 [EC:3.1.2.-]"
+   },
+   "K01251" : {
+      "name" : "E3.3.1.1, ahcY",
+      "pathway" : "00270",
+      "definition" : "adenosylhomocysteinase [EC:3.3.1.1]"
+   },
+   "K03260" : {
+      "name" : "EIF4G",
+      "pathway" : "03013, 05416",
+      "definition" : "translation initiation factor 4G"
+   },
+   "K00930" : {
+      "name" : "argB",
+      "pathway" : "00330, 01210, 01230",
+      "definition" : "acetylglutamate kinase [EC:2.7.2.8]"
+   },
+   "K01191" : {
+      "name" : "E3.2.1.24",
+      "pathway" : "00511",
+      "definition" : "alpha-mannosidase [EC:3.2.1.24]"
+   },
+   "K09835" : {
+      "name" : "crtISO, crtH",
+      "pathway" : "00906",
+      "definition" : "prolycopene isomerase [EC:5.2.1.13]"
+   },
+   "K01899" : {
+      "name" : "LSC1",
+      "pathway" : "00020, 00640, 01200",
+      "definition" : "succinyl-CoA synthetase alpha subunit [EC:6.2.1.4 6.2.1.5]"
+   },
+   "K01874" : {
+      "name" : "MARS, metG",
+      "pathway" : "00450, 00970",
+      "definition" : "methionyl-tRNA synthetase [EC:6.1.1.10]"
+   },
+   "K01255" : {
+      "name" : "CARP, pepA",
+      "pathway" : "00480",
+      "definition" : "leucyl aminopeptidase [EC:3.4.11.1]"
+   },
+   "K01087" : {
+      "name" : "otsB",
+      "pathway" : "00500",
+      "definition" : "trehalose 6-phosphate phosphatase [EC:3.1.3.12]"
+   },
+   "K01738" : {
+      "name" : "cysK",
+      "pathway" : "00270, 00920, 01200, 01230",
+      "definition" : "cysteine synthase A [EC:2.5.1.47]"
+   },
+   "K01120" : {
+      "name" : "cpdP",
+      "pathway" : "00230",
+      "definition" : "3',5'-cyclic-nucleotide phosphodiesterase [EC:3.1.4.17]"
+   },
+   "K02183" : {
+      "name" : "CALM",
+      "pathway" : "04014, 04015, 04020, 04022, 04024, 04070, 04114, 04261, 04270, 04626, 04713, 04720, 04722, 04728, 04740, 04744, 04745, 04750, 04910, 04912, 04915, 04916, 04921, 04922, 04970, 04971, 05010, 05031, 05034, 05133, 05152, 05214",
+      "definition" : "calmodulin"
+   },
+   "K12319" : {
+      "name" : "GUCY1B",
+      "pathway" : "00230, 04022, 04270, 04540, 04611, 04713, 04730, 04921, 04970",
+      "definition" : "guanylate cyclase soluble subunit beta [EC:4.6.1.2]"
+   },
+   "K02881" : {
+      "name" : "RP-L18, MRPL18, rplR",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L18"
+   },
+   "K12883" : {
+      "name" : "NCBP2, CBP20",
+      "pathway" : "03013, 03015, 03040",
+      "definition" : "nuclear cap-binding protein subunit 2"
+   },
+   "K14297" : {
+      "name" : "NUP98, ADAR2, NUP116",
+      "pathway" : "03013, 05164",
+      "definition" : "nuclear pore complex protein Nup98-Nup96"
+   },
+   "K06174" : {
+      "name" : "ABCE1",
+      "pathway" : "",
+      "definition" : "ATP-binding cassette, sub-family E, member 1"
+   },
+   "K11253" : {
+      "name" : "H3",
+      "pathway" : "05034, 05202, 05322",
+      "definition" : "histone H3"
+   },
+   "K02692" : {
+      "name" : "psaD",
+      "pathway" : "00195",
+      "definition" : "photosystem I subunit II"
+   },
+   "K05656" : {
+      "name" : "ABCB9, TAPL",
+      "pathway" : "02010, 04142",
+      "definition" : "ATP-binding cassette, subfamily B (MDR/TAP), member 9"
+   },
+   "K02946" : {
+      "name" : "RP-S10, MRPS10, rpsJ",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S10"
+   },
+   "K05676" : {
+      "name" : "ABCD2, ALDL1",
+      "pathway" : "02010, 04146",
+      "definition" : "ATP-binding cassette, subfamily D (ALD), member 2"
+   },
+   "K02295" : {
+      "name" : "CRY",
+      "pathway" : "04710",
+      "definition" : "cryptochrome"
+   },
+   "K10409" : {
+      "name" : "DNAI1",
+      "pathway" : "05016",
+      "definition" : "dynein intermediate chain 1, axonemal"
+   },
+   "K00264" : {
+      "name" : "GLT1",
+      "pathway" : "00250, 00910, 01230",
+      "definition" : "glutamate synthase (NADPH/NADH) [EC:1.4.1.13 1.4.1.14]"
+   },
+   "K02880" : {
+      "name" : "RP-L17e, RPL17",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L17e"
+   },
+   "K03108" : {
+      "name" : "SRP72",
+      "pathway" : "03060",
+      "definition" : "signal recognition particle subunit SRP72"
+   },
+   "K14640" : {
+      "name" : "SLC20A, PIT",
+      "pathway" : "",
+      "definition" : "solute carrier family 20 (sodium-dependent phosphate transporter)"
+   },
+   "K02866" : {
+      "name" : "RP-L10e, RPL10",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L10e"
+   },
+   "K00323" : {
+      "name" : "NNT",
+      "pathway" : "00760",
+      "definition" : "NAD(P) transhydrogenase [EC:1.6.1.2]"
+   },
+   "K02889" : {
+      "name" : "RP-L21e, RPL21",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L21e"
+   },
+   "K01244" : {
+      "name" : "MTN",
+      "pathway" : "00270",
+      "definition" : "5'-methylthioadenosine nucleosidase [EC:3.2.2.16]"
+   },
+   "K01469" : {
+      "name" : "OPLAH, OXP1, oplAH",
+      "pathway" : "00480",
+      "definition" : "5-oxoprolinase (ATP-hydrolysing) [EC:3.5.2.9]"
+   },
+   "K04367" : {
+      "name" : "MOS",
+      "pathway" : "04010, 04114, 04810, 04914",
+      "definition" : "proto-oncogene serine/threonine-protein kinase mos [EC:2.7.11.1]"
+   },
+   "K04834" : {
+      "name" : "SCN2A",
+      "pathway" : "",
+      "definition" : "voltage-gated sodium channel type II alpha"
+   },
+   "K12898" : {
+      "name" : "HNRNPF_H",
+      "pathway" : "",
+      "definition" : "heterogeneous nuclear ribonucleoprotein F/H"
+   },
+   "K10899" : {
+      "name" : "RECQL",
+      "pathway" : "",
+      "definition" : "ATP-dependent DNA helicase Q1 [EC:3.6.4.12]"
+   },
+   "K10290" : {
+      "name" : "FBXO3",
+      "pathway" : "",
+      "definition" : "F-box protein 3"
+   },
+   "K01358" : {
+      "name" : "clpP, CLPP",
+      "pathway" : "04112",
+      "definition" : "ATP-dependent Clp protease, protease subunit [EC:3.4.21.92]"
+   },
+   "K02900" : {
+      "name" : "RP-L27Ae, RPL27A",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L27Ae"
+   },
+   "K02939" : {
+      "name" : "RP-L9, MRPL9, rplI",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L9"
+   },
+   "K01869" : {
+      "name" : "LARS, leuS",
+      "pathway" : "00970",
+      "definition" : "leucyl-tRNA synthetase [EC:6.1.1.4]"
+   },
+   "K08770" : {
+      "name" : "UBC",
+      "pathway" : "03320",
+      "definition" : "ubiquitin C"
+   },
+   "K02132" : {
+      "name" : "ATPeF1A, ATP5A1, ATP1",
+      "pathway" : "00190, 05010, 05012, 05016",
+      "definition" : "F-type H+-transporting ATPase subunit alpha"
+   },
+   "K10849" : {
+      "name" : "ERCC1",
+      "pathway" : "03420, 03460",
+      "definition" : "DNA excision repair protein ERCC-1"
+   },
+   "K01595" : {
+      "name" : "ppc",
+      "pathway" : "00620, 00680, 00710, 00720, 01200",
+      "definition" : "phosphoenolpyruvate carboxylase [EC:4.1.1.31]"
+   },
+   "K02918" : {
+      "name" : "RP-L35e, RPL35",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L35e"
+   },
+   "K01962" : {
+      "name" : "accA",
+      "pathway" : "00061, 00253, 00620, 00640, 00720, 01200, 01212",
+      "definition" : "acetyl-CoA carboxylase carboxyl transferase subunit alpha [EC:6.4.1.2]"
+   },
+   "K02355" : {
+      "name" : "fusA, GFM, EFG",
+      "pathway" : "",
+      "definition" : "elongation factor G"
+   },
+   "K13989" : {
+      "name" : "DERL2_3",
+      "pathway" : "04141",
+      "definition" : "Derlin-2/3"
+   },
+   "K00434" : {
+      "name" : "E1.11.1.11",
+      "pathway" : "00053, 00480",
+      "definition" : "L-ascorbate peroxidase [EC:1.11.1.11]"
+   },
+   "K02980" : {
+      "name" : "RP-S29e, RPS29",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S29e"
+   },
+   "K13049" : {
+      "name" : "PM20D1",
+      "pathway" : "",
+      "definition" : "carboxypeptidase PM20D1 [EC:3.4.17.-]"
+   },
+   "K00844" : {
+      "name" : "HK",
+      "pathway" : "00010, 00051, 00052, 00500, 00520, 00521, 00524, 01200, 04066, 04910, 04930, 04973, 05230",
+      "definition" : "hexokinase [EC:2.7.1.1]"
+   },
+   "K03283" : {
+      "name" : "HSPA1_8",
+      "pathway" : "03040, 04010, 04141, 04144, 04612, 04915, 05134, 05145, 05162, 05164, 05169",
+      "definition" : "heat shock 70kDa protein 1/8"
+   },
+   "K00020" : {
+      "name" : "E1.1.1.31, mmsB",
+      "pathway" : "00280",
+      "definition" : "3-hydroxyisobutyrate dehydrogenase [EC:1.1.1.31]"
+   },
+   "K01280" : {
+      "name" : "TPP2",
+      "pathway" : "",
+      "definition" : "tripeptidyl-peptidase II [EC:3.4.14.10]"
+   },
+   "K01638" : {
+      "name" : "E2.3.3.9, aceB, glcB",
+      "pathway" : "00620, 00630, 01200",
+      "definition" : "malate synthase [EC:2.3.3.9]"
+   },
+   "K00873" : {
+      "name" : "PK, pyk",
+      "pathway" : "00010, 00230, 00620, 01200, 01230, 04922, 04930, 05203, 05230",
+      "definition" : "pyruvate kinase [EC:2.7.1.40]"
+   },
+   "K01673" : {
+      "name" : "cynT, can",
+      "pathway" : "00910",
+      "definition" : "carbonic anhydrase [EC:4.2.1.1]"
+   },
+   "K06252" : {
+      "name" : "TN",
+      "pathway" : "04151, 04510, 04512, 05206",
+      "definition" : "tenascin"
+   },
+   "K00099" : {
+      "name" : "dxr",
+      "pathway" : "00900",
+      "definition" : "1-deoxy-D-xylulose-5-phosphate reductoisomerase [EC:1.1.1.267]"
+   },
+   "K00145" : {
+      "name" : "argC",
+      "pathway" : "00330, 01210, 01230",
+      "definition" : "N-acetyl-gamma-glutamyl-phosphate reductase [EC:1.2.1.38]"
+   },
+   "K02925" : {
+      "name" : "RP-L3e, RPL3",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L3e"
+   },
+   "K03500" : {
+      "name" : "rsmB, sun",
+      "pathway" : "",
+      "definition" : "16S rRNA (cytosine967-C5)-methyltransferase [EC:2.1.1.176]"
+   },
+   "K01090" : {
+      "name" : "E3.1.3.16",
+      "pathway" : "",
+      "definition" : "protein phosphatase [EC:3.1.3.16]"
+   },
+   "K13100" : {
+      "name" : "CWC22",
+      "pathway" : "",
+      "definition" : "pre-mRNA-splicing factor CWC22"
+   },
+   "K04841" : {
+      "name" : "SCN9A",
+      "pathway" : "",
+      "definition" : "voltage-gated sodium channel type IX alpha"
+   },
+   "K00284" : {
+      "name" : "E1.4.7.1",
+      "pathway" : "00630, 00910",
+      "definition" : "glutamate synthase (ferredoxin) [EC:1.4.7.1]"
+   },
+   "K04638" : {
+      "name" : "ESRRBL1, HIPPI",
+      "pathway" : "05016",
+      "definition" : "estrogen-related receptor beta like 1"
+   },
+   "K13755" : {
+      "name" : "PDE1",
+      "pathway" : "00230, 04020, 05032",
+      "definition" : "calcium/calmodulin-dependent 3',5'-cyclic nucleotide phosphodiesterase [EC:3.1.4.17]"
+   },
+   "K00940" : {
+      "name" : "ndk, NME",
+      "pathway" : "00230, 00240",
+      "definition" : "nucleoside-diphosphate kinase [EC:2.7.4.6]"
+   },
+   "K00855" : {
+      "name" : "PRK, prkB",
+      "pathway" : "00710, 01200",
+      "definition" : "phosphoribulokinase [EC:2.7.1.19]"
+   },
+   "K02701" : {
+      "name" : "psaN",
+      "pathway" : "00195",
+      "definition" : "photosystem I subunit PsaN"
+   },
+   "K10419" : {
+      "name" : "DYNLRB, DNCL2",
+      "pathway" : "",
+      "definition" : "dynein light chain roadblock-type"
+   },
+   "K02905" : {
+      "name" : "RP-L29e, RPL29",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L29e"
+   },
+   "K10807" : {
+      "name" : "RRM1",
+      "pathway" : "00230, 00240, 00480",
+      "definition" : "ribonucleoside-diphosphate reductase subunit M1 [EC:1.17.4.1]"
+   },
+   "K00627" : {
+      "name" : "DLAT, aceF, pdhC",
+      "pathway" : "00010, 00020, 00620, 01200",
+      "definition" : "pyruvate dehydrogenase E2 component (dihydrolipoamide acetyltransferase) [EC:2.3.1.12]"
+   },
+   "K07562" : {
+      "name" : "NMD3",
+      "pathway" : "03008, 03013",
+      "definition" : "nonsense-mediated mRNA decay protein 3"
+   },
+   "K00876" : {
+      "name" : "udk, UCK",
+      "pathway" : "00240, 00983",
+      "definition" : "uridine kinase [EC:2.7.1.48]"
+   },
+   "K02908" : {
+      "name" : "RP-L30e, RPL30",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L30e"
+   },
+   "K12835" : {
+      "name" : "DDX42, SF3B125",
+      "pathway" : "03040",
+      "definition" : "ATP-dependent RNA helicase DDX42 [EC:3.6.4.13]"
+   },
+   "K14319" : {
+      "name" : "RANGAP1",
+      "pathway" : "03013",
+      "definition" : "Ran GTPase-activating protein 1"
+   },
+   "K11129" : {
+      "name" : "NHP2, NOLA2",
+      "pathway" : "03008",
+      "definition" : "H/ACA ribonucleoprotein complex subunit 2"
+   },
+   "K13071" : {
+      "name" : "PAO, ACD1",
+      "pathway" : "00860",
+      "definition" : "pheophorbide a oxygenase [EC:1.14.12.20]"
+   },
+   "K04650" : {
+      "name" : "NCOR1, N-CoR",
+      "pathway" : "04919, 05202",
+      "definition" : "nuclear receptor co-repressor 1"
+   },
+   "K00648" : {
+      "name" : "fabH",
+      "pathway" : "00061, 01212",
+      "definition" : "3-oxoacyl-[acyl-carrier-protein] synthase III [EC:2.3.1.180]"
+   },
+   "K02949" : {
+      "name" : "RP-S11e, RPS11",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S11e"
+   },
+   "K14408" : {
+      "name" : "CSTF3, RNA14",
+      "pathway" : "03015",
+      "definition" : "cleavage stimulation factor subunit 3"
+   },
+   "K04082" : {
+      "name" : "hscB, HSCB, HSC20",
+      "pathway" : "",
+      "definition" : "molecular chaperone HscB"
+   },
+   "K08073" : {
+      "name" : "PNKP",
+      "pathway" : "",
+      "definition" : "bifunctional polynucleotide phosphatase/kinase [EC:3.1.3.32 2.7.1.78]"
+   },
+   "K01988" : {
+      "name" : "A4GALT",
+      "pathway" : "00603",
+      "definition" : "lactosylceramide 4-alpha-galactosyltransferase [EC:2.4.1.228]"
+   },
+   "K03146" : {
+      "name" : "THI4, THI1",
+      "pathway" : "00730",
+      "definition" : "thiamine thiazole synthase"
+   },
+   "K00847" : {
+      "name" : "E2.7.1.4, scrK",
+      "pathway" : "00051, 00500, 00520",
+      "definition" : "fructokinase [EC:2.7.1.4]"
+   },
+   "K02975" : {
+      "name" : "RP-S25e, RPS25",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S25e"
+   },
+   "K09837" : {
+      "name" : "LUT1, CYP97C1",
+      "pathway" : "00906",
+      "definition" : "carotene epsilon-monooxygenase [EC:1.14.99.45]"
+   },
+   "K07512" : {
+      "name" : "MECR, NRBF1",
+      "pathway" : "00062, 01212",
+      "definition" : "mitochondrial trans-2-enoyl-CoA reductase [EC:1.3.1.38]"
+   },
+   "K11093" : {
+      "name" : "SNRP70",
+      "pathway" : "03040",
+      "definition" : "U1 small nuclear ribonucleoprotein 70kDa"
+   },
+   "K03259" : {
+      "name" : "EIF4E",
+      "pathway" : "03013, 04066, 04150, 04151, 04910",
+      "definition" : "translation initiation factor 4E"
+   },
+   "K04079" : {
+      "name" : "htpG, HSP90A",
+      "pathway" : "04141, 04151, 04612, 04621, 04626, 04914, 04915, 05200, 05215",
+      "definition" : "molecular chaperone HtpG"
+   },
+   "K01769" : {
+      "name" : "E4.6.1.2",
+      "pathway" : "00230",
+      "definition" : "guanylate cyclase, other [EC:4.6.1.2]"
+   },
+   "K02995" : {
+      "name" : "RP-S8e, RPS8",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S8e"
+   },
+   "K10406" : {
+      "name" : "KIFC2_3",
+      "pathway" : "",
+      "definition" : "kinesin family member C2/C3"
+   },
+   "K11252" : {
+      "name" : "H2B",
+      "pathway" : "05034, 05203, 05322",
+      "definition" : "histone H2B"
+   },
+   "K00517" : {
+      "name" : "E1.14.-.-",
+      "pathway" : "00363, 00624, 00627, 00903, 00945"
+   },
+   "K00962" : {
+      "name" : "pnp, PNPT1",
+      "pathway" : "00230, 00240, 03018",
+      "definition" : "polyribonucleotide nucleotidyltransferase [EC:2.7.7.8]"
+   },
+   "K06867" : {
+      "name" : "K06867",
+      "pathway" : ""
+   },
+   "K00162" : {
+      "name" : "PDHB, pdhB",
+      "pathway" : "00010, 00020, 00620, 01200, 04066, 04922, 05230",
+      "definition" : "pyruvate dehydrogenase E1 component beta subunit [EC:1.2.4.1]"
+   },
+   "K08472" : {
+      "name" : "MLO",
+      "pathway" : "",
+      "definition" : "mlo protein"
+   },
+   "K08488" : {
+      "name" : "STX7",
+      "pathway" : "04130, 04145",
+      "definition" : "syntaxin 7"
+   },
+   "K09517" : {
+      "name" : "DNAJB11",
+      "pathway" : "04141",
+      "definition" : "DnaJ homolog subfamily B member 11"
+   },
+   "K01262" : {
+      "name" : "pepP",
+      "pathway" : "",
+      "definition" : "Xaa-Pro aminopeptidase [EC:3.4.11.9]"
+   },
+   "K12133" : {
+      "name" : "LHY",
+      "pathway" : "04712",
+      "definition" : "MYB-related transcription factor LHY"
+   },
+   "K12400" : {
+      "name" : "AP4E1",
+      "pathway" : "04142",
+      "definition" : "AP-4 complex subunit epsilon-1"
+   },
+   "K02943" : {
+      "name" : "RP-LP2, RPLP2",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein LP2"
+   },
+   "K09955" : {
+      "name" : "K09955",
+      "pathway" : "",
+      "definition" : "hypothetical protein"
+   },
+   "K01867" : {
+      "name" : "WARS, trpS",
+      "pathway" : "00970",
+      "definition" : "tryptophanyl-tRNA synthetase [EC:6.1.1.2]"
+   },
+   "K00830" : {
+      "name" : "AGXT",
+      "pathway" : "00250, 00260, 00630, 00680, 01200, 04146",
+      "definition" : "alanine-glyoxylate transaminase / serine-glyoxylate transaminase / serine-pyruvate transaminase [EC:2.6.1.44 2.6.1.45 2.6.1.51]"
+   },
+   "K12827" : {
+      "name" : "SF3A3, SAP61, PRP9",
+      "pathway" : "03040",
+      "definition" : "splicing factor 3A subunit 3"
+   },
+   "K12450" : {
+      "name" : "RHM",
+      "pathway" : "00520",
+      "definition" : "UDP-glucose 4,6-dehydratase [EC:4.2.1.76]"
+   },
+   "K12391" : {
+      "name" : "AP1G1",
+      "pathway" : "04142",
+      "definition" : "AP-1 complex subunit gamma-1"
+   },
+   "K11303" : {
+      "name" : "HAT1, KAT1",
+      "pathway" : "05034",
+      "definition" : "histone acetyltransferase 1 [EC:2.3.1.48]"
+   },
+   "K09624" : {
+      "name" : "PRSS12",
+      "pathway" : "",
+      "definition" : "protease, serine, 12 (neurotrypsin, motopsin) [EC:3.4.21.-]"
+   },
+   "K13210" : {
+      "name" : "FUBP",
+      "pathway" : "",
+      "definition" : "far upstream element-binding protein"
+   },
+   "K01956" : {
+      "name" : "carA, CPA1",
+      "pathway" : "00240, 00250",
+      "definition" : "carbamoyl-phosphate synthase small subunit [EC:6.3.5.5]"
+   },
+   "K02109" : {
+      "name" : "ATPF0B, atpF",
+      "pathway" : "00190, 00195",
+      "definition" : "F-type H+-transporting ATPase subunit b"
+   },
+   "K02113" : {
+      "name" : "ATPF1D, atpH",
+      "pathway" : "00190, 00195",
+      "definition" : "F-type H+-transporting ATPase subunit delta"
+   },
+   "K00942" : {
+      "name" : "E2.7.4.8, gmk",
+      "pathway" : "00230",
+      "definition" : "guanylate kinase [EC:2.7.4.8]"
+   },
+   "K00207" : {
+      "name" : "DPYD",
+      "pathway" : "00240, 00410, 00770, 00983",
+      "definition" : "dihydropyrimidine dehydrogenase (NADP+) [EC:1.3.1.2]"
+   },
+   "K12127" : {
+      "name" : "TOC1, APRR1",
+      "pathway" : "04712",
+      "definition" : "pseudo-response regulator 1"
+   },
+   "K06067" : {
+      "name" : "HDAC1_2",
+      "pathway" : "04110, 04330, 04919, 05016, 05034, 05169, 05200, 05202, 05203, 05220",
+      "definition" : "histone deacetylase 1/2 [EC:3.5.1.98]"
+   },
+   "K02917" : {
+      "name" : "RP-L35Ae, RPL35A",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L35Ae"
+   },
+   "K03526" : {
+      "name" : "gcpE, ispG",
+      "pathway" : "00900",
+      "definition" : "(E)-4-hydroxy-3-methylbut-2-enyl-diphosphate synthase [EC:1.17.7.1 1.17.7.3]"
+   },
+   "K02694" : {
+      "name" : "psaF",
+      "pathway" : "00195",
+      "definition" : "photosystem I subunit III"
+   },
+   "K14290" : {
+      "name" : "XPO1, CRM1",
+      "pathway" : "03008, 03013, 05164, 05166, 05169",
+      "definition" : "exportin-1"
+   },
+   "K03235" : {
+      "name" : "EF3, TEF3",
+      "pathway" : "",
+      "definition" : "elongation factor 3"
+   },
+   "K06943" : {
+      "name" : "NOG1",
+      "pathway" : "03008",
+      "definition" : "nucleolar GTP-binding protein"
+   },
+   "K10872" : {
+      "name" : "DMC1",
+      "pathway" : "04113",
+      "definition" : "meiotic recombination protein DMC1"
+   },
+   "K01832" : {
+      "name" : "TBXAS1, CYP5A",
+      "pathway" : "00590, 04611",
+      "definition" : "thromboxane-A synthase [EC:5.3.99.5]"
+   },
+   "K02857" : {
+      "name" : "RHBDL1_2_3",
+      "pathway" : "",
+      "definition" : "rhomboid-related protein 1/2/3 [EC:3.4.21.105]"
+   },
+   "K11654" : {
+      "name" : "SMARCA5, SNF2H, ISWI",
+      "pathway" : "",
+      "definition" : "SWI/SNF-related matrix-associated actin-dependent regulator of chromatin subfamily A member 5 [EC:3.6.4.-]"
+   },
+   "K10704" : {
+      "name" : "UBE2V",
+      "pathway" : "",
+      "definition" : "ubiquitin-conjugating enzyme E2 variant"
+   },
+   "K00814" : {
+      "name" : "GPT, ALT",
+      "pathway" : "00250, 00710, 01200, 01210, 01230",
+      "definition" : "alanine transaminase [EC:2.6.1.2]"
+   },
+   "K14012" : {
+      "name" : "SHP1, UBX1, NSFL1C",
+      "pathway" : "04141",
+      "definition" : "UBX domain-containing protein 1"
+   },
+   "K01696" : {
+      "name" : "trpB",
+      "pathway" : "00260, 00400, 01230",
+      "definition" : "tryptophan synthase beta chain [EC:4.2.1.20]"
+   },
+   "K00029" : {
+      "name" : "E1.1.1.40, maeB",
+      "pathway" : "00620, 00710, 01200",
+      "definition" : "malate dehydrogenase (oxaloacetate-decarboxylating)(NADP+) [EC:1.1.1.40]"
+   },
+   "K04995" : {
+      "name" : "KCNJ1",
+      "pathway" : "04960, 04971",
+      "definition" : "potassium inwardly-rectifying channel subfamily J member 1"
+   },
+   "K03250" : {
+      "name" : "EIF3E, INT6",
+      "pathway" : "03013, 05160",
+      "definition" : "translation initiation factor 3 subunit E"
+   },
+   "K02069" : {
+      "name" : "ABC.X2.P",
+      "pathway" : "",
+      "definition" : "putative ABC transport system permease protein"
+   },
+   "K02906" : {
+      "name" : "RP-L3, MRPL3, rplC",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L3"
+   },
+   "K02873" : {
+      "name" : "RP-L13e, RPL13",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L13e"
+   },
+   "K03687" : {
+      "name" : "GRPE",
+      "pathway" : "",
+      "definition" : "molecular chaperone GrpE"
+   },
+   "K10863" : {
+      "name" : "APTX",
+      "pathway" : "",
+      "definition" : "aprataxin [EC:3.-.-.-]"
+   },
+   "K01733" : {
+      "name" : "thrC",
+      "pathway" : "00260, 00750, 01230",
+      "definition" : "threonine synthase [EC:4.2.3.1]"
+   },
+   "K13719" : {
+      "name" : "OTU1, YOD1",
+      "pathway" : "04141",
+      "definition" : "ubiquitin thioesterase OTU1 [EC:3.1.2.-]"
+   },
+   "K12826" : {
+      "name" : "SF3A2, SAP62",
+      "pathway" : "03040",
+      "definition" : "splicing factor 3A subunit 2"
+   },
+   "K08176" : {
+      "name" : "PHO84",
+      "pathway" : "",
+      "definition" : "MFS transporter, PHS family, inorganic phosphate transporter"
+   },
+   "K13207" : {
+      "name" : "CUGBP, BRUNOL, CELF",
+      "pathway" : "",
+      "definition" : "CUG-BP- and ETR3-like factor"
+   },
+   "K01369" : {
+      "name" : "LGMN",
+      "pathway" : "04142, 04612",
+      "definition" : "legumain [EC:3.4.22.34]"
+   },
+   "K01770" : {
+      "name" : "ispF",
+      "pathway" : "00900",
+      "definition" : "2-C-methyl-D-erythritol 2,4-cyclodiphosphate synthase [EC:4.6.1.12]"
+   },
+   "K00721" : {
+      "name" : "DPM1",
+      "pathway" : "00510",
+      "definition" : "dolichol-phosphate mannosyltransferase [EC:2.4.1.83]"
+   },
+   "K03654" : {
+      "name" : "recQ",
+      "pathway" : "03018",
+      "definition" : "ATP-dependent DNA helicase RecQ [EC:3.6.4.12]"
+   },
+   "K11143" : {
+      "name" : "DNAI2",
+      "pathway" : "05016",
+      "definition" : "dynein intermediate chain 2, axonemal"
+   },
+   "K02988" : {
+      "name" : "RP-S5, MRPS5, rpsE",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S5"
+   },
+   "K01749" : {
+      "name" : "hemC, HMBS",
+      "pathway" : "00860",
+      "definition" : "hydroxymethylbilane synthase [EC:2.5.1.61]"
+   },
+   "K08657" : {
+      "name" : "TASP1",
+      "pathway" : "",
+      "definition" : "taspase, threonine aspartase, 1 [EC:3.4.25.-]"
+   },
+   "K11808" : {
+      "name" : "ADE2",
+      "pathway" : "00230",
+      "definition" : "phosphoribosylaminoimidazole carboxylase [EC:4.1.1.21]"
+   },
+   "K11644" : {
+      "name" : "SIN3A",
+      "pathway" : "04919, 05016, 05202",
+      "definition" : "paired amphipathic helix protein Sin3a"
+   },
+   "K07170" : {
+      "name" : "K07170",
+      "pathway" : "",
+      "definition" : "GAF domain-containing protein"
+   },
+   "K10407" : {
+      "name" : "KLC",
+      "pathway" : "05132",
+      "definition" : "kinesin light chain"
+   },
+   "K14190" : {
+      "name" : "VTC2_5",
+      "pathway" : "00053",
+      "definition" : "GDP-L-galactose phosphorylase [EC:2.7.7.69]"
+   },
+   "K09935" : {
+      "name" : "K09935",
+      "pathway" : "",
+      "definition" : "hypothetical protein"
+   },
+   "K10481" : {
+      "name" : "BTBD9",
+      "pathway" : "",
+      "definition" : "BTB/POZ domain-containing protein 9"
+   },
+   "K01192" : {
+      "name" : "E3.2.1.25, MANBA, manB",
+      "pathway" : "00511, 04142",
+      "definition" : "beta-mannosidase [EC:3.2.1.25]"
+   },
+   "K10255" : {
+      "name" : "FAD6, desA",
+      "pathway" : "01040, 01212, 02020",
+      "definition" : "omega-6 fatty acid desaturase (delta-12 desaturase) [EC:1.14.19.-]"
+   },
+   "K14574" : {
+      "name" : "SDO1, SBDS",
+      "pathway" : "03008",
+      "definition" : "ribosome maturation protein SDO1"
+   },
+   "K03110" : {
+      "name" : "ftsY",
+      "pathway" : "03060, 03070",
+      "definition" : "fused signal recognition particle receptor"
+   },
+   "K07513" : {
+      "name" : "ACAA1",
+      "pathway" : "00071, 00280, 00362, 00592, 01040, 01212, 03320, 04146",
+      "definition" : "acetyl-CoA acyltransferase 1 [EC:2.3.1.16]"
+   },
+   "K03509" : {
+      "name" : "POLH",
+      "pathway" : "03460",
+      "definition" : "DNA polymerase eta [EC:2.7.7.7]"
+   },
+   "K00797" : {
+      "name" : "speE, SRM",
+      "pathway" : "00270, 00330, 00410, 00480",
+      "definition" : "spermidine synthase [EC:2.5.1.16]"
+   },
+   "K08900" : {
+      "name" : "BCS1",
+      "pathway" : "",
+      "definition" : "mitochondrial chaperone BCS1"
+   },
+   "K01270" : {
+      "name" : "pepD",
+      "pathway" : "00480",
+      "definition" : "dipeptidase D [EC:3.4.13.-]"
+   },
+   "K11367" : {
+      "name" : "CHD1",
+      "pathway" : "",
+      "definition" : "chromodomain-helicase-DNA-binding protein 1 [EC:3.6.4.12]"
+   },
+   "K02261" : {
+      "name" : "COX2",
+      "pathway" : "00190, 04260, 04932, 05010, 05012, 05016",
+      "definition" : "cytochrome c oxidase subunit 2"
+   },
+   "K02698" : {
+      "name" : "psaK",
+      "pathway" : "00195",
+      "definition" : "photosystem I subunit X"
+   },
+   "K11324" : {
+      "name" : "DMAP1, SWC4, EAF2",
+      "pathway" : "",
+      "definition" : "DNA methyltransferase 1-associated protein 1"
+   },
+   "K09458" : {
+      "name" : "fabF",
+      "pathway" : "00061, 00780, 01212",
+      "definition" : "3-oxoacyl-[acyl-carrier-protein] synthase II [EC:2.3.1.179]"
+   },
+   "K02937" : {
+      "name" : "RP-L7e, RPL7",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L7e"
+   },
+   "K05312" : {
+      "name" : "CHRNN",
+      "pathway" : "",
+      "definition" : "nicotinic acetylcholine receptor, invertebrate"
+   },
+   "K01953" : {
+      "name" : "asnB, ASNS",
+      "pathway" : "00250",
+      "definition" : "asparagine synthase (glutamine-hydrolysing) [EC:6.3.5.4]"
+   },
+   "K02979" : {
+      "name" : "RP-S28e, RPS28",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S28e"
+   },
+   "K10258" : {
+      "name" : "TER, TSC13, CER10",
+      "pathway" : "00062, 01040, 01212",
+      "definition" : "very-long-chain enoyl-CoA reductase [EC:1.3.1.93]"
+   },
+   "K05005" : {
+      "name" : "KCNJ12",
+      "pathway" : "04725, 04921",
+      "definition" : "potassium inwardly-rectifying channel subfamily J member 12"
+   },
+   "K07374" : {
+      "name" : "TUBA",
+      "pathway" : "04145, 04540, 05130",
+      "definition" : "tubulin alpha"
+   },
+   "K00131" : {
+      "name" : "gapN",
+      "pathway" : "00010, 00030, 01200",
+      "definition" : "glyceraldehyde-3-phosphate dehydrogenase (NADP+) [EC:1.2.1.9]"
+   },
+   "K05681" : {
+      "name" : "ABCG2",
+      "pathway" : "02010, 04976",
+      "definition" : "ATP-binding cassette, subfamily G (WHITE), member 2"
+   },
+   "K02879" : {
+      "name" : "RP-L17, MRPL17, rplQ",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L17"
+   },
+   "K02974" : {
+      "name" : "RP-S24e, RPS24",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S24e"
+   },
+   "K02978" : {
+      "name" : "RP-S27e, RPS27",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S27e"
+   },
+   "K10839" : {
+      "name" : "RAD23, HR23",
+      "pathway" : "03420, 04141",
+      "definition" : "UV excision repair protein RAD23"
+   },
+   "K00218" : {
+      "name" : "E1.3.1.33, por",
+      "pathway" : "00860",
+      "definition" : "protochlorophyllide reductase [EC:1.3.1.33]"
+   },
+   "K05928" : {
+      "name" : "E2.1.1.95",
+      "pathway" : "00130",
+      "definition" : "tocopherol O-methyltransferase [EC:2.1.1.95]"
+   },
+   "K13348" : {
+      "name" : "MPV17",
+      "pathway" : "04146",
+      "definition" : "protein Mpv17"
+   },
+   "K02971" : {
+      "name" : "RP-S21e, RPS21",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S21e"
+   },
+   "K00286" : {
+      "name" : "E1.5.1.2, proC",
+      "pathway" : "00330, 01230",
+      "definition" : "pyrroline-5-carboxylate reductase [EC:1.5.1.2]"
+   },
+   "K02890" : {
+      "name" : "RP-L22, MRPL22, rplV",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L22"
+   },
+   "K00215" : {
+      "name" : "dapB",
+      "pathway" : "00261, 00300, 01230",
+      "definition" : "4-hydroxy-tetrahydrodipicolinate reductase [EC:1.17.1.8]"
+   },
+   "K02927" : {
+      "name" : "RP-L40e, RPL40",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L40e"
+   },
+   "K06276" : {
+      "name" : "PDPK1",
+      "pathway" : "03320, 04068, 04071, 04150, 04151, 04152, 04510, 04660, 04664, 04722, 04910, 04919, 04960, 05145, 05160, 05205, 05213, 05215, 05223, 05231",
+      "definition" : "3-phosphoinositide dependent protein kinase-1 [EC:2.7.11.1]"
+   },
+   "K04072" : {
+      "name" : "adhE",
+      "pathway" : "00010, 00071, 00350, 00620, 00625, 00626, 00650, 01220",
+      "definition" : "acetaldehyde dehydrogenase / alcohol dehydrogenase [EC:1.2.1.10 1.1.1.1]"
+   },
+   "K00609" : {
+      "name" : "pyrB, PYR2",
+      "pathway" : "00240, 00250",
+      "definition" : "aspartate carbamoyltransferase catalytic subunit [EC:2.1.3.2]"
+   },
+   "K14153" : {
+      "name" : "thiDE",
+      "pathway" : "00730",
+      "definition" : "hydroxymethylpyrimidine kinase / phosphomethylpyrimidine kinase / thiamine-phosphate diphosphorylase [EC:2.7.1.49 2.7.4.7 2.5.1.3]"
+   },
+   "K06942" : {
+      "name" : "K06942",
+      "pathway" : ""
+   },
+   "K09518" : {
+      "name" : "DNAJB12",
+      "pathway" : "04141",
+      "definition" : "DnaJ homolog subfamily B member 12"
+   },
+   "K01515" : {
+      "name" : "nudF",
+      "pathway" : "00230",
+      "definition" : "ADP-ribose pyrophosphatase [EC:3.6.1.13]"
+   },
+   "K03850" : {
+      "name" : "ALG10",
+      "pathway" : "00510",
+      "definition" : "alpha-1,2-glucosyltransferase [EC:2.4.1.256]"
+   },
+   "K02896" : {
+      "name" : "RP-L24e, RPL24",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L24e"
+   },
+   "K06670" : {
+      "name" : "SCC1, MCD1, RAD21",
+      "pathway" : "04110, 04111",
+      "definition" : "cohesin complex subunit SCC1"
+   },
+   "K00121" : {
+      "name" : "frmA, ADH5, adhC",
+      "pathway" : "00010, 00071, 00350, 00625, 00626, 00680, 00830, 00980, 00982, 01200, 01220, 05204",
+      "definition" : "S-(hydroxymethyl)glutathione dehydrogenase / alcohol dehydrogenase [EC:1.1.1.284 1.1.1.1]"
+   },
+   "K05672" : {
+      "name" : "ABCC12",
+      "pathway" : "02010",
+      "definition" : "ATP-binding cassette, subfamily C (CFTR/MRP), member 12"
+   },
+   "K12134" : {
+      "name" : "CCA1",
+      "pathway" : "04712",
+      "definition" : "circadian clock associated 1"
+   },
+   "K00053" : {
+      "name" : "ilvC",
+      "pathway" : "00290, 00770, 01210, 01230",
+      "definition" : "ketol-acid reductoisomerase [EC:1.1.1.86]"
+   },
+   "K00454" : {
+      "name" : "LOX2S",
+      "pathway" : "00591, 00592",
+      "definition" : "lipoxygenase [EC:1.13.11.12]"
+   },
+   "K11824" : {
+      "name" : "AP2A",
+      "pathway" : "04144, 04721, 04961, 05016",
+      "definition" : "AP-2 complex subunit alpha"
+   },
+   "K01259" : {
+      "name" : "pip",
+      "pathway" : "00330",
+      "definition" : "proline iminopeptidase [EC:3.4.11.5]"
+   },
+   "K13447" : {
+      "name" : "RBOH",
+      "pathway" : "04626",
+      "definition" : "respiratory burst oxidase [EC:1.6.3.- 1.11.1.-]"
+   },
+   "K02872" : {
+      "name" : "RP-L13Ae, RPL13A",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L13Ae"
+   },
+   "K09680" : {
+      "name" : "coaW",
+      "pathway" : "00770",
+      "definition" : "type II pantothenate kinase [EC:2.7.1.33]"
+   },
+   "K11279" : {
+      "name" : "NAP1L1, NRP",
+      "pathway" : "",
+      "definition" : "nucleosome assembly protein 1-like 1"
+   },
+   "K03457" : {
+      "name" : "TC.NCS1",
+      "pathway" : "",
+      "definition" : "nucleobase:cation symporter-1, NCS1 family"
+   },
+   "K13421" : {
+      "name" : "UMPS",
+      "pathway" : "00240, 00983",
+      "definition" : "uridine monophosphate synthetase [EC:2.4.2.10 4.1.1.23]"
+   },
+   "K13281" : {
+      "name" : "uvsE, UVE1",
+      "pathway" : "",
+      "definition" : "UV DNA damage endonuclease [EC:3.-.-.-]"
+   },
+   "K02639" : {
+      "name" : "petF",
+      "pathway" : "00195",
+      "definition" : "ferredoxin"
+   },
+   "K03136" : {
+      "name" : "TFIIE1, GTF2E1, TFA1, tfe",
+      "pathway" : "03022, 05169, 05203",
+      "definition" : "transcription initiation factor TFIIE subunit alpha"
+   },
+   "K12605" : {
+      "name" : "CNOT2, NOT2",
+      "pathway" : "03018",
+      "definition" : "CCR4-NOT transcription complex subunit 2"
+   },
+   "K00383" : {
+      "name" : "GSR, gor",
+      "pathway" : "00480, 04918",
+      "definition" : "glutathione reductase (NADPH) [EC:1.8.1.7]"
+   },
+   "K04564" : {
+      "name" : "SOD2",
+      "pathway" : "04068, 04146, 05016",
+      "definition" : "superoxide dismutase, Fe-Mn family [EC:1.15.1.1]"
+   },
+   "K02495" : {
+      "name" : "hemN, hemZ",
+      "pathway" : "00860",
+      "definition" : "oxygen-independent coproporphyrinogen III oxidase [EC:1.3.99.22]"
+   },
+   "K12271" : {
+      "name" : "SRP43, CAO",
+      "pathway" : "",
+      "definition" : "signal recognition particle 43 kDa protein"
+   },
+   "K12310" : {
+      "name" : "CTBS",
+      "pathway" : "",
+      "definition" : "Di-N-acetylchitobiase [EC:3.2.1.-]"
+   },
+   "K03019" : {
+      "name" : "RPC11, POLR3K",
+      "pathway" : "00230, 00240, 03020, 04623, 05169",
+      "definition" : "DNA-directed RNA polymerase III subunit RPC11"
+   },
+   "K03595" : {
+      "name" : "era",
+      "pathway" : "",
+      "definition" : "GTP-binding protein Era"
+   },
+   "K01107" : {
+      "name" : "INPP1",
+      "pathway" : "00562, 04070",
+      "definition" : "inositol polyphosphate 1-phosphatase [EC:3.1.3.57]"
+   },
+   "K08568" : {
+      "name" : "CTSZ",
+      "pathway" : "04142",
+      "definition" : "cathepsin X [EC:3.4.18.1]"
+   },
+   "K10866" : {
+      "name" : "RAD50",
+      "pathway" : "03440, 03450",
+      "definition" : "DNA repair protein RAD50 [EC:3.6.-.-]"
+   },
+   "K14411" : {
+      "name" : "MSI",
+      "pathway" : "03015",
+      "definition" : "RNA-binding protein Musashi"
+   },
+   "K12861" : {
+      "name" : "BCAS2",
+      "pathway" : "03040",
+      "definition" : "pre-mRNA-splicing factor SPF27"
+   },
+   "K02145" : {
+      "name" : "ATPeV1A, ATP6A",
+      "pathway" : "00190, 04145, 04721, 04966, 05110, 05120, 05323",
+      "definition" : "V-type H+-transporting ATPase subunit A [EC:3.6.3.14]"
+   },
+   "K10746" : {
+      "name" : "EXO1",
+      "pathway" : "03430",
+      "definition" : "exonuclease 1 [EC:3.1.-.-]"
+   },
+   "K02349" : {
+      "name" : "POLQ",
+      "pathway" : "",
+      "definition" : "DNA polymerase theta [EC:2.7.7.7]"
+   },
+   "K03247" : {
+      "name" : "EIF3H",
+      "pathway" : "03013, 05162",
+      "definition" : "translation initiation factor 3 subunit H"
+   },
+   "K01853" : {
+      "name" : "E5.4.99.8",
+      "pathway" : "00100",
+      "definition" : "cycloartenol synthase [EC:5.4.99.8]"
+   },
+   "K06119" : {
+      "name" : "SQD2",
+      "pathway" : "00561",
+      "definition" : "sulfoquinovosyltransferase [EC:2.4.1.-]"
+   },
+   "K10582" : {
+      "name" : "UBE2Q",
+      "pathway" : "04120",
+      "definition" : "ubiquitin-conjugating enzyme E2 Q [EC:6.3.2.19]"
+   },
+   "K06118" : {
+      "name" : "SQD1, sqdB",
+      "pathway" : "00520, 00561",
+      "definition" : "UDP-sulfoquinovose synthase [EC:3.13.1.1]"
+   },
+   "K08913" : {
+      "name" : "LHCB2",
+      "pathway" : "00196",
+      "definition" : "light-harvesting complex II chlorophyll a/b binding protein 2"
+   },
+   "K02871" : {
+      "name" : "RP-L13, MRPL13, rplM",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L13"
+   },
+   "K10840" : {
+      "name" : "CETN2",
+      "pathway" : "03420",
+      "definition" : "centrin-2"
+   },
+   "K13789" : {
+      "name" : "GGPS",
+      "pathway" : "00900",
+      "definition" : "geranylgeranyl diphosphate synthase, type II [EC:2.5.1.1 2.5.1.10 2.5.1.29]"
+   },
+   "K11131" : {
+      "name" : "DKC1, NOLA4, CBF5",
+      "pathway" : "03008",
+      "definition" : "H/ACA ribonucleoprotein complex subunit 4 [EC:5.4.99.-]"
+   },
+   "K12795" : {
+      "name" : "SUGT1, SGT1",
+      "pathway" : "04621, 04626",
+      "definition" : "suppressor of G2 allele of SKP1"
+   },
+   "K08282" : {
+      "name" : "E2.7.11.1",
+      "pathway" : "",
+      "definition" : "non-specific serine/threonine protein kinase [EC:2.7.11.1]"
+   },
+   "K01969" : {
+      "name" : "E6.4.1.4B",
+      "pathway" : "00280",
+      "definition" : "3-methylcrotonyl-CoA carboxylase beta subunit [EC:6.4.1.4]"
+   },
+   "K02934" : {
+      "name" : "RP-L6e, RPL6",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L6e"
+   },
+   "K07424" : {
+      "name" : "CYP3A",
+      "pathway" : "00140, 00591, 00830, 05204",
+      "definition" : "cytochrome P450, family 3, subfamily A [EC:1.14.14.1]"
+   },
+   "K00133" : {
+      "name" : "asd",
+      "pathway" : "00260, 00261, 00270, 00300, 01210, 01230",
+      "definition" : "aspartate-semialdehyde dehydrogenase [EC:1.2.1.11]"
+   },
+   "K01074" : {
+      "name" : "PPT",
+      "pathway" : "00062, 01212, 04142",
+      "definition" : "palmitoyl-protein thioesterase [EC:3.1.2.22]"
+   },
+   "K08916" : {
+      "name" : "LHCB5",
+      "pathway" : "00196",
+      "definition" : "light-harvesting complex II chlorophyll a/b binding protein 5"
+   },
+   "K13606" : {
+      "name" : "NOL, NYC1",
+      "pathway" : "00860",
+      "definition" : "chlorophyll(ide) b reductase [EC:1.1.1.294]"
+   },
+   "K01958" : {
+      "name" : "PC, pyc",
+      "pathway" : "00020, 00620, 00720, 01200, 01230",
+      "definition" : "pyruvate carboxylase [EC:6.4.1.1]"
+   },
+   "K10256" : {
+      "name" : "FAD2",
+      "pathway" : "01040, 01212",
+      "definition" : "omega-6 fatty acid desaturase (delta-12 desaturase) [EC:1.14.19.-]"
+   },
+   "K09515" : {
+      "name" : "DNAJB9",
+      "pathway" : "",
+      "definition" : "DnaJ homolog subfamily B member 9"
+   },
+   "K03456" : {
+      "name" : "PPP2R1",
+      "pathway" : "03015, 04071, 04111, 04113, 04114, 04151, 04152, 04261, 04350, 04390, 04391, 04530, 04728, 04730, 05142, 05160",
+      "definition" : "serine/threonine-protein phosphatase 2A regulatory subunit A"
+   },
+   "K10960" : {
+      "name" : "chlP, bchP",
+      "pathway" : "00860, 00900",
+      "definition" : "geranylgeranyl reductase [EC:1.3.1.83]"
+   },
+   "K12734" : {
+      "name" : "PPIL3",
+      "pathway" : "",
+      "definition" : "peptidyl-prolyl cis-trans isomerase-like 3 [EC:5.2.1.8]"
+   },
+   "K00012" : {
+      "name" : "UGDH, ugd",
+      "pathway" : "00040, 00053, 00500, 00520",
+      "definition" : "UDPglucose 6-dehydrogenase [EC:1.1.1.22]"
+   },
+   "K01672" : {
+      "name" : "E4.2.1.1",
+      "pathway" : "00910",
+      "definition" : "carbonic anhydrase [EC:4.2.1.1]"
+   },
+   "K07304" : {
+      "name" : "msrA",
+      "pathway" : "",
+      "definition" : "peptide-methionine (S)-S-oxide reductase [EC:1.8.4.11]"
+   },
+   "K01940" : {
+      "name" : "argG, ASS1",
+      "pathway" : "00250, 00330, 01230",
+      "definition" : "argininosuccinate synthase [EC:6.3.4.5]"
+   },
+   "K05543" : {
+      "name" : "DUS2",
+      "pathway" : "",
+      "definition" : "tRNA-dihydrouridine synthase 2 [EC:1.3.1.91]"
+   },
+   "K01527" : {
+      "name" : "EGD1, BTF3",
+      "pathway" : "",
+      "definition" : "nascent polypeptide-associated complex subunit beta"
+   },
+   "K09490" : {
+      "name" : "HSPA5, BIP",
+      "pathway" : "03060, 04141, 04918, 05020",
+      "definition" : "heat shock 70kDa protein 5"
+   },
+   "K13424" : {
+      "name" : "WRKY33",
+      "pathway" : "04626",
+      "definition" : "WRKY transcription factor 33"
+   },
+   "K10808" : {
+      "name" : "RRM2",
+      "pathway" : "00230, 00240, 00480, 04115",
+      "definition" : "ribonucleoside-diphosphate reductase subunit M2 [EC:1.17.4.1]"
+   },
+   "K05857" : {
+      "name" : "PLCD",
+      "pathway" : "00562, 04020, 04070, 04919",
+      "definition" : "phosphatidylinositol phospholipase C, delta [EC:3.1.4.11]"
+   },
+   "K06911" : {
+      "name" : "K06911",
+      "pathway" : ""
+   },
+   "K13356" : {
+      "name" : "FAR",
+      "pathway" : "00073, 04146",
+      "definition" : "fatty acyl-CoA reductase [EC:1.2.1.-]"
+   },
+   "K14439" : {
+      "name" : "SMARCAD1",
+      "pathway" : "04550",
+      "definition" : "SWI/SNF-related matrix-associated actin-dependent regulator of chromatin subfamily A containing DEAD/H box 1 [EC:3.6.4.12]"
+   },
+   "K11718" : {
+      "name" : "HUGT",
+      "pathway" : "04141",
+      "definition" : "UDP-glucose:glycoprotein glucosyltransferase [EC:2.4.1.-]"
+   },
+   "K10397" : {
+      "name" : "KIF6_9",
+      "pathway" : "",
+      "definition" : "kinesin family member 6/9"
+   },
+   "K00540" : {
+      "name" : "E1.-.-.-",
+      "pathway" : ""
+   },
+   "K10858" : {
+      "name" : "PMS2",
+      "pathway" : "03430, 03460",
+      "definition" : "DNA mismatch repair protein PMS2"
+   },
+   "K03238" : {
+      "name" : "EIF2S2",
+      "pathway" : "03013",
+      "definition" : "translation initiation factor 2 subunit 2"
+   },
+   "K05292" : {
+      "name" : "PIGT",
+      "pathway" : "00563",
+      "definition" : "phosphatidylinositol glycan, class T"
+   },
+   "K09286" : {
+      "name" : "EREBP",
+      "pathway" : "",
+      "definition" : "EREBP-like factor"
+   },
+   "K02115" : {
+      "name" : "ATPF1G, atpG",
+      "pathway" : "00190, 00195",
+      "definition" : "F-type H+-transporting ATPase subunit gamma"
+   },
+   "K01872" : {
+      "name" : "AARS, alaS",
+      "pathway" : "00970",
+      "definition" : "alanyl-tRNA synthetase [EC:6.1.1.7]"
+   },
+   "K06072" : {
+      "name" : "E1.14.99.29, DOHH",
+      "pathway" : "",
+      "definition" : "deoxyhypusine monooxygenase [EC:1.14.99.29]"
+   },
+   "K08739" : {
+      "name" : "MLH3",
+      "pathway" : "03430",
+      "definition" : "DNA mismatch repair protein MLH3"
+   },
+   "K10901" : {
+      "name" : "BLM, RECQL3, SGS1",
+      "pathway" : "03440, 03460",
+      "definition" : "bloom syndrome protein [EC:3.6.4.12]"
+   },
+   "K00485" : {
+      "name" : "FMO",
+      "pathway" : "00982",
+      "definition" : "dimethylaniline monooxygenase (N-oxide forming) [EC:1.14.13.8]"
+   },
+   "K02964" : {
+      "name" : "RP-S18e, RPS18",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S18e"
+   },
+   "K01881" : {
+      "name" : "PARS, proS",
+      "pathway" : "00970",
+      "definition" : "prolyl-tRNA synthetase [EC:6.1.1.15]"
+   },
+   "K03715" : {
+      "name" : "E2.4.1.46",
+      "pathway" : "00561",
+      "definition" : "1,2-diacylglycerol 3-beta-galactosyltransferase [EC:2.4.1.46]"
+   },
+   "K03265" : {
+      "name" : "ETF1, ERF1",
+      "pathway" : "03015",
+      "definition" : "peptide chain release factor subunit 1"
+   },
+   "K02870" : {
+      "name" : "RP-L12e, RPL12",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L12e"
+   },
+   "K11493" : {
+      "name" : "RCC1",
+      "pathway" : "",
+      "definition" : "regulator of chromosome condensation"
+   },
+   "K01062" : {
+      "name" : "PAFAH",
+      "pathway" : "00565",
+      "definition" : "platelet-activating factor acetylhydrolase [EC:3.1.1.47]"
+   },
+   "K02973" : {
+      "name" : "RP-S23e, RPS23",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S23e"
+   },
+   "K02699" : {
+      "name" : "psaL",
+      "pathway" : "00195",
+      "definition" : "photosystem I subunit XI"
+   },
+   "K02955" : {
+      "name" : "RP-S14e, RPS14",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S14e"
+   },
+   "K00760" : {
+      "name" : "hprT, hpt, HPRT1",
+      "pathway" : "00230, 00983",
+      "definition" : "hypoxanthine phosphoribosyltransferase [EC:2.4.2.8]"
+   },
+   "K01807" : {
+      "name" : "rpiA",
+      "pathway" : "00030, 00710, 01200, 01230",
+      "definition" : "ribose 5-phosphate isomerase A [EC:5.3.1.6]"
+   },
+   "K11850" : {
+      "name" : "USP26_29_37",
+      "pathway" : "",
+      "definition" : "ubiquitin carboxyl-terminal hydrolase 26/29/37 [EC:3.4.19.12]"
+   },
+   "K01834" : {
+      "name" : "PGAM, gpmA",
+      "pathway" : "00010, 00260, 00680, 01200, 01230, 04922, 05230",
+      "definition" : "2,3-bisphosphoglycerate-dependent phosphoglycerate mutase [EC:5.4.2.11]"
+   },
+   "K08869" : {
+      "name" : "ADCK, ABC1",
+      "pathway" : "",
+      "definition" : "aarF domain-containing kinase"
+   },
+   "K03242" : {
+      "name" : "EIF2S3",
+      "pathway" : "03013",
+      "definition" : "translation initiation factor 2 subunit 3"
+   },
+   "K02867" : {
+      "name" : "RP-L11, MRPL11, rplK",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L11"
+   },
+   "K01885" : {
+      "name" : "EARS, gltX",
+      "pathway" : "00860, 00970",
+      "definition" : "glutamyl-tRNA synthetase [EC:6.1.1.17]"
+   },
+   "K01620" : {
+      "name" : "ltaE",
+      "pathway" : "00260, 01230",
+      "definition" : "threonine aldolase [EC:4.1.2.5]"
+   },
+   "K02951" : {
+      "name" : "RP-S12e, RPS12",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S12e"
+   },
+   "K04040" : {
+      "name" : "chlG, bchG",
+      "pathway" : "00860",
+      "definition" : "chlorophyll synthase [EC:2.5.1.62]"
+   },
+   "K10400" : {
+      "name" : "KIF15",
+      "pathway" : "",
+      "definition" : "kinesin family member 15"
+   },
+   "K11517" : {
+      "name" : "HAO",
+      "pathway" : "00630, 01200, 04146",
+      "definition" : "(S)-2-hydroxy-acid oxidase [EC:1.1.3.15]"
+   },
+   "K00417" : {
+      "name" : "QCR7, UQCRB",
+      "pathway" : "00190, 04260, 04932, 05010, 05012, 05016",
+      "definition" : "ubiquinol-cytochrome c reductase subunit 7"
+   },
+   "K14572" : {
+      "name" : "MDN1, REA1",
+      "pathway" : "03008",
+      "definition" : "midasin"
+   },
+   "K13696" : {
+      "name" : "ABHD1_3",
+      "pathway" : "",
+      "definition" : "abhydrolase domain-containing protein 1/3"
+   },
+   "K08360" : {
+      "name" : "CYB561",
+      "pathway" : "",
+      "definition" : "cytochrome b-561"
+   },
+   "K14328" : {
+      "name" : "UPF3, RENT3",
+      "pathway" : "03013, 03015",
+      "definition" : "regulator of nonsense transcripts 3"
+   },
+   "K02940" : {
+      "name" : "RP-L9e, RPL9",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L9e"
+   },
+   "K02997" : {
+      "name" : "RP-S9e, RPS9",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S9e"
+   },
+   "K00543" : {
+      "name" : "ASMT",
+      "pathway" : "00380",
+      "definition" : "acetylserotonin N-methyltransferase [EC:2.1.1.4]"
+   },
+   "K02877" : {
+      "name" : "RP-L15e, RPL15",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L15e"
+   },
+   "K13679" : {
+      "name" : "WAXY",
+      "pathway" : "",
+      "definition" : "granule-bound starch synthase [EC:2.4.1.242]"
+   },
+   "K02885" : {
+      "name" : "RP-L19e, RPL19",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L19e"
+   },
+   "K13420" : {
+      "name" : "FLS2",
+      "pathway" : "04626",
+      "definition" : "LRR receptor-like serine/threonine-protein kinase FLS2 [EC:2.7.11.1]"
+   },
+   "K06628" : {
+      "name" : "CDC45",
+      "pathway" : "04110, 04111, 04113",
+      "definition" : "cell division control protein 45"
+   },
+   "K12847" : {
+      "name" : "USP39, SAD1",
+      "pathway" : "03040",
+      "definition" : "U4/U6.U5 tri-snRNP-associated protein 2"
+   },
+   "K00231" : {
+      "name" : "PPOX, hemY",
+      "pathway" : "00860",
+      "definition" : "oxygen-dependent protoporphyrinogen oxidase [EC:1.3.3.4]"
+   },
+   "K02991" : {
+      "name" : "RP-S6e, RPS6",
+      "pathway" : "03010, 04066, 04150, 04151, 04910, 05205",
+      "definition" : "small subunit ribosomal protein S6e"
+   },
+   "K02935" : {
+      "name" : "RP-L7, MRPL12, rplL",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L7/L12"
+   },
+   "K02716" : {
+      "name" : "psbO",
+      "pathway" : "00195",
+      "definition" : "photosystem II oxygen-evolving enhancer protein 1"
+   },
+   "K02901" : {
+      "name" : "RP-L27e, RPL27",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L27e"
+   },
+   "K14590" : {
+      "name" : "CMTR2, FTSJD1, AFT",
+      "pathway" : "",
+      "definition" : "cap2 methyltransferase [EC:2.1.1.296]"
+   },
+   "K06630" : {
+      "name" : "YWHAE",
+      "pathway" : "04110, 04114, 04151, 04390, 04391, 04722, 05169, 05203",
+      "definition" : "14-3-3 protein epsilon"
+   },
+   "K00274" : {
+      "name" : "MAO, aofH",
+      "pathway" : "00260, 00330, 00340, 00350, 00360, 00380, 00950, 00982, 04726, 04728, 05030, 05031, 05034",
+      "definition" : "monoamine oxidase [EC:1.4.3.4]"
+   },
+   "K00670" : {
+      "name" : "E2.3.1.88",
+      "pathway" : "",
+      "definition" : "peptide alpha-N-acetyltransferase [EC:2.3.1.88]"
+   },
+   "K10896" : {
+      "name" : "FANCM",
+      "pathway" : "03460",
+      "definition" : "fanconi anemia group M protein"
+   },
+   "K03869" : {
+      "name" : "CUL3",
+      "pathway" : "04120",
+      "definition" : "cullin 3"
+   },
+   "K01850" : {
+      "name" : "E5.4.99.5",
+      "pathway" : "00400, 01230",
+      "definition" : "chorismate mutase [EC:5.4.99.5]"
+   },
+   "K01611" : {
+      "name" : "speD, AMD1",
+      "pathway" : "00270, 00330",
+      "definition" : "S-adenosylmethionine decarboxylase [EC:4.1.1.50]"
+   },
+   "K00411" : {
+      "name" : "UQCRFS1, RIP1, petA",
+      "pathway" : "00190, 02020, 04260, 04932, 05010, 05012, 05016",
+      "definition" : "ubiquinol-cytochrome c reductase iron-sulfur subunit [EC:1.10.2.2]"
+   },
+   "K05841" : {
+      "name" : "E2.4.1.173",
+      "pathway" : "",
+      "definition" : "sterol 3beta-glucosyltransferase [EC:2.4.1.173]"
+   },
+   "K08658" : {
+      "name" : "RCE1, FACE2",
+      "pathway" : "00900",
+      "definition" : "prenyl protein peptidase [EC:3.4.22.-]"
+   },
+   "K10380" : {
+      "name" : "ANK",
+      "pathway" : "05205",
+      "definition" : "ankyrin"
+   },
+   "K03798" : {
+      "name" : "ftsH, hflB",
+      "pathway" : "",
+      "definition" : "cell division protease FtsH [EC:3.4.24.-]"
+   },
+   "K10414" : {
+      "name" : "DYNC2H, DNCH2",
+      "pathway" : "04145, 04962, 05132",
+      "definition" : "dynein heavy chain 2, cytosolic"
+   },
+   "K10452" : {
+      "name" : "KLHL15",
+      "pathway" : "",
+      "definition" : "kelch-like protein 15"
+   },
+   "K02520" : {
+      "name" : "infC, MTIF3",
+      "pathway" : "",
+      "definition" : "translation initiation factor IF-3"
+   },
+   "K13624" : {
+      "name" : "CP",
+      "pathway" : "00860",
+      "definition" : "ceruloplasmin [EC:1.16.3.1]"
+   },
+   "K06184" : {
+      "name" : "ABCF1",
+      "pathway" : "",
+      "definition" : "ATP-binding cassette, subfamily F, member 1"
+   },
+   "K11136" : {
+      "name" : "RTEL1",
+      "pathway" : "",
+      "definition" : "regulator of telomere elongation helicase 1 [EC:3.6.4.12]"
+   },
+   "K03921" : {
+      "name" : "DESA1",
+      "pathway" : "00061, 01040, 01212",
+      "definition" : "acyl-[acyl-carrier-protein] desaturase [EC:1.14.19.2]"
+   },
+   "K11406" : {
+      "name" : "HDAC4_5",
+      "pathway" : "05034, 05169, 05203",
+      "definition" : "histone deacetylase 4/5 [EC:3.5.1.98]"
+   },
+   "K01581" : {
+      "name" : "E4.1.1.17, ODC1, speC, speF",
+      "pathway" : "00330, 00480",
+      "definition" : "ornithine decarboxylase [EC:4.1.1.17]"
+   },
+   "K09528" : {
+      "name" : "DNAJC8",
+      "pathway" : "",
+      "definition" : "DnaJ homolog subfamily C member 8"
+   },
+   "K04035" : {
+      "name" : "E1.14.13.81, acsF, chlE",
+      "pathway" : "00860",
+      "definition" : "magnesium-protoporphyrin IX monomethyl ester (oxidative) cyclase [EC:1.14.13.81]"
+   },
+   "K01915" : {
+      "name" : "glnA, GLUL",
+      "pathway" : "00250, 00330, 00630, 00910, 01230, 02020, 04724, 04727",
+      "definition" : "glutamine synthetase [EC:6.3.1.2]"
+   },
+   "K03403" : {
+      "name" : "chlH, bchH",
+      "pathway" : "00860",
+      "definition" : "magnesium chelatase subunit H [EC:6.6.1.1]"
+   },
+   "K01835" : {
+      "name" : "pgm",
+      "pathway" : "00010, 00030, 00052, 00230, 00500, 00520, 00521",
+      "definition" : "phosphoglucomutase [EC:5.4.2.2]"
+   },
+   "K11308" : {
+      "name" : "MYST1, MOF, KAT8",
+      "pathway" : "",
+      "definition" : "histone acetyltransferase MYST1 [EC:2.3.1.48]"
+   },
+   "K08343" : {
+      "name" : "ATG3",
+      "pathway" : "04140",
+      "definition" : "ubiquitin-like-conjugating enzyme ATG3 [EC:6.3.2.19]"
+   },
+   "K09540" : {
+      "name" : "SEC63, DNAJC23",
+      "pathway" : "03060, 04141",
+      "definition" : "translocation protein SEC63"
+   },
+   "K04649" : {
+      "name" : "HIP2, UBC1",
+      "pathway" : "04120",
+      "definition" : "ubiquitin-conjugating enzyme (huntingtin interacting protein 2) [EC:6.3.2.19]"
+   },
+   "K08505" : {
+      "name" : "SFT1",
+      "pathway" : "04130",
+      "definition" : "protein transport protein SFT1"
+   },
+   "K00134" : {
+      "name" : "GAPDH, gapA",
+      "pathway" : "00010, 00710, 01200, 01230, 04066, 05010",
+      "definition" : "glyceraldehyde 3-phosphate dehydrogenase [EC:1.2.1.12]"
+   },
+   "K10570" : {
+      "name" : "ERCC8, CKN1, CSA",
+      "pathway" : "03420, 04120",
+      "definition" : "DNA excision repair protein ERCC-8"
+   },
+   "K02985" : {
+      "name" : "RP-S3e, RPS3",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S3e"
+   },
+   "K02920" : {
+      "name" : "RP-L36e, RPL36",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L36e"
+   },
+   "K12590" : {
+      "name" : "RRP46, EXOSC5",
+      "pathway" : "03018",
+      "definition" : "exosome complex component RRP46"
+   },
+   "K00703" : {
+      "name" : "E2.4.1.21, glgA",
+      "pathway" : "00500",
+      "definition" : "starch synthase [EC:2.4.1.21]"
+   },
+   "K03256" : {
+      "name" : "TRM6, GCD10",
+      "pathway" : "",
+      "definition" : "tRNA (adenine-N(1)-)-methyltransferase non-catalytic subunit"
+   },
+   "K10632" : {
+      "name" : "BRAP",
+      "pathway" : "04014",
+      "definition" : "BRCA1-associated protein [EC:6.3.2.19]"
+   },
+   "K08106" : {
+      "name" : "CHST15",
+      "pathway" : "00532",
+      "definition" : "N-acetylgalactosamine 4-sulfate 6-O-sulfotransferase [EC:2.8.2.33]"
+   },
+   "K05663" : {
+      "name" : "ABC.ATM",
+      "pathway" : "02010",
+      "definition" : "mitochondrial ABC transporter ATM"
+   },
+   "K06972" : {
+      "name" : "K06972",
+      "pathway" : ""
+   },
+   "K00818" : {
+      "name" : "E2.6.1.11, argD",
+      "pathway" : "00330, 01210, 01230",
+      "definition" : "acetylornithine aminotransferase [EC:2.6.1.11]"
+   },
+   "K03070" : {
+      "name" : "secA",
+      "pathway" : "03060, 03070",
+      "definition" : "preprotein translocase subunit SecA"
+   },
+   "K02929" : {
+      "name" : "RP-L44e, RPL44",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L44e"
+   },
+   "K07033" : {
+      "name" : "K07033",
+      "pathway" : ""
+   },
+   "K13148" : {
+      "name" : "CPSF3L, INTS11",
+      "pathway" : "",
+      "definition" : "integrator complex subunit 11 [EC:3.1.27.-]"
+   },
+   "K01414" : {
+      "name" : "prlC",
+      "pathway" : "",
+      "definition" : "oligopeptidase A [EC:3.4.24.70]"
+   },
+   "K06215" : {
+      "name" : "pdxS, pdx1",
+      "pathway" : "00750",
+      "definition" : "pyridoxal 5'-phosphate synthase pdxS subunit [EC:4.3.3.6]"
+   },
+   "K01845" : {
+      "name" : "hemL",
+      "pathway" : "00860",
+      "definition" : "glutamate-1-semialdehyde 2,1-aminomutase [EC:5.4.3.8]"
+   },
+   "K01610" : {
+      "name" : "E4.1.1.49, pckA",
+      "pathway" : "00010, 00020, 00620, 00710, 01200",
+      "definition" : "phosphoenolpyruvate carboxykinase (ATP) [EC:4.1.1.49]"
+   },
+   "K00228" : {
+      "name" : "CPOX, hemF",
+      "pathway" : "00860",
+      "definition" : "coproporphyrinogen III oxidase [EC:1.3.3.3]"
+   },
+   "K10690" : {
+      "name" : "UBE2X",
+      "pathway" : "",
+      "definition" : "ubiquitin-conjugating enzyme E2, other [EC:6.3.2.19]"
+   },
+   "K14387" : {
+      "name" : "SLC5A7, CHT1",
+      "pathway" : "04725, 05231",
+      "definition" : "solute carrier family 5 (high affinity choline transporter), member 7"
+   },
+   "K02932" : {
+      "name" : "RP-L5e, RPL5",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L5e"
+   },
+   "K00140" : {
+      "name" : "mmsA, iolA, ALDH6A1",
+      "pathway" : "00280, 00410, 00562, 00640, 01200",
+      "definition" : "malonate-semialdehyde dehydrogenase (acetylating) / methylmalonate-semialdehyde dehydrogenase [EC:1.2.1.18 1.2.1.27]"
+   },
+   "K03405" : {
+      "name" : "chlI, bchI",
+      "pathway" : "00860",
+      "definition" : "magnesium chelatase subunit I [EC:6.6.1.1]"
+   },
+   "K01802" : {
+      "name" : "E5.2.1.8",
+      "pathway" : "",
+      "definition" : "peptidylprolyl isomerase [EC:5.2.1.8]"
+   },
+   "K00611" : {
+      "name" : "OTC, argF, argI",
+      "pathway" : "00330, 01230",
+      "definition" : "ornithine carbamoyltransferase [EC:2.1.3.3]"
+   },
+   "K13289" : {
+      "name" : "CTSA",
+      "pathway" : "04142, 04614",
+      "definition" : "cathepsin A (carboxypeptidase C) [EC:3.4.16.5]"
+   },
+   "K02921" : {
+      "name" : "RP-L37Ae, RPL37A",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L37Ae"
+   },
+   "K10144" : {
+      "name" : "RCHY1, PIRH2",
+      "pathway" : "04115, 04120, 05162",
+      "definition" : "RING finger and CHY zinc finger domain-containing protein 1 [EC:6.3.2.19]"
+   },
+   "K01466" : {
+      "name" : "allB",
+      "pathway" : "00230",
+      "definition" : "allantoinase [EC:3.5.2.5]"
+   },
+   "K09522" : {
+      "name" : "DNAJC2",
+      "pathway" : "",
+      "definition" : "DnaJ homolog subfamily C member 2"
+   },
+   "K01602" : {
+      "name" : "rbcS",
+      "pathway" : "00630, 00710, 01200",
+      "definition" : "ribulose-bisphosphate carboxylase small chain [EC:4.1.1.39]"
+   },
+   "K11155" : {
+      "name" : "DGAT1",
+      "pathway" : "00561, 00830, 04975",
+      "definition" : "diacylglycerol O-acyltransferase 1 [EC:2.3.1.20 2.3.1.75 2.3.1.76]"
+   },
+   "K02541" : {
+      "name" : "MCM3",
+      "pathway" : "03030, 04110, 04111, 04113",
+      "definition" : "DNA replication licensing factor MCM3 [EC:3.6.4.12]"
+   },
+   "K02953" : {
+      "name" : "RP-S13e, RPS13",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S13e"
+   },
+   "K02717" : {
+      "name" : "psbP",
+      "pathway" : "00195",
+      "definition" : "photosystem II oxygen-evolving enhancer protein 2"
+   },
+   "K01081" : {
+      "name" : "E3.1.3.5",
+      "pathway" : "00230, 00240, 00760",
+      "definition" : "5'-nucleotidase [EC:3.1.3.5]"
+   },
+   "K11807" : {
+      "name" : "WDTC1",
+      "pathway" : "",
+      "definition" : "WD and tetratricopeptide repeats protein 1"
+   },
+   "K00232" : {
+      "name" : "E1.3.3.6, ACOX1, ACOX3",
+      "pathway" : "00071, 00592, 01040, 01212, 03320, 04024, 04146",
+      "definition" : "acyl-CoA oxidase [EC:1.3.3.6]"
+   },
+   "K10747" : {
+      "name" : "LIG1",
+      "pathway" : "03030, 03410, 03420, 03430",
+      "definition" : "DNA ligase 1 [EC:6.5.1.1 6.5.1.6 6.5.1.7]"
+   },
+   "K08495" : {
+      "name" : "GOSR1, GOS1",
+      "pathway" : "04130",
+      "definition" : "golgi SNAP receptor complex member 1"
+   },
+   "K02636" : {
+      "name" : "petC",
+      "pathway" : "00195",
+      "definition" : "cytochrome b6-f complex iron-sulfur subunit [EC:1.10.9.1]"
+   },
+   "K01634" : {
+      "name" : "SGPL1, DPL1",
+      "pathway" : "00600, 04071",
+      "definition" : "sphinganine-1-phosphate aldolase [EC:4.1.2.27]"
+   },
+   "K06883" : {
+      "name" : "K06883",
+      "pathway" : ""
+   },
+   "K01937" : {
+      "name" : "pyrG, CTPS",
+      "pathway" : "00240",
+      "definition" : "CTP synthase [EC:6.3.4.2]"
+   },
+   "K13095" : {
+      "name" : "SF1",
+      "pathway" : "",
+      "definition" : "splicing factor 1"
+   },
+   "K03248" : {
+      "name" : "EIF3G",
+      "pathway" : "03013",
+      "definition" : "translation initiation factor 3 subunit G"
+   },
+   "K09140" : {
+      "name" : "TSR3",
+      "pathway" : "",
+      "definition" : "pre-rRNA-processing protein TSR3"
+   },
+   "K00365" : {
+      "name" : "uaZ",
+      "pathway" : "00230, 00232",
+      "definition" : "urate oxidase [EC:1.7.3.3]"
+   },
+   "K00026" : {
+      "name" : "MDH2",
+      "pathway" : "00020, 00270, 00620, 00630, 00710, 01200",
+      "definition" : "malate dehydrogenase [EC:1.1.1.37]"
+   },
+   "K03428" : {
+      "name" : "E2.1.1.11, chlM, bchM",
+      "pathway" : "00860",
+      "definition" : "magnesium-protoporphyrin O-methyltransferase [EC:2.1.1.11]"
+   },
+   "K03626" : {
+      "name" : "EGD2, NACA",
+      "pathway" : "",
+      "definition" : "nascent polypeptide-associated complex subunit alpha"
+   },
+   "K02883" : {
+      "name" : "RP-L18e, RPL18",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L18e"
+   },
+   "K09919" : {
+      "name" : "K09919",
+      "pathway" : "",
+      "definition" : "hypothetical protein"
+   },
+   "K01897" : {
+      "name" : "ACSL, fadD",
+      "pathway" : "00061, 00071, 01212, 03320, 04146, 04920",
+      "definition" : "long-chain acyl-CoA synthetase [EC:6.2.1.3]"
+   },
+   "K05931" : {
+      "name" : "CARM1, PRMT4",
+      "pathway" : "",
+      "definition" : "histone-arginine methyltransferase CARM1 [EC:2.1.1.125]"
+   },
+   "K02267" : {
+      "name" : "COX6B",
+      "pathway" : "00190, 04260, 04932, 05010, 05012, 05016",
+      "definition" : "cytochrome c oxidase subunit 6b"
+   },
+   "K01883" : {
+      "name" : "CARS, cysS",
+      "pathway" : "00970",
+      "definition" : "cysteinyl-tRNA synthetase [EC:6.1.1.16]"
+   },
+   "K01955" : {
+      "name" : "carB, CPA2",
+      "pathway" : "00240, 00250",
+      "definition" : "carbamoyl-phosphate synthase large subunit [EC:6.3.5.5]"
+   },
+   "K00384" : {
+      "name" : "trxB",
+      "pathway" : "00240, 00450",
+      "definition" : "thioredoxin reductase (NADPH) [EC:1.8.1.9]"
+   },
+   "K01661" : {
+      "name" : "menB",
+      "pathway" : "00130",
+      "definition" : "naphthoate synthase [EC:4.1.3.36]"
+   },
+   "K01362" : {
+      "name" : "E3.4.21.-",
+      "pathway" : ""
+   },
+   "K12619" : {
+      "name" : "XRN2, RAT1",
+      "pathway" : "03008, 03018",
+      "definition" : "5'-3' exoribonuclease 2 [EC:3.1.13.-]"
+   },
+   "K02727" : {
+      "name" : "PSMA3",
+      "pathway" : "03050",
+      "definition" : "20S proteasome subunit alpha 7 [EC:3.4.25.1]"
+   },
+   "K01647" : {
+      "name" : "CS, gltA",
+      "pathway" : "00020, 00630, 01200, 01210, 01230",
+      "definition" : "citrate synthase [EC:2.3.3.1]"
+   },
+   "K03263" : {
+      "name" : "EIF5A",
+      "pathway" : "",
+      "definition" : "translation initiation factor 5A"
+   },
+   "K14674" : {
+      "name" : "TGL4",
+      "pathway" : "00100, 00561, 00564, 00565, 00590, 00591, 00592",
+      "definition" : "TAG lipase / steryl ester hydrolase / phospholipase A2 / LPA acyltransferase [EC:3.1.1.3 3.1.1.13 3.1.1.4 2.3.1.51]"
+   },
+   "K08515" : {
+      "name" : "VAMP7",
+      "pathway" : "04130",
+      "definition" : "vesicle-associated membrane protein 7"
+   },
+   "K03341" : {
+      "name" : "SEPSECS",
+      "pathway" : "00450, 00970",
+      "definition" : "O-phospho-L-seryl-tRNASec:L-selenocysteinyl-tRNA synthase [EC:2.9.1.2]"
+   },
+   "K07977" : {
+      "name" : "ARF",
+      "pathway" : "",
+      "definition" : "Arf/Sar family, other"
+   },
+   "K03386" : {
+      "name" : "E1.11.1.15, PRDX, ahpC",
+      "pathway" : "",
+      "definition" : "peroxiredoxin (alkyl hydroperoxide reductase subunit C) [EC:1.11.1.15]"
+   },
+   "K02638" : {
+      "name" : "petE",
+      "pathway" : "00195",
+      "definition" : "plastocyanin"
+   },
+   "K05955" : {
+      "name" : "FNTA",
+      "pathway" : "00900",
+      "definition" : "protein farnesyltransferase/geranylgeranyltransferase type-1 subunit alpha [EC:2.5.1.58 2.5.1.59]"
+   },
+   "K03106" : {
+      "name" : "SRP54, ffh",
+      "pathway" : "03060, 03070",
+      "definition" : "signal recognition particle subunit SRP54"
+   },
+   "K03245" : {
+      "name" : "EIF3J",
+      "pathway" : "03013",
+      "definition" : "translation initiation factor 3 subunit J"
+   },
+   "K09550" : {
+      "name" : "PFDN4",
+      "pathway" : "",
+      "definition" : "prefoldin subunit 4"
+   },
+   "K02960" : {
+      "name" : "RP-S16e, RPS16",
+      "pathway" : "03010",
+      "definition" : "small subunit ribosomal protein S16e"
+   },
+   "K02262" : {
+      "name" : "COX3",
+      "pathway" : "00190, 04260, 04932, 05010, 05012, 05016",
+      "definition" : "cytochrome c oxidase subunit 3"
+   },
+   "K02936" : {
+      "name" : "RP-L7Ae, RPL7A",
+      "pathway" : "03010",
+      "definition" : "large subunit ribosomal protein L7Ae"
+   },
+   "K03364" : {
+      "name" : "CDH1",
+      "pathway" : "04110, 04111, 04120, 04914",
+      "definition" : "cell division cycle 20-like protein 1, cofactor of APC complex"
+   },
+   "K05298" : {
+      "name" : "GAPA",
+      "pathway" : "00710, 01200",
+      "definition" : "glyceraldehyde-3-phosphate dehydrogenase (NADP+) (phosphorylating) [EC:1.2.1.13]"
+   },
+   "K01887" : {
+      "name" : "RARS, argS",
+      "pathway" : "00970",
+      "definition" : "arginyl-tRNA synthetase [EC:6.1.1.19]"
+   },
+   "K08896" : {
+      "name" : "BMX, ETK",
+      "pathway" : "",
+      "definition" : "cytoplasmic tyrosine-protein kinase BMX [EC:2.7.10.2]"
+   },
+   "K07375" : {
+      "name" : "TUBB",
+      "pathway" : "04145, 04540, 05130",
+      "definition" : "tubulin beta"
+   },
+   "K13125" : {
+      "name" : "NOSIP",
+      "pathway" : "",
+      "definition" : "nitric oxide synthase-interacting protein"
+   },
+   "K01876" : {
+      "name" : "DARS, aspS",
+      "pathway" : "00970",
+      "definition" : "aspartyl-tRNA synthetase [EC:6.1.1.12]"
+   },
+   "K13510" : {
+      "name" : "LPCAT1_2",
+      "pathway" : "00564, 00565",
+      "definition" : "lysophosphatidylcholine acyltransferase / lyso-PAF acetyltransferase [EC:2.3.1.23 2.3.1.67]"
+   },
+   "K02160" : {
+      "name" : "accB, bccP",
+      "pathway" : "00061, 00253, 00620, 00640, 00720, 01200, 01212",
+      "definition" : "acetyl-CoA carboxylase biotin carboxyl carrier protein"
+   },
+   "K10412" : {
+      "name" : "DNAL4",
+      "pathway" : "05016",
+      "definition" : "dynein light chain 4, axonemal"
+   },
+   "K08915" : {
+      "name" : "LHCB4",
+      "pathway" : "00196",
+      "definition" : "light-harvesting complex II chlorophyll a/b binding protein 4"
+   },
+   "K00615" : {
+      "name" : "E2.2.1.1, tktA, tktB",
+      "pathway" : "00030, 00710, 01051, 01200, 01230",
+      "definition" : "transketolase [EC:2.2.1.1]"
+   },
+   "K00106" : {
+      "name" : "XDH",
+      "pathway" : "00230, 00232, 00983, 04146",
+      "definition" : "xanthine dehydrogenase/oxidase [EC:1.17.1.4 1.17.3.2]"
+   },
+   "K01507" : {
+      "name" : "ppa",
+      "pathway" : "00190",
+      "definition" : "inorganic pyrophosphatase [EC:3.6.1.1]"
+   },
+   "K03018" : {
+      "name" : "RPC1, POLR3A",
+      "pathway" : "00230, 00240, 03020, 04623, 05169",
+      "definition" : "DNA-directed RNA polymerase III subunit RPC1 [EC:2.7.7.6]"
+   },
+   "K01836" : {
+      "name" : "E5.4.2.3",
+      "pathway" : "00520",
+      "definition" : "phosphoacetylglucosamine mutase [EC:5.4.2.3]"
+   },
+   "K01866" : {
+      "name" : "YARS, tyrS",
+      "pathway" : "00970",
+      "definition" : "tyrosyl-tRNA synthetase [EC:6.1.1.1]"
+   },
+   "K06158" : {
+      "name" : "ABCF3",
+      "pathway" : "",
+      "definition" : "ATP-binding cassette, subfamily F, member 3"
+   },
+   "K00958" : {
+      "name" : "sat, met3",
+      "pathway" : "00230, 00261, 00450, 00920",
+      "definition" : "sulfate adenylyltransferase [EC:2.7.7.4]"
+   },
+   "K03527" : {
+      "name" : "ispH, lytB",
+      "pathway" : "00900",
+      "definition" : "4-hydroxy-3-methylbut-2-enyl diphosphate reductase [EC:1.17.1.2]"
+   },
+   "K01873" : {
+      "name" : "VARS, valS",
+      "pathway" : "00970",
+      "definition" : "valyl-tRNA synthetase [EC:6.1.1.9]"
+   },
+   "K02838" : {
+      "name" : "frr, MRRF, RRF",
+      "pathway" : "",
+      "definition" : "ribosome recycling factor"
+   },
+   "K11462" : {
+      "name" : "EED",
+      "pathway" : "",
+      "definition" : "polycomb protein EED"
+   }
+}
