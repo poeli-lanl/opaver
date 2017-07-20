@@ -4,18 +4,28 @@ Omics Pathway Viewer is a web-based tool to integrate transcriptomics and proteo
 
 Dependency:
 
-	R Bioconductor Pathview - http://www.bioconductor.org/packages/release/bioc/html/pathview.html
+R Bioconductor Pathview - http://www.bioconductor.org/packages/release/bioc/html/pathview.html
 
-Example:
+To install Pathview, start R and enter:
 
-	scripts/omics_pathway_viewer.pl \
-		-a Phototropin_3_Samples_Mutant_A4_117vs116.txt \
-		-t Phototropin_transcriptomics.txt \
-		-o output \
-		-k ko_info.json \
-		-y pathway_info.json
+```R
+## try http:// if https:// URLs are not supported
+source("https://bioconductor.org/biocLite.R")
+biocLite("pathview")
+```
 
-	scripts/omics_pathway_viewer_Pathview.R \
-		--pwy=exp_pathway.txt \
-		--exp=exp_gene.txt \
-		--outdir=output
+Usage:
+
+```bash
+scripts/omics_pathway_viewer.pl \
+	-a Phototropin_3_Samples_Mutant_A4_117vs116.txt \
+	-t Phototropin_transcriptomics.txt \
+	-o output \
+	-k ko_info.json \
+	-y pathway_info.json
+
+scripts/omics_pathway_viewer_Pathview.R \
+	--pwy=exp_pathway.txt \
+	--exp=exp_gene.txt \
+	--outdir=output
+```
