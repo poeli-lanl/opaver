@@ -126,8 +126,9 @@ omics.pathViewer.drawMap = function(mapid, showicon, org) {
 	//load expression/annotation json file
 	$.getJSON( expjson, function(data){
 		omics.common.annojson=data;
-	})
-	.fail(function() { alert( "ERROR: Failed to read json file from "+expjson+"." ); });
+	}).fail(
+		function() { alert( "ERROR: Failed to read json file from "+expjson+"." ); }
+	);
 
 	//load KGML
 	$.ajax({
@@ -157,7 +158,7 @@ omics.pathViewer.drawMap = function(mapid, showicon, org) {
 			});
 			$("#"+mapdiv+" .compound-area").tooltipster({contentAsHTML: true, arrow: false, offsetX: 4, offsetY: 20, position: 'right', interactive: true});
 
-			//ORTHOLOG
+			//ENZYME
 			$(data).find( "entry[type='"+type+"'] > graphics" ).each(function(){
 				var url = $(this).parent().attr("link");
 				var name = $(this).parent().attr("name");
@@ -175,12 +176,10 @@ omics.pathViewer.drawMap = function(mapid, showicon, org) {
 				var idarray = idstring.split(" ");
 				var ids = $.map( idarray, function( id, i ) {
 					//for UNKNOWN reason, annojson became undefined occasionally
-					//the temporary solution is trying to load again
+					//the temporary solution is trying to reload again
 					//if( typeof(annojson) == 'undefined' ){
 					//	$.getJSON( expjson, function(data){annojson=data;});
 					//}
-					//move annojson out of function might 
-
 					if( omics.common.isDefined(omics.common.annojson[id]) ){
 						return id;
 					}
@@ -201,7 +200,6 @@ omics.pathViewer.drawMap = function(mapid, showicon, org) {
 						contentdom.html( tolnum );
 						contentdom.css( "left", x+"px" );
 						contentdom.css( "top", y+"px" );
-						
 					}
 					//add proteomic gene number icon
 					if( $(omics.common.annojson[id].prot).length ){
@@ -260,7 +258,7 @@ omics.pathViewer.drawMap = function(mapid, showicon, org) {
 						var theaddom = $('<thead>');
 						$('<tr>').append( $('<th>').html('Gene') )
 							 .append( $('<th>').html('P-value') )
-							 .append( $('<th>').html('115:114') )
+							 .append( $('<th>').html('logFC') )
 							 .appendTo(theaddom);
 						
 						var tbodydom = $('<tbody>');
@@ -301,7 +299,6 @@ omics.pathViewer.drawMap = function(mapid, showicon, org) {
 						tabledom.append(tbodydom);
 						tooltipcontent.append(tabledom);
 					}
-
 				});
 
 				if( ids.length && !omics.common.isDefined(omics.common.global_overview_pwy[mapid]) ){

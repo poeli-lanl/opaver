@@ -1,0 +1,135 @@
+construct	KEGG/PubChem	FC_adt3456_S	Pval	Order
+"1,5-Anhydroglucitol"	C07326			1
+1-Monopalmitin	14900	1.069091032		2
+22-Ketocholesterol	C00187			3
+"2-Butyne-1,4-diol"	C02497			4
+2-Deoxyerythritol	18302	-1.191549523		5
+2-Monoolein	5319879	-1.325464048		6
+3-Aminoisobutyric acid	C05145			7
+3-Hydroxypropionic acid	C01013	1.30175418		8
+3-Hydroxypyridine	C02502	1.105194962		9
+3-Indoleacetonitrile	C02938			10
+4-aminobutyric acid	C00334	1.558351848		11
+4-Hydroxybenzoic acid	C00156			12
+5-Aminovaleric acid	C00431	-1.126399341		13
+5'-methylthioadenosine	C00170	2.38127076		14
+6-deoxy-D-glucose	C02522	10.66332035		15
+Aconitic Acid	C00417			16
+alanine	C00041	1.899258796		17
+allose	C01487	1.17301755		18
+alpha-Tocopherol	C02477	1.07781289		19
+ascorbate	C00072	-1.168538296		20
+a-Sitosterol	C01753	-1.007075091		21
+aspartic acid	C00049	-1.022317524		22
+beta-Alanine	C00099	1.683028178		23
+beta-Mannosylglycerate	C11544	1.111749727		24
+caprylic acid	C06423	-1.197665774		25
+cellobiose	C01971	1.079406023		26
+citric acid	C00158	2.584026183		27
+conduritol b epoxide	9989541			28
+creatine degr	C00300	1.285736984		29
+D-(glycerol 1-phosphate)	C00093	1.009740111		30
+D-alanyl-D-alanine	C00993			31
+D-Arabitol	C01904	2.647221778		32
+Dehydroascorbic Acid	C05422	-1.011130173		33
+D-erythronolactone	5325915	-1.003724348		34
+D-erythro-sphingosine	C00319	1.114933057		35
+d-Glucoheptose	76599	1.14048065		36
+D-Glyceric acid	C00258	3.67210532		37
+Diglycerol	42953	1.965398563		38
+Dihydroxyacetone	C00184	1.484590324		39
+Erythrose	C01796			40
+fructose	C00095	1.107074916		41
+fructose-6-phosphate	C00085	4.412337494		42
+fucose	C01019	-1.039022114		43
+fumaric acid	C00122	-1.35812619		44
+Galactinol	C01235	1.250064414		45
+Galactonic acid	C00880	1.319509954		46
+galactose	C00124	1.315432833		47
+Gentiobiose	C08240			48
+Glucoheptonic acid	25588	2.531828103		49
+gluconic acid	C00257	-1.710001377		50
+Gluconic lactone	C00198			51
+glucose	C00031	1.265104591		52
+Glucose-1-phosphate	C00103	-1.683663077		53
+Glucose-1-phosphate	C00388	-1.683663077		54
+glutamic acid	C00025	3.950564163		55
+glutamine	C00064	1.043005633		56
+glycerol	C00116	1.128150519		57
+glycine	C00037	1.298555466		58
+glycolic acid	C00160	3.562055805		59
+heptadecanoic acid	10465	-1.451525791		60
+Isoleucine	C00407	1.346420284		61
+Isomaltose	C00252	1.174551555		62
+Isopropyl-beta-D-thiogalactopyranoside	656894	-1.986010117		63
+L-4-Hydroxyphenylglycine	C12323			64
+lactic acid	C00186	-1.467796814		65
+Lactobionic Acid	7314	1.071290715		66
+lactose	C00243	-1.048147972		67
+L-Allothreonine	C05519	4.036553425		68
+Leucrose	165577			69
+Levoglucosan	2724705	1.105443022		70
+L-glutamic acid	C00025	-1.309810676		71
+L-homoserine	C00263	2.653327578		72
+linoleic acid	C01595	-1.566691271		73
+linolenic acid	C06427	1.032789419		74
+L-Malic acid	C00149	2.0501718		75
+L-Threose	5460672			76
+lysine	C00047	1.497998293		77
+Lyxose	C00476	-1.074598309		78
+maleic acid	C01384	-1.252196929		79
+maltose	C00208			80
+maltotriose	C01835	1.086078396		81
+mannose	C00159	-1.105948148		82
+melibiose	C05402	-2.163846141		83
+methionine	C01733	-1.150059275		84
+Methyl Phosphate	13130	1.299049101		85
+Methyl-beta-D-galactopyranoside	C03619			86
+Methylmalonic acid	C02170	1.201774409		87
+Monoolein	5283468	1.017186134		88
+myo-inositol	C00137	1.189958375		89
+Myristic Acid	C06424			90
+naphthalene	C00829			91
+naringin	C09789	-1.650503875		92
+Neohesperidin	C09806	1.184362589		93
+N-Methyl-DL-alanine	5288725	1.660012941		94
+noradrenaline	C00547	1.119519404		95
+ornithine	C00077	1.19708777		96
+O-Succinylhomoserine	C01118			97
+oxalic acid	C00209	1.12436132		98
+oxoproline	C01879	-1.421335577		99
+palmitic acid	C00249	-1.11534698		100
+Phenyl beta-D-glucopyranoside	C03097	-2.129692253		101
+phenylalanine	C00079	-1.611487931		102
+phosphate	C00009	-1.71506164		103
+Phytol	C01389	-1.115067911		104
+phytosphingosine	C12144			105
+proline	C00148	1.922939642		106
+putrescine	C00134	1.275672954		107
+pyrophosphate	C00013	1.087202349		108
+Pyrrole-2-Carboxylic Acid	C05942			109
+Pyruvic acid	C00022			110
+raffinose	C00492	-1.225701488		111
+ribitol	C00474			112
+ribitol (IS)	IS			113
+salicin	C01451	-2.059619247		114
+Sedoheptulose	C02076	-1.67057042		115
+serine	C00065	1.939546471		116
+shikimic acid	C00493	-15.6738656		117
+sorbitol	C00794	104.1184259		118
+sorbose	C00247			119
+stearic acid	C01530	1.041784541		120
+succinic acid	C00042	-1.450675158		121
+sucrose	C00089	1.579657348		122
+Tagatose	C00795	1.551912544		123
+Threitol	C16884	1.251828978		124
+Threonic acid	C01620	1.202427351		125
+threonine	C00188	1.174491057		126
+trans-sinapinic acid	C00482	-1.762450156		127
+trehalose	C01083	-1.029690812		128
+urea	C00086	-1.001984031		129
+valine	C00183	1.358933276		130
+Vanillylmandelic acid	C05584	-3.547203764		131
+xylitol	C00379	-1.902682166		132
+xylose	C00181	-1.207743497		133
+Zymosterol	C05437	1.09294438		134

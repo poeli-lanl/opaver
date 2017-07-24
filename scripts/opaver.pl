@@ -6,10 +6,11 @@
 # Po-E (Paul) Li
 # B-11
 # Los Alamos National Lab.
-
+#
+# 2017/07/21
+# - add support for metabolic expression data
 # 2015/05/23
 # - add codes to take average proteomic data if genes has multiple expression level
-
 use strict;
 use Getopt::Long;
 use FindBin qw($Bin);
@@ -24,6 +25,8 @@ my $res=GetOptions( \%opt,
     'prot_pv_cutoff|ap=s',
     'tran|t=s',
     'tran_pv_cutoff|tp=s',
+    'meta|m=s',
+    'meta_pv_cutoff|mp=s',
     'outdir|o=s',
     'prefix|p=s',
     'koinfojson|k=s',
@@ -41,14 +44,20 @@ my $prefix  = defined $opt{prefix} ? $opt{prefix} : "output";
 my $outdir  = defined $opt{outdir} ? $opt{outdir} : "./$prefix";
 my $prot_p  = defined $opt{prot_pv_cutoff} ? $opt{prot_pv_cutoff} : 0.05;
 my $tran_p  = defined $opt{tran_pv_cutoff} ? $opt{tran_pv_cutoff} : 0.05;
-my $kojson  = defined $opt{koinfojson} ? $opt{koinfojson} : "$outdir/ko_info.json";
-my $pwyjson = defined $opt{pwyinfojson} ? $opt{pwyinfojson} : "$outdir/pathway_info.json";
-my ($koinfo,$pwyinfo,$map,$prot,$tran,$pathway,$gene_exp,$geneid2ko);
+my $meta_p  = defined $opt{meta_pv_cutoff} ? $opt{meta_pv_cutoff} : 0.05;
+my $kojson  = defined $opt{koinfojson} ? $opt{koinfojson} : "$outdir/info_ko.json";
+my $pwyjson = defined $opt{pwyinfojson} ? $opt{pwyinfojson} : "$outdir/info_pathway.json";
+my ($koinfo,$pwyinfo,$map,$pathway,$gene_exp,$geneid2ko);
 
-$koinfo = &retrieveKoInfoJson( $kojson ) if -e $kojson;
+#init directory
+`mkdir -p $outdir`;
+die "[ERROR] Can't create output directory $outdir: $!\n" unless -d $outdir;
+
+#init KEGG info
+$koinfo = &retrieveKoInfoJson( $kojson ) if -s $kojson;
 
 #init pathway info
-if( -e $pwyjson ){
+if( -s $pwyjson ){
 	$pwyinfo = &retrievePathwayInfoJson($pwyjson);
 }
 if( ! defined $pwyinfo->{"00010"} ){
@@ -56,52 +65,76 @@ if( ! defined $pwyinfo->{"00010"} ){
 	&writeJSON($pwyinfo, $pwyjson);
 }
 
-`mkdir -p $outdir`;
-die "[ERROR] Can't create output directory: $!\n" unless -d $outdir;
-
 my $time = time;
 
-print STDERR "\n[INFO] Parsing TRAN files...\n";
-my ($t_pos,$t_neg) = &parseTran($opt{tran});
-print STDERR "\n[INFO] Parsing PROT files...\n";
-my ($p_pos,$p_neg) = &parseProt($opt{prot});
+print STDERR "[INFO] Parsing TRAN files...\n";
+my ($tran, $t_pos, $t_neg) = &parseExpressionFile($opt{tran}, $opt{tran_pv_cutoff}, "tran");
+print STDERR "[INFO] Parsing PROT files...\n";
+my ($prot, $p_pos, $p_neg) = &parseExpressionFile($opt{prot}, $opt{prot_pv_cutoff}, "prot");
+print STDERR "[INFO] Parsing METAB files...\n";
+my ($meta, $m_pos, $m_neg) = &parseExpressionFile($opt{meta}, $opt{meta_pv_cutoff}, "meta");
 
-foreach my $ko ( keys $tran ){
+foreach my $ko ( keys %$tran ){
 	my @mapid = split /, /, $koinfo->{$ko}->{pathway};
 	foreach my $mapid (@mapid){
 		$map->{$mapid}->{$ko}->{tran} = $tran->{$ko};
-		$map->{$mapid}->{$ko}->{info} = $koinfo->{$ko} if !defined $map->{$mapid}->{$ko}->{info};
+		$map->{$mapid}->{$ko}->{info} = $koinfo->{$ko};
 	}
 }
 
-foreach my $ko ( keys $prot ){
+foreach my $ko ( keys %$prot ){
 	my @mapid = split /, /, $koinfo->{$ko}->{pathway};
 	foreach my $mapid (@mapid){
 		$map->{$mapid}->{$ko}->{prot} = $prot->{$ko};
-		$map->{$mapid}->{$ko}->{info} = $koinfo->{$ko} if !defined $map->{$mapid}->{$ko}->{info};
+		$map->{$mapid}->{$ko}->{info} = $koinfo->{$ko};
 	}
 }
 
-print STDERR "Writing expression data...";
-open OUT, ">$outdir/exp_gene.txt" or die "[ERROR] Can't write expression file: $!\n";
-print OUT "KO\tPROT_GENE\tTRAN_GENE\tPROT\tTRAN\n";
+foreach my $ko ( keys %$meta ){
+	my @mapid = split /, /, $koinfo->{$ko}->{pathway};
+	foreach my $mapid (@mapid){
+		$map->{$mapid}->{$ko}->{cpd} = $meta->{$ko};
+		$map->{$mapid}->{$ko}->{info} = $koinfo->{$ko};
+	}
+}
+
+print STDERR "Writing tran/prot expression data...";
+open GOUT, ">$outdir/exp_gene.txt" or die "[ERROR] Can't write expression file: $!\n";
+open MOUT, ">$outdir/exp_cpd.txt" or die "[ERROR] Can't write expression file: $!\n";
+print GOUT "KO\tPROT_GENE\tTRAN_GENE\tPROT\tTRAN\n";
+print MOUT "KO\tCOMPOUND\tFC\n";
+
 foreach my $ko ( keys %$gene_exp ){
 	next unless $ko;
-	my $p  = $gene_exp->{$ko}->{prot}->{val};
-	my $t  = $gene_exp->{$ko}->{tran}->{val};
-	my $pg = $gene_exp->{$ko}->{prot}->{gene};
-	my $tg = $gene_exp->{$ko}->{tran}->{gene};
-
-	printf OUT "%s\t%s\t%s\t%s\t%s\n",
-		$ko,
-		defined $pg ? $pg : "",
-		defined $tg ? $tg : "",
-		#defined $p  ? ($p>0?$p/$p_pos:$p/$p_neg) : "",
-		#defined $t  ? ($t>0?$t/$t_pos:$t/$t_neg) : "";
-		defined $p  ? $p : "",
-		defined $t  ? $t : "";
+	if( defined $gene_exp->{$ko}->{meta} ){
+		my $m  = $gene_exp->{$ko}->{meta}->{val};
+		my $mn = $gene_exp->{$ko}->{meta}->{name};
+		if( $m ne "" ){
+			printf MOUT "%s\t%s\t%s\n",
+				$ko,
+				defined $mn ? $mn : "",
+				defined $m  ? $m : "";
+		}
+	}
+	else{
+		my $p  = $gene_exp->{$ko}->{prot}->{val};
+		my $t  = $gene_exp->{$ko}->{tran}->{val};
+		my $pg = $gene_exp->{$ko}->{prot}->{name};
+		my $tg = $gene_exp->{$ko}->{tran}->{name};
+		if( $p ne "" || $t ne "" ){
+			printf GOUT "%s\t%s\t%s\t%s\t%s\n",
+				$ko,
+				defined $pg ? $pg : "",
+				defined $tg ? $tg : "",
+				#defined $p  ? ($p>0?$p/$p_pos:$p/$p_neg) : "",
+				#defined $t  ? ($t>0?$t/$t_pos:$t/$t_neg) : "";
+				defined $p  ? $p : "",
+				defined $t  ? $t : "";
+		}
+	}
 }
-close OUT;
+close GOUT;
+close MOUT;
 print STDERR "Done\n";
 
 print STDERR "Writing pathway list...";
@@ -112,37 +145,43 @@ foreach my $mapid ( sort {$pathway->{$b}<=>$pathway->{$a}} keys %$pathway ){
 close OUT;
 print STDERR "Done\n";
 
-print STDERR "Writing expression JSON files...";
+print STDERR "Writing expression JSON files for KEGG maps...";
 foreach my $mapid ( keys %$map ){
     &writeJSON($map->{$mapid}, "$outdir/ko$mapid.exp.json");
 }
 print STDERR "Done\n";
 
 print STDERR "Writing KO JSON files...";
-&writeJSON($koinfo, "$outdir/ko_info.json");
+&writeJSON($koinfo, $kojson);
 print STDERR "Done\n";
 
 ####################################################################################
 
-sub parseTran {
-	my $file = shift;
+sub parseExpressionFile {
+	my ($file, $pval_cutoff, $type) = @_;
+	my $data;
 	my $max_pos=0;
 	my $max_neg=0;
 
-	open TRANS, $file or die "[ERROR] Can't open transcriptomics data: $!\n";
-	foreach (<TRANS>){
+	open EXP, $file or die "[ERROR] Can't open expression data: $!\n";
+	foreach(<EXP>){
 		chomp;
-		next if /^GENE/;
-		my ($gene,$logfc,$logcpm,$pvalue,$fdr,$pfam,$kog,$ec,$kostr,$go) = split /\t/, $_;
+		#skip header
+		next if /^gene/i;
+		next if /Pval/;
+		next if /^#/;
+
+		my ($gene,$kostr,$logfc,$pvalue) = split /\t/, $_;
+		$pvalue = 0 if $pvalue eq "";
 		next if !$kostr;
 		
 		$kostr =~ s/"//g;
 		my @temp = split /,/, $kostr;
 
 		foreach my $ko ( @temp ){
-			next if $ko !~ /^K/;
+			next if $ko !~ /^(K|C)/;
 			$geneid2ko->{$gene} = $ko;
-			next if $pvalue > $tran_p;
+			next if $pvalue > $pval_cutoff;
 			
 			if($logfc > 0){
 				$max_pos = $logfc if $logfc > $max_pos;
@@ -151,84 +190,22 @@ sub parseTran {
 				$max_neg = abs($logfc) if abs($logfc) > $max_neg;
 			}
 
-			$tran->{$ko}->{$gene}->{logfc}=$logfc;
-			$tran->{$ko}->{$gene}->{pvalue}=$pvalue;
+			$data->{$ko}->{$gene}->{logfc}=$logfc;
+			$data->{$ko}->{$gene}->{pvalue}=$pvalue;
 
-			&getKoInfo($ko);
+			&getKeggInfo($ko);
 			
-			if( abs($logfc) > abs($gene_exp->{$ko}->{tran}->{val}) ){
-				$gene_exp->{$ko}->{tran}->{val} = $logfc;
-				$gene_exp->{$ko}->{tran}->{gene}= $gene;
+			if( abs($logfc) > abs($gene_exp->{$ko}->{$type}->{val}) ){
+				$gene_exp->{$ko}->{$type}->{val} = $logfc;
+				$gene_exp->{$ko}->{$type}->{name}= $gene;
 			}
-			print "$gene\t$ko\t$logfc\n";
+			print STDERR "$gene\t$ko\t$logfc\n";
 
 			die "[ERROR] Conflict geneId <=> ko mapping: $gene => $geneid2ko->{$gene} and $ko!\n" if defined $geneid2ko->{$gene} && $geneid2ko->{$gene} ne $ko; 
 		}
 	}
-	close TRANS;
-	return ($max_pos,$max_neg);
-}
-
-sub parseProt {
-	my $file = shift;
-	my $max_pos = 0;
-	my $max_neg = 0;
-
-	open PROT, $file or die "[ERROR] Can't open proteomics data: $!\n";
-	foreach (<PROT>){
-		chomp;
-		next if /^N/; #skip header
-		next if /^$/; #skip header
-		next if /^#/; #skip header
-		my ($n,$unused,$total,$cov,$cov_50,$cov_95,$acc,$gene,$spe,$pep,$exlvl,$pval) = split /\t/, $_;
-		$pval ||= 0;
-		next if !$exlvl;
-		next if $pval > $prot_p;
-		my $ko = $geneid2ko->{$gene};
-		next unless $ko;
-
-		#modified to combine more than 1 results
-		$prot->{$ko}->{$gene}->{logfc}||=0;
-		$prot->{$ko}->{$gene}->{logfc}+=$exlvl;
-		$prot->{$ko}->{$gene}->{pvalue}||=0;
-		$prot->{$ko}->{$gene}->{pvalue}+=$pval;
-		$prot->{$ko}->{$gene}->{logfc_cnt}||=0;
-		$prot->{$ko}->{$gene}->{logfc_cnt}++;
-		&getKoInfo($ko);
-		
-		print "$gene\t$ko\t$exlvl\n";
-	}
-	close PROT;
-
-	foreach my $ko (keys $prot){
-		foreach my $gene (keys $prot->{$ko}){
-			my $exlvl_tol = $prot->{$ko}->{$gene}->{logfc};
-			my $pvalue_tol = $prot->{$ko}->{$gene}->{pvalue};
-			my $cnt = $prot->{$ko}->{$gene}->{logfc_cnt};
-			delete $prot->{$ko}->{$gene}->{logfc_cnt};
-
-			$prot->{$ko}->{$gene}->{logfc} = log2($exlvl_tol/$cnt);
-			$prot->{$ko}->{$gene}->{pvalue} = $pvalue_tol/$cnt;
-
-			my $exlvl = $prot->{$ko}->{$gene}->{logfc};
-	
-			if($exlvl > 0){
-				$max_pos = $exlvl if $exlvl > $max_pos;
-			}
-			else{
-				$max_neg = abs($exlvl) if abs($exlvl) > $max_neg;
-			}
-		
-			$gene_exp->{$ko}->{prot}->{val}||=0;
-			my $val = $gene_exp->{$ko}->{prot}->{val};
-
-			if( abs($exlvl) > abs($val) ){
-				$gene_exp->{$ko}->{prot}->{val} =$exlvl;
-				$gene_exp->{$ko}->{prot}->{gene}=$gene;
-			}
-		}
-	}
-	return ($max_pos,$max_neg);
+	close EXP;
+	return ($data,$max_pos,$max_neg);
 }
 
 sub log2 {
@@ -282,7 +259,7 @@ sub builtPathwayInfoJson {
 	return $pwy;
 }
 
-sub getKoInfo {
+sub getKeggInfo {
 	my $ko = shift;
 	my @p;
 
@@ -298,10 +275,10 @@ sub getKoInfo {
 		# URL for service
 	    my $info;
 	    my $url = "http://rest.kegg.jp/get";
-		my $response = $ua->post("$url/ko:$ko");
-	
+		my $response = $ua->post("$url/$ko");
+
 		# Check for HTTP error codes
-		print STDERR "No ko:$ko info found.\n" unless ($response->is_success); 
+		print STDERR "No $ko info found.\n" unless ($response->is_success); 
 		  
 		# Output the entry
 		my $content = $response->content();
@@ -312,13 +289,16 @@ sub getKoInfo {
 			last if $line =~ /^\w+/ && $pwyflag;
 			$pwyflag = 1 if $line =~ /PATHWAY\s+/;
 			if( $pwyflag ){
-				if( $line =~ /\s+ko(\d+)/ ){
+				# koXXXXXX for KO, mapXXXXXX for compound
+				if( $line =~ /\s+ko(\d+)/ || $line =~ /\s+map(\d+)/ ){
 					push @p, $1; 
 					$pathway->{$1} = 1;
 				}
 			}
 	        else{
 	            $info->{name}       = $1 if $line =~ /NAME\s+(.*);?$/;
+	            $info->{formula}    = $1 if $line =~ /FORMULA\s+(.*)$/;
+	            $info->{definition} = $1 if $line =~ /COMMENT\s+(.*)$/; # for compound record, e.g. http://rest.kegg.jp/get/C01290
 	            $info->{definition} = $1 if $line =~ /DEFINITION\s+(.*)$/;
 	        }
 		}
@@ -335,14 +315,19 @@ sub timeInterval{
 
 sub usage {
 print <<__END__;
+OPaver (Omics Pathway Viewer is a web-based viewer to omics data to KEGG maps.
 
-$0 [OPTIONS] -a <PROT> -t <TRAN>
-	--prot|a              protein expression data
-	--tran|t              transcriptom expression data
+Version: v0.3
+
+$0 [OPTIONS] -a <PROT> -t <TRAN> -m <META>
+	--prot|a              proteomic expression data
+	--tran|t              transcriptomic expression data
+	--meta|m              metabolic expression data
 
 [OPTIONS]
 	--prot_pv_cutoff|ap   pvalue cutoff, default is 0.05
 	--tran_pv_cutoff|tp   pvalue cutoff, default is 0.05
+	--meta_pv_cutoff|mp   pvalue cutoff, default is 0.05
 	--outdir|o
 	--prefix|p
 	--koinfojson|k
