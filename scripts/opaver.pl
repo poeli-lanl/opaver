@@ -315,7 +315,8 @@ sub timeInterval{
 
 sub usage {
 print <<__END__;
-OPaver (Omics Pathway Viewer is a web-based viewer to omics data to KEGG maps.
+OPaver (Omics Pathway Viewer) is a web-based viewer to provide 
+an integrated and interactive visualization of omics data in KEGG maps.
 
 Version: v0.3
 

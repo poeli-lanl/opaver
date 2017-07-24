@@ -17,15 +17,79 @@ biocLite("pathview")
 Usage:
 
 ```bash
-scripts/omics_pathway_viewer.pl \
-	-a Phototropin_3_Samples_Mutant_A4_117vs116.txt \
-	-t Phototropin_transcriptomics.txt \
-	-o output \
-	-k ko_info.json \
-	-y pathway_info.json
+OPaver (Omics Pathway Viewer is a web-based viewer to omics data to KEGG maps.
 
-scripts/omics_pathway_viewer_Pathview.R \
-	--pwy=exp_pathway.txt \
-	--exp=exp_gene.txt \
-	--outdir=output
+Version: v0.3
+
+$0 [OPTIONS] -a <PROT> -t <TRAN> -m <META>
+	--prot|a              proteomic expression data
+	--tran|t              transcriptomic expression data
+	--meta|m              metabolic expression data
+
+[OPTIONS]
+	--prot_pv_cutoff|ap   pvalue cutoff, default is 0.05
+	--tran_pv_cutoff|tp   pvalue cutoff, default is 0.05
+	--meta_pv_cutoff|mp   pvalue cutoff, default is 0.05
+	--outdir|o
+	--prefix|p
+	--koinfojson|k
+	--pwyinfojson|y
 ```
+
+```bash
+      opaver.r
+
+      Arguments:
+      --pwy=<PATH>  - path of exp_pathway.txt
+      --exp=<PATH>  - path of exp_gene.txt
+      --cpd=<PATH>  - path of exp_cpd.txt
+      --wd=<DIR>    - working directory (default: ./)
+      --help        - print this help
+ 
+      Example:
+	  ./opaver.r --wd=output\n\n
+```
+
+Example for a 3 time points dataset:
+
+```
+cd test/metabolic_multi_timepoints
+```
+
+Run following commands or simplely `sh run.sh`:
+
+```bash
+mkdir output_4wk output_6wk output_8wk
+
+# Run opaver.pl to gather KEGG info and expression info of time point 4wk
+../../scripts/opaver.pl -a FC_WC_4wk_S_Pro.txt -t FC_WC_4wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_4wk.txt --outdir output_4wk
+
+# Copy KEGG map information with other time points. This step is optional but recommended. It will save a lot of time querying KEGG over internet.
+cp output_4wk/info_*.json output_6wk
+cp output_4wk/info_*.json output_8wk
+
+# Process 6wk and 8wk
+../../scripts/opaver.pl -a FC_WC_6wk_S_Pro.txt -t FC_WC_6wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_6wk.txt --outdir output_6wk
+../../scripts/opaver.pl -a FC_WC_8wk_S_Pro.txt -t FC_WC_8wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_8wk.txt --outdir output_8wk
+
+# Run opaver.r to generate color coded KEGG map
+../../scripts/opaver.r --wd=output_4wk
+../../scripts/opaver.r --wd=output_6wk
+../../scripts/opaver.r --wd=output_8wk
+
+# link output to the viewer's data directory
+cd ../../data
+ln -s ../test/metabolic_multi_timepoints .
+```
+
+Open viewer with default browser in MacOS:
+
+```
+python -m http.server 8000 &
+open "http://localhost:8000/pathway.html?data=metabolic_multi_timepoints&tp=output_6wk"
+```
+
+Screenshots:
+
+![opaver_screenshot1] (images/opaver_screenshot1.png)
+![opaver_screenshot2] (images/opaver_screenshot2.png)

@@ -14,14 +14,14 @@ if("--help" %in% args) {
       opaver.r
 
       Arguments:
-      --pwy=<PATH>     - path of exp_pathway.txt
-      --exp=<PATH>     - path of exp_gene.txt
-      --cpd=<PATH>     - path of exp_cpd.txt
-      --outdir=<DIR>   - output directory
-      --help           - print this help
+      --pwy=<PATH>  - path of exp_pathway.txt
+      --exp=<PATH>  - path of exp_gene.txt
+      --cpd=<PATH>  - path of exp_cpd.txt
+      --wd=<DIR>    - working directory (default: .)
+      --help        - print this help
  
       Example:
-	  ./opaver.r --pwy=output/exp_pathway.txt --exp=output/exp_gene.txt --outdir=output\n\n")
+	  ./opaver.r --wd=output\n\n")
 
 	q(save="no")
 }
@@ -37,11 +37,16 @@ expFile <- argsL$exp
 cpdFile <- argsL$cpd
 dir     <- argsL$outdir
 
-## load pathway
+## set outdir as working dir by default
+if(is.null(dir)) {
+	dir <- getwd()
+}
+setwd(dir)
+
+## load pathway, gene expression data and metabolic data 
 if(is.null(argsL$pwy)) {
 	pwyFile <- paste(dir, "/exp_pathway.txt", sep="")
 }
-## load expression data
 if(is.null(argsL$exp)) {
 	expFile <- paste(dir, "/exp_gene.txt", sep="")
 }
@@ -55,12 +60,6 @@ options(bitmapType="cairo")
 pathway<-read.table(file=pwyFile, sep="\t", colClasses="character", quote="") 
 gene_matrix_table<-read.table(file=expFile, sep="\t", header=TRUE)
 cpd_matrix_table<-read.table(file=cpdFile, sep="\t", header=TRUE, quote="")
-
-## set outdir as working dir
-if(is.null(dir)) {
-	dir <- getwd()
-}
-setwd(dir)
 
 #only keep sample logFC columns
 gene_matrix <- as.matrix(gene_matrix_table[,4:length(gene_matrix_table[1,])])
