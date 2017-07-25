@@ -436,7 +436,8 @@
 								
 								var tbodydom = $('<tbody>');
 								$.each(annojson[id].prot,function(gene,ginfo){
-									$('<tr>').append( $('<td>').html( gene ) )
+									var url_gene = '<a href="https://www.ncbi.nlm.nih.gov/gene/?term='+gene+'" target="_new">'+gene+'</a>';
+									$('<tr>').append( $('<td>').html( url_gene ) )
 											.append( $('<td>').html( ginfo.pvalue ) )
 											.append( $('<td>').html( ginfo.logfc ) )
 											.appendTo(tbodydom);
@@ -456,12 +457,13 @@
 								var theaddom = $('<thead>');
 								$('<tr>').append( $('<th>').html('Gene') )
 										.append( $('<th>').html('P-value') )
-										.append( $('<th>').html('logFC') )
+										.append( $('<th>').html('FC') )
 										.appendTo(theaddom);
 								
 								var tbodydom = $('<tbody>');
 								$.each(annojson[id].tran,function(gene,ginfo){
-									$('<tr>').append( $('<td>').html( gene ) )
+									var url_gene = '<a href="https://www.ncbi.nlm.nih.gov/gene/?term='+gene+'" target="_new">'+gene+'</a>';
+									$('<tr>').append( $('<td>').html( url_gene ) )
 											.append( $('<td>').html( ginfo.pvalue ) )
 											.append( $('<td>').html( ginfo.logfc ) )
 											.appendTo(tbodydom);
