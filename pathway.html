@@ -74,8 +74,11 @@
     					//drawMap(mapdiv, $('#pathway-selector').val(), showicon, org, dir, tppool[(cnt+1)%idx], false);
     					cnt++;
   					}, this.value*1000 );
+
+					$(this).parent().css({"background-color": "#38c", "border-color": "#38c", "color": "#fff", "text-shadow": "0 1px 0 #059"});
 				}
 				else{
+					$(this).parent().removeAttr( 'style' );
 					window.clearInterval(interval);
 				}
 			});
