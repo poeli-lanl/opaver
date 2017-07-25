@@ -63,6 +63,19 @@ Example:
 	  ./opaver.r --wd=output
 ```
 
+### Input Expression Data
+
+The expression data must be a tab delimited plain text file with following format:
+
+| Column | Name | Description                                                     | 
+|--------|------|-----------------------------------------------------------------| 
+| 1      | NAME | Gene symbol, locus, compound name or any other names (required) | 
+| 2      | KO   | kegg orthology number (required)                                | 
+| 3      | FC   | Fold change                                                     | 
+| 4      | PVAL | P-Value                                                         | 
+
+The file can have more than 4 columns but only the first 4 columns will be processed for now.
+
 ### Example for a 3 time points dataset
 
 Change directory to the example dir: 
