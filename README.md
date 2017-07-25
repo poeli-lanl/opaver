@@ -11,6 +11,7 @@ The dataset for above animations is provided and pre-processed. Simply follow th
 
 ```bash
 tar -xzf test/metabolic_multi_timepoints.tar.gz -C test/
+cd opaver_web
 python -m http.server 8000 &
 open "http://localhost:8000/pathway.html?data=metabolic_multi_timepoints&tp=output_4wk"
 ```
@@ -81,7 +82,7 @@ The file can have more than 4 columns but only the first 4 columns will be proce
 Change directory to the example dir: 
 
 ```
-cd test/metabolic_multi_timepoints
+cd test/metabolic_multi_timepoints/
 ```
 
 Create output directories for 3 time points:
@@ -132,8 +133,8 @@ cp output_4wk/info_*.json output_8wk
 ../../scripts/opaver.r --wd=output_8wk
 
 # link output to the viewer's data directory
-cd ../../data
-ln -s ../test/metabolic_multi_timepoints .
+cd ../../opaver_web/data/
+ln -s ../../test/metabolic_multi_timepoints .
 ```
 
 Open viewer with default browser in MacOS:

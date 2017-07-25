@@ -1,12 +1,12 @@
-#omicsPathViewer a {
-	cursor: pointer;
-}
+body > div[data-role=page] { padding: 1em; overflow: auto !important;}
 
-#omicsPathViewer {
+a {cursor: pointer;}
+
+#keggmap {
 	padding: 0px;
 	position:relative;
 }
-#omicsPathViewer img{
+#keggmap img{
 	padding: 0px;
 	margin: 0px;
 	top: 0px;
@@ -17,7 +17,7 @@
 	position:absolute;
 }
 
-#omicsPathViewer > div.main_title {
+#keggmap > div.main_title {
 	font-family: 'Open Sans', sans-serif;
 	font-size: 0.9em;
 	z-index: 1000;
@@ -29,7 +29,7 @@
 	position: absolute;
 }
 
-#omicsPathViewer > div.pathway-legend {
+#keggmap > div.pathway-legend {
 	position: absolute;
 	right: 300px;
 	top: 25px;
@@ -38,7 +38,7 @@
 	border: 1px solid #111;
 }
 
-#omicsPathViewer > div.pathway-legend > span {
+#keggmap > div.pathway-legend > span {
 	width: 50%;
 	height: 100%;
 	padding: 0px;
@@ -48,20 +48,20 @@
 	font-family: 'Open Sans', sans-serif;
 }
 
-#omicsPathViewer .compound-area {
+.compound-area {
 	width: 9px;
 	height: 9px;
 	position: absolute;
 	z-index: 1000;
 }
 
-#omicsPathViewer .compound-area .target {
+.compound-area .target {
 	border-radius: 50%;
 	border: 1px solid #000;
 	background: #FF0000;
 }
 
-#omicsPathViewer .enzyme-area {
+.enzyme-area {
 	width: 46px;
 	height: 15px;
 	position: absolute;
@@ -75,17 +75,17 @@
 	z-index: 1000;
 }
 
-#omicsPathViewer .enzyme-area.glow {
+.enzyme-area.glow {
 	border: 1px solid #FFBC00;
 	box-shadow: inset 0 0 5px #DD2323, /* inner white */ 0 0 20px #FFBC00;
 }
 
-#omicsPathViewer .enzyme-area-target{
+.enzyme-area-target{
 	/*border: 1px solid #000;
 	background: pink;*/
 }
 
-#omicsPathViewer div.gene-number-icon {
+div.gene-number-icon {
 	cursor: pointer;
 	background: #0078c9;
 	font-family: 'Open Sans', sans-serif;
@@ -100,7 +100,7 @@
 	text-shadow: none;
 }
 
-#omicsPathViewer span.tag-label {
+span.tag-label {
 	cursor: pointer;
 	font-family: 'Open Sans', sans-serif;
 	padding-bottom: 5px;
@@ -151,4 +151,3 @@
 	float: left;
 	color: #B20000;
 }
-

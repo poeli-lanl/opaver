@@ -14,18 +14,13 @@
 	<script src="javascript/jquery.tsv-0.96.min.js"></script>
 
 	<script>
-		var data       = GetURLParameter("data")  || "output";
-		var tpdir      = GetURLParameter("tp")    || "default";
+		var data       = GetURLParameter("data") || "output";
+		var tpdir      = GetURLParameter("tp") || "default";
 		var mapid      = GetURLParameter("mapid") || "00230";
 		var showicon   = GetURLParameter("showicon");
 		var org        = GetURLParameter("org");
-		var interval;
 		var prev_mapid = [];
-
-		$( document ).ready(function() {
-			drawMap("keggmap", mapid, showicon, org, "data/"+data, tpdir, true);
-			addSelector("keggmap", mapid, "data/"+data, tpdir);
-		});
+		var annojson;
 
 		var global_overview_pwy = {
 			"01100": "Metabolic pathways",
@@ -38,54 +33,19 @@
 			"01220": "Degradation of aromatic compounds"
 		};
 
-		//
-		// addSelector
-		// 
+		$( document ).ready(function() {
+			drawMap("keggmap", mapid, showicon, org, "data/"+data, tpdir);
+			addSelector("keggmap", mapid, "data/"+data, tpdir);
+		});
 
+		// KEGG map and time point selector
 		function addSelector(mapdiv, mapid, dir, tpdir){
 			// default time point settings file
 			var settings_json = dir+'/settings.json';
-			//var selectdivdom = $('<div class="ui-field-contain">');
-			selectdivdom = $('<fieldset data-role="controlgroup" data-type="horizontal" data-mini="true">');
-			selectdivdom.append($('<legend>Select a timepoint and map:</legend>'));
-
-			// add auto play switch
-			selectdom = $('<select id="autoplay-switch" data-mini="true"><option value="off">Autoplay OFF</option><option value="3">Autoplay ON (3s)</option><option value="6">Autoplay ON (6s)</option><option value="10">Autoplay ON (10s)</option></select>');
-			selectdom.on("change",function(){
-				if( this.value != "off" ){
-					var tppool = []
-					var idx = 0
-					var cnt = 0
-
-					if( interval ){
-						window.clearInterval(interval);
-					}
-
-					$("#timepoint-selector option").each(function(){
-						tppool.push(this.value)
-						if( $('#timepoint-selector').val() == this.value ){
-							cnt = idx;
-						}
-						idx++
-					});
-
-					interval = window.setInterval( function() {
-						$('#timepoint-selector').val(tppool[(cnt+1)%idx]).change()
-    					//drawMap(mapdiv, $('#pathway-selector').val(), showicon, org, dir, tppool[(cnt+1)%idx], false);
-    					cnt++;
-  					}, this.value*1000 );
-
-					$(this).parent().css({"background-color": "#38c", "border-color": "#38c", "color": "#fff", "text-shadow": "0 1px 0 #059"});
-				}
-				else{
-					$(this).parent().removeAttr( 'style' );
-					window.clearInterval(interval);
-				}
-			});
-			selectdivdom.append(selectdom);
 
 			// Time point selector
-			var prepselect1 = $.getJSON( settings_json, function(data){
+			$.getJSON( settings_json, function(data){
+				var selectdivdom = $('<div class="ui-field-contain">');
 				var selectdom = $('<select name="timepoint-selector" id="timepoint-selector" data-mini="true">');
 				$.each(data, function(idx, tpinfo){
 					select_flag=""
@@ -98,17 +58,30 @@
 
 				selectdom.on( "change", function(){
 					if( this.value ){
-						drawMap(mapdiv, $('#pathway-selector').val(), showicon, org, dir, this.value, false);
+						drawMap(mapdiv, $('#pathway-selector').val(), showicon, org, dir, this.value);
 					}
 				});
 
-				selectdivdom.append(selectdom);				
+				selectdivdom.append($('<label for="timepoint-selector" style="width:inherit;">Time point: </label>'));
+				selectdivdom.append(selectdom);
+				$("#"+mapdiv).before(selectdivdom);
+				selectdom.selectmenu({ inline: true })
+
+				//codes for sorting options
+				var selectList = $('#featuredSelectField option');
+				selectList.sort(function(a,b){
+					a = a.value;
+					b = b.value;
+					return a-b;
+				});
+				$('#featuredSelectField').html(selectList);
 			});
 
 			// KEGG map selector
 			var pwytab = dir+'/'+tpdir+'/exp_pathway.txt';
 			// retrieve the list of all KEGG map at the time point
-			var prepselect2 = $.get( pwytab, function(data){
+			$.get( pwytab, function(data){
+				var selectdivdom = $('<div class="ui-field-contain">');
 				var selectdom = $('<select name="pathway-selector" id="pathway-selector" data-mini="true">');
 				var tsv = $.tsv.parseRows(data);
 				$.each(tsv, function(idx,pwy){
@@ -124,150 +97,113 @@
 
 				selectdom.on("change",function(){
 					if( this.value ){
-						drawMap(mapdiv, this.value, showicon, org, dir, $('#timepoint-selector').val(), true);
+						drawMap(mapdiv, this.value, showicon, org, dir, $('#timepoint-selector').val());
 					}
 				});
+				
+				selectdivdom.append($('<label for="pathway-selector" style="width:inherit;">Jump to KEGG Pathway Map:</label>'));
 				selectdivdom.append(selectdom);
-			});
-
-			$.when( prepselect1, prepselect2 ).done(function ( v1, v2 ) {
 				$("#"+mapdiv).before(selectdivdom);
-				$("select").selectmenu({ inline: true, nativeMenu: true })
+				selectdom.selectmenu({ inline: true })
+
+				//codes for sorting options
+				var selectList = $('#featuredSelectField option');
+				selectList.sort(function(a,b){
+					a = a.value;
+					b = b.value;
+					return a-b;
+				});
+				$('#featuredSelectField').html(selectList);
 			});
 		}
 
-		//
-		// drawMap
-		// 
-
-		function drawMap(mapdiv, mapid, gene_show, org, dir, tp, loadKGML) {
+		function drawMap(mapdiv, mapid, gene_show, org, dir, tp) {
 			mapid      = mapid;                               //initial map
 			showicon   = showicon || 2;                       //show number of genes icon if number of genes > gene_show
 			org        = org || "ko";                         //default organism
 			type       = org === "ko" ? "ortholog" : "gene";  //enzyme rect type
 			var mapxml = dir+'/'+tp+'/'+org+mapid+'.xml';
 			var expjson = dir+'/'+tp+'/'+org+mapid+'.exp.json';
-			var mapImg;
-
-			//clean tooltipster and KEGG map
-			$("#"+mapdiv+" a").remove();
+			//clean map
+			$("#"+mapdiv).empty();
+			$(".tooltipster-base").remove();
 
 			//loading background pathway map		
-			//$("#"+mapdiv).width(0);
-			//$("#"+mapdiv).height(0);
-
-			if( $("#map-image").length ){
-				mapImg = $("#map-image")
-			}
-			else{
-				mapImg = $("<img id='map-image'>");
-				$("#"+mapdiv).append(mapImg);
-			}
-			
+			$("#"+mapdiv).width(0);
+			$("#"+mapdiv).height(0);
+			var mapImg = $("<img id='map-image'>");
 			mapImg.attr("src", dir+"/"+tp+'/'+org+mapid+".pathview.multi.png");
+			$("#"+mapdiv).append(mapImg);
 
 			mapImg.load(function(){
 				var originalWidth = $("#"+mapdiv+" img")[0].naturalWidth; 
 				var originalHeight = $("#"+mapdiv+" img")[0].naturalHeight;
 				$("#"+mapdiv).width(originalWidth);
 				$("#"+mapdiv).height(originalHeight);
-				$("#"+mapdiv+" div.main_title").remove();
 
 				//create map title
 				var titledom = $('<div class="main_title">');
 				var note = "";
 				if( typeof(global_overview_pwy[mapid]) != "undefined" ){ note = " [Global and overview pathways are not supported]"; }
-				titledom.html("Pathway: "+mapid+note+", Timepoint: "+tp);
+				titledom.html("Pathway: "+org+mapid+note+" ");
 
 				if( prev_mapid.length > 0 ){
 					var backbtn = $('<a href="#" data-mini="true" class="ui-btn ui-icon-back ui-btn-icon-notext ui-corner-all">');
 					backbtn.on("click",function(){
 						mapid = prev_mapid.pop(); //the first one is current map
 						mapid = prev_mapid.pop();
-						drawMap("keggmap", mapid, showicon, org, dir, true);
+						drawMap("keggmap", mapid, showicon, org, dir);
 					});
 					titledom.append(backbtn);
 				}
 				$("#"+mapdiv).append(titledom);
 			});
 
-			// load KGML
-			if( loadKGML ){
-				$.ajax({
-					type: "get",
-					url: mapxml,
-					dataType: "xml",
-					beforeSend: function(){
-						$.mobile.loading( "show", {
-								text: "Loading KEGG map"+mapid+"...",
-								textVisible: false,
-								theme: "b"
-						});
-					},
-					complete: function(){
-						$.mobile.loading( "hide" );
-					},
-					success: function(data) {
-						sessionStorage.kgml = (new XMLSerializer()).serializeToString(data);
-					},
-					error: function() {
-						var popupdom = $('<div data-role="popup" id="popupDialog" data-overlay-theme="b" data-theme="b" data-dismissible="false" style="max-width:400px;">');
-							var popupheader = $('<div data-role="header" data-theme="a">').append($('<h2>Pathway Not Available</h2>'));
-						popupdom.append(popupheader);
-						
-						var popmain = $('<div role="main" class="ui-content">')
-									.append($('<h3 class="ui-title">Global and overview pathways are not supported.</h3>'))
-									.append($('<p>Press OK to bring you back.</p>'))
-									.append($('<a href="#" class="ui-btn ui-corner-all ui-shadow ui-btn-inline ui-btn-b" data-rel="back">Ok</a>'));
-						popupdom.append(popmain);
-						popupdom.popup({
-							afterclose: function( event, ui ) {
-								mapid = prev_mapid.pop();
-								drawMap("keggmap", mapid, showicon);
-							}
-						});
-						//$("#"+mapdiv).append(popupdom);
-						popupdom.popup('open');
-					}
-				});
-			} // loadmap
-
 			//load expression/annotation json file
+			$.getJSON( expjson, function(data){
+				annojson = data;
+			}).fail( function(){
+				alert( "ERROR: Failed to read json file from "+expjson+"." );
+			});
+
+			//load KGML
 			$.ajax({
 				type: "get",
-				url: expjson,
-				dataType: "json",
+				url: mapxml,
+				dataType: "xml",
 				beforeSend: function(){
 					$.mobile.loading( "show", {
-							text: "Loading KEGG map"+mapid+"...",
-							textVisible: false,
-							theme: "b"
+        					text: "Loading KEGG map"+mapid+"...",
+        					textVisible: true,
+        					theme: "b"
 					});
 				},
 				complete: function(){
 					$.mobile.loading( "hide" );
 				},
-				success: function(annojson) {
-					// Add tooltip here
-					kgmldata = new DOMParser().parseFromString(sessionStorage.kgml, "text/xml");
-
+				success: function(data) {
 					//COMPOUND
-					$(kgmldata).find( "graphics[name^='C']" ).each(function(){
+					$(data).find( "graphics[name^='C']" ).each(function(){
 						var url = $(this).parent().attr("link");
 						var cid = $(this).attr("name"); //cpd id
 						var x = $(this).attr("x")-$(this).attr("width")/2;
 						var y = $(this).attr("y")-$(this).attr("height")/2;
-						var dom = "<a class='compound-area' href='"+url+"' target='new' title='cpd: "+cid+"' style='left:"+x+"px;top:"+y+"px;'></a>";
-						var jdom = $(dom);
-						jdom.tooltipster({interactive: true});
-						jdom.appendTo($("#"+mapdiv));
+						var dom;
+						dom = "<a class='compound-area' href='"+url+"' target='new' title='cpd: "+cid+" &lt;br/&gt; &lt;img src=&quot;http://rest.kegg.jp/get/"+cid+"/image&quot;/&gt;' style='left:"+x+"px;top:"+y+"px;'></a>";
+						$("#"+mapdiv).append(dom);
 
 						var tooltipcontent = $( '<div>' );
-
+						
+						//for UNKNOWN reason, annojson became undefined occasionally
+						//the temporary solution is trying to load again
+						if( typeof(annojson) == 'undefined' ){
+							$.getJSON( expjson, function(data){
+								annojson=data;
+							});
+						}
+						//move annojson out of "getJSON -> function" might help
 						if( typeof(annojson[cid]) == 'undefined' ){
-							tooltipcontent
-							    .append( $('<span class="tag-label">'+cid+'</span>') )
-							    .append( $('<img src="http://rest.kegg.jp/get/'+cid+'/image"></img>') );
+							$("#"+mapdiv+" .compound-area").tooltipster({contentAsHTML: true, arrow: false, offsetX: 4, offsetY: 20, position: 'right', interactive: true});
 						}
 						else{
 							var idtag = $('<span class="tag-label">'+cid+'</span>');
@@ -310,16 +246,16 @@
 								var tabledom = $('<table data-role="table" data-mode="reflow" class="gene-info ui-responsive">');
 								var theaddom = $('<thead>');
 								$('<tr>').append( $('<th>').html('Compound') )
-										.append( $('<th>').html('logFC') )
-										.append( $('<th>').html('P-value') )
-										.appendTo(theaddom);
+									 .append( $('<th>').html('logFC') )
+									 .append( $('<th>').html('P-value') )
+									 .appendTo(theaddom);
 								
 								var tbodydom = $('<tbody>');
 								$.each(annojson[cid].cpd, function( name, cinfo){
 									$('<tr>').append( $('<td>').html( name ) )
-											.append( $('<td>').html( cinfo.logfc ) )
-											.append( $('<td>').html( cinfo.pvalue ) )
-											.appendTo(tbodydom);
+										 .append( $('<td>').html( cinfo.logfc ) )
+										 .append( $('<td>').html( cinfo.pvalue ) )
+										 .appendTo(tbodydom);
 								});
 
 								tabledom.table();
@@ -327,13 +263,13 @@
 								tabledom.append(tbodydom);
 								tooltipcontent.append(tabledom);
 							}
+
+							$("#"+mapdiv+" .compound-area").tooltipster({content: tooltipcontent, arrow: false, offsetX: 4, offsetY: 20, position: 'right', interactive: true});
 						}
-						jdom.tooltipster('destroy');
-						jdom.tooltipster({content: tooltipcontent, arrow: false, offsetX: 4, offsetY: 20, position: 'right', interactive: true});
 					});
 
 					//ORTHOLOG
-					$(kgmldata).find( "entry[type='"+type+"'] > graphics" ).each(function(){
+					$(data).find( "entry[type='"+type+"'] > graphics" ).each(function(){
 						var url = $(this).parent().attr("link");
 						var name = $(this).parent().attr("name");
 						var x = $(this).attr("x")-1-$(this).attr("width")/2;
@@ -349,12 +285,12 @@
 						var idstring = name.replace(regex, "");
 						var idarray = idstring.split(" ");
 						var ids = $.map( idarray, function( id, i ) {
-							//for UNKNOWN reason, sessionStorage.annojson became undefined occasionally
+							//for UNKNOWN reason, annojson became undefined occasionally
 							//the temporary solution is trying to load again
-							if( typeof(sessionStorage.annojson) == 'undefined' ){
-								$.getJSON( expjson, function(data){sessionStorage.annojson=data;} );
+							if( typeof(annojson) == 'undefined' ){
+								$.getJSON( expjson, function(data){annojson=data;} );
 							}
-							//move sessionStorage.annojson out of "getJSON -> function" might help
+							//move annojson out of "getJSON -> function" might help
 							if( typeof(annojson[id]) != 'undefined' ){
 								return id;
 							}
@@ -433,17 +369,16 @@
 								var tabledom = $('<table data-role="table" data-mode="reflow" class="gene-info ui-responsive">');
 								var theaddom = $('<thead>');
 								$('<tr>').append( $('<th>').html('Gene') )
-										.append( $('<th>').html('P-value') )
-										.append( $('<th>').html('logFC') )
-										.appendTo(theaddom);
+									 .append( $('<th>').html('P-value') )
+									 .append( $('<th>').html('logFC') )
+									 .appendTo(theaddom);
 								
 								var tbodydom = $('<tbody>');
 								$.each(annojson[id].prot,function(gene,ginfo){
-									var url_gene = '<a href="https://www.ncbi.nlm.nih.gov/gene/?term='+gene+'" target="_new">'+gene+'</a>';
-									$('<tr>').append( $('<td>').html( url_gene ) )
-											.append( $('<td>').html( ginfo.pvalue ) )
-											.append( $('<td>').html( ginfo.logfc ) )
-											.appendTo(tbodydom);
+									$('<tr>').append( $('<td>').html( gene ) )
+										 .append( $('<td>').html( ginfo.pvalue ) )
+										 .append( $('<td>').html( ginfo.logfc ) )
+										 .appendTo(tbodydom);
 								});
 
 								tabledom.table();
@@ -459,17 +394,16 @@
 								var tabledom = $('<table data-role="table" data-mode="reflow" class="gene-info ui-responsive">');
 								var theaddom = $('<thead>');
 								$('<tr>').append( $('<th>').html('Gene') )
-										.append( $('<th>').html('P-value') )
-										.append( $('<th>').html('FC') )
-										.appendTo(theaddom);
+									 .append( $('<th>').html('P-value') )
+									 .append( $('<th>').html('logFC') )
+									 .appendTo(theaddom);
 								
 								var tbodydom = $('<tbody>');
 								$.each(annojson[id].tran,function(gene,ginfo){
-									var url_gene = '<a href="https://www.ncbi.nlm.nih.gov/gene/?term='+gene+'" target="_new">'+gene+'</a>';
-									$('<tr>').append( $('<td>').html( url_gene ) )
-											.append( $('<td>').html( ginfo.pvalue ) )
-											.append( $('<td>').html( ginfo.logfc ) )
-											.appendTo(tbodydom);
+									$('<tr>').append( $('<td>').html( gene ) )
+										 .append( $('<td>').html( ginfo.pvalue ) )
+										 .append( $('<td>').html( ginfo.logfc ) )
+										 .appendTo(tbodydom);
 								});
 
 								tabledom.table();
@@ -478,25 +412,42 @@
 								tooltipcontent.append(tabledom);
 							}
 
-							if( ids.length && typeof global_overview_pwy[mapid] === "undefined" ){
-								if( parseInt(tranIcon.html()) >= showicon ){
-									jdom.append(tranIcon)
-								}
-								if( parseInt(protIcon.html()) >= showicon ){
-									jdom.append(protIcon)
-								}
-								jdom.tooltipster('destroy');
-								jdom.tooltipster({content: tooltipcontent, arrow: false, interactive: true, offsetY: -100, position: 'right'});
-							}
 						});
+
+						if( ids.length && typeof global_overview_pwy[mapid] === "undefined" ){
+							if( parseInt(tranIcon.html()) >= showicon ){
+								jdom.append(tranIcon)
+							}
+							if( parseInt(protIcon.html()) >= showicon ){
+								jdom.append(protIcon)
+							}
+							jdom.tooltipster('destroy');
+							jdom.tooltipster({content: tooltipcontent, arrow: false, interactive: true, offsetY: -100, position: 'right'});
+						}
 					});
+					//save current mapid
+					prev_mapid.push(mapid);
 				},
 				error: function() {
-					alert( "ERROR: Failed to read json file from "+expjson+"." );
+					var popupdom = $('<div data-role="popup" id="popupDialog" data-overlay-theme="b" data-theme="b" data-dismissible="false" style="max-width:400px;">');
+    					var popupheader = $('<div data-role="header" data-theme="a">').append($('<h2>Pathway Not Available</h2>'));
+					popupdom.append(popupheader);
+					
+					var popmain = $('<div role="main" class="ui-content">')
+					    		.append($('<h3 class="ui-title">Global and overview pathways are not supported.</h3>'))
+					    		.append($('<p>Press OK to bring you back.</p>'))
+					    		.append($('<a href="#" class="ui-btn ui-corner-all ui-shadow ui-btn-inline ui-btn-b" data-rel="back">Ok</a>'));
+					popupdom.append(popmain);
+					popupdom.popup({
+						afterclose: function( event, ui ) {
+							mapid = prev_mapid.pop();
+							drawMap("keggmap", mapid, showicon);
+						}
+					});
+					//$("#"+mapdiv).append(popupdom);
+					popupdom.popup('open');
 				}
 			});
-			//save current mapid
-			prev_mapid.push(mapid);
 		}
 
 		function GetURLParameter(sParam)
