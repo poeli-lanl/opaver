@@ -5,6 +5,16 @@ Omics Pathway Viewer is a web-based tool to integrate transcriptomics and proteo
 ![opaver_autoplay] (images/opaver_autoplay.gif)
 ![opaver_features] (images/opaver_features.gif)
 
+### Quick Example
+
+The dataset for above animations is provided and pre-processed. Simply follow the command below after you download OPaver repo:
+
+```bash
+tar -xzf test/metabolic_multi_timepoints.tar.gz -C test/
+python -m http.server 8000 &
+open "http://localhost:8000/pathway.html?data=metabolic_multi_timepoints&tp=output_4wk"
+```
+
 ### Dependency
 
 R Bioconductor Pathview - http://www.bioconductor.org/packages/release/bioc/html/pathview.html
@@ -24,7 +34,7 @@ OPaver (Omics Pathway Viewer is a web-based viewer to omics data to KEGG maps.
 
 Version: v0.3
 
-$0 [OPTIONS] -a <PROT> -t <TRAN> -m <META>
+opaver.pl [OPTIONS] -a <PROT> -t <TRAN> -m <META>
 	--prot|a              proteomic expression data
 	--tran|t              transcriptomic expression data
 	--meta|m              metabolic expression data
@@ -40,30 +50,58 @@ $0 [OPTIONS] -a <PROT> -t <TRAN> -m <META>
 ```
 
 ```bash
-      opaver.r
+opaver.r --wd <DIR> [OPTIONS]
+      --wd=<DIR>     working directory (default: .)
 
-      Arguments:
-      --pwy=<PATH>  - path of exp_pathway.txt
-      --exp=<PATH>  - path of exp_gene.txt
-      --cpd=<PATH>  - path of exp_cpd.txt
-      --wd=<DIR>    - working directory (default: ./)
-      --help        - print this help
+[OPTIONS]
+      --pwy=<PATH>   path of exp_pathway.txt
+      --exp=<PATH>   path of exp_gene.txt
+      --cpd=<PATH>   path of exp_cpd.txt
+      --help         print this help
  
-      Example:
-	  ./opaver.r --wd=output\n\n
+Example:
+	  ./opaver.r --wd=output
 ```
 
 ### Example for a 3 time points dataset
+
+Change directory to the example dir: 
 
 ```
 cd test/metabolic_multi_timepoints
 ```
 
-Run following commands or simplely `sh run.sh`:
+Create output directories for 3 time points:
 
 ```bash
 mkdir output_4wk output_6wk output_8wk
+```
 
+Create `settings.json` using your favorite text editor:
+
+```text
+{
+   1 : {
+      "name" : "4wk",
+      "desc" : "FC_WC_4wk_S",
+      "dir" : "output_4wk"
+   },
+   2 : {
+      "name" : "6wk",
+      "desc" : "FC_WC_6wk_S",
+      "dir" : "output_6wk"
+   },
+   3 : {
+      "name" : "8wk",
+      "desc" : "FC_WC_8wk_S",
+      "dir" : "output_8wk"
+   }
+}
+```
+
+Run following commands or simplely `sh run.sh`:
+
+```
 # Run opaver.pl to gather KEGG info and expression info of time point 4wk
 ../../scripts/opaver.pl -a FC_WC_4wk_S_Pro.txt -t FC_WC_4wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_4wk.txt --outdir output_4wk
 
@@ -88,6 +126,7 @@ ln -s ../test/metabolic_multi_timepoints .
 Open viewer with default browser in MacOS:
 
 ```
+cd ../
 python -m http.server 8000 &
 open "http://localhost:8000/pathway.html?data=metabolic_multi_timepoints&tp=output_6wk"
 ```

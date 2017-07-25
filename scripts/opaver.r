@@ -11,16 +11,16 @@ if(length(args) < 1) {
 ## Help section
 if("--help" %in% args) {
   cat("
-      opaver.r
+opaver.r --wd <DIR> [OPTIONS]
+      --wd=<DIR>     working directory (default: .)
 
-      Arguments:
-      --pwy=<PATH>  - path of exp_pathway.txt
-      --exp=<PATH>  - path of exp_gene.txt
-      --cpd=<PATH>  - path of exp_cpd.txt
-      --wd=<DIR>    - working directory (default: .)
-      --help        - print this help
+[OPTIONS]
+      --pwy=<PATH>   path of exp_pathway.txt
+      --exp=<PATH>   path of exp_gene.txt
+      --cpd=<PATH>   path of exp_cpd.txt
+      --help         print this help
  
-      Example:
+Example:
 	  ./opaver.r --wd=output\n\n")
 
 	q(save="no")
