@@ -282,15 +282,15 @@ function drawMap(mapdiv, mapid, showicon, org, dir, tp, loadKGML) {
 								var tabledom = $('<table data-role="table" data-mode="reflow" class="gene-info ui-responsive">');
 								var theaddom = $('<thead>');
 								$('<tr>').append( $('<th>').html('Compound') )
-										.append( $('<th>').html('logFC') )
-										.append( $('<th>').html('P-value') )
+										.append( $('<th>').html('FC') )
+										//.append( $('<th>').html('P-value') )
 										.appendTo(theaddom);
 								
 								var tbodydom = $('<tbody>');
 								$.each(annojson[cid].cpd, function( name, cinfo){
 									$('<tr>').append( $('<td>').html( name ) )
 											.append( $('<td>').html( cinfo.logfc ) )
-											.append( $('<td>').html( cinfo.pvalue ) )
+											//.append( $('<td>').html( cinfo.pvalue ) )
 											.appendTo(tbodydom);
 								});
 
@@ -403,15 +403,15 @@ function drawMap(mapdiv, mapid, showicon, org, dir, tp, loadKGML) {
 								var tabledom = $('<table data-role="table" data-mode="reflow" class="gene-info ui-responsive">');
 								var theaddom = $('<thead>');
 								$('<tr>').append( $('<th>').html('Gene') )
-										.append( $('<th>').html('P-value') )
-										.append( $('<th>').html('logFC') )
+										//.append( $('<th>').html('P-value') )
+										.append( $('<th>').html('FC') )
 										.appendTo(theaddom);
 								
 								var tbodydom = $('<tbody>');
 								$.each(annojson[id].prot,function(gene,ginfo){
 									var url_gene = '<a href="https://www.ncbi.nlm.nih.gov/gene/?term='+gene+'" target="_new">'+gene+'</a>';
 									$('<tr>').append( $('<td>').html( url_gene ) )
-											.append( $('<td>').html( ginfo.pvalue ) )
+											//.append( $('<td>').html( ginfo.pvalue ) )
 											.append( $('<td>').html( ginfo.logfc ) )
 											.appendTo(tbodydom);
 								});
@@ -429,7 +429,7 @@ function drawMap(mapdiv, mapid, showicon, org, dir, tp, loadKGML) {
 								var tabledom = $('<table data-role="table" data-mode="reflow" class="gene-info ui-responsive">');
 								var theaddom = $('<thead>');
 								$('<tr>').append( $('<th>').html('Gene') )
-										.append( $('<th>').html('P-value') )
+										//.append( $('<th>').html('P-value') )
 										.append( $('<th>').html('FC') )
 										.appendTo(theaddom);
 								
@@ -437,7 +437,7 @@ function drawMap(mapdiv, mapid, showicon, org, dir, tp, loadKGML) {
 								$.each(annojson[id].tran,function(gene,ginfo){
 									var url_gene = '<a href="https://www.ncbi.nlm.nih.gov/gene/?term='+gene+'" target="_new">'+gene+'</a>';
 									$('<tr>').append( $('<td>').html( url_gene ) )
-											.append( $('<td>').html( ginfo.pvalue ) )
+											//.append( $('<td>').html( ginfo.pvalue ) )
 											.append( $('<td>').html( ginfo.logfc ) )
 											.appendTo(tbodydom);
 								});
@@ -467,7 +467,7 @@ function drawMap(mapdiv, mapid, showicon, org, dir, tp, loadKGML) {
 						var entry_name = $(this).parent().attr("name");
 						var mapid = entry_name.replace( "path:"+org, "");
 						var width = $(this).attr("width")
-						var height = $(this).attr("height")
+						var height = Number($(this).attr("height"))+2
 						var x = $(this).attr("x")-width/2;
 						var y = $(this).attr("y")-height/2;
 						
