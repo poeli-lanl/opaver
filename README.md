@@ -144,3 +144,10 @@ cd ../
 python -m http.server 8000 &
 open "http://localhost:8000/pathway.html?data=metabolic_multi_timepoints&tp=output_6wk"
 ```
+
+### Future Works
+
+1. Identifier is limited to KO# since the KEGG ortholog pathway is being considered only currently. Additional ID types support by Pathview can be added (gene ID, symbol, locus...etc).
+2. EC# comes with most of the gene annotation but Pathview doesn't support to use EC# as gene identifier.
+3. Alternative is not using Pathview. Enzyme/compound can be color coded using Javascript.
+4. Better way to handle multiple datasets. Input tsv file can use the format like NAME / ID (ko, ec...etc) / Exp timepoint1 / Exp timepoint2 / Exp timepoint3...etc. Field names can be used as gene type and time points' names.
