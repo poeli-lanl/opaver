@@ -72,7 +72,7 @@ a {cursor: pointer;}
 	position: absolute;
 	text-decoration: none;
 	font-family: 'Open Sans', sans-serif;
-	padding-top: 3px;
+	padding: 1.5px 0 1.5px 0;
 	color: #000;
 	vertical-align: middle;
 	font-size: 12px;
@@ -86,8 +86,11 @@ a {cursor: pointer;}
 }
 
 .enzyme-area-target{
-	/*border: 1px solid #000;
-	background: pink;*/
+	border: 1px solid #000;
+	background: #F0E68C;
+	color: #000 !important;
+	font-weight: 400 !important;
+	text-shadow: none;
 }
 
 div.gene-number-icon {

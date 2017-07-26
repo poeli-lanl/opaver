@@ -263,22 +263,17 @@ sub getKeggInfo {
 	my $ko = shift;
 	my @p;
 
-	if( defined $koinfo->{$ko} ){
-		my $info = $koinfo->{$ko};
-		my @mapids = split /, /, $info->{pathway};
-		foreach my $mapid ( @mapids ){
-			$pathway->{$mapid} ||= 0;
-			$pathway->{$mapid}++;
-		}
-	}
-	else{
+	if( !defined $koinfo->{$ko} ){
 		# URL for service
 	    my $info;
 	    my $url = "http://rest.kegg.jp/get";
 		my $response = $ua->post("$url/$ko");
 
 		# Check for HTTP error codes
-		print STDERR "No $ko info found.\n" unless ($response->is_success); 
+		unless ($response->is_success){
+			print STDERR "No $ko info found.\n";
+			return;
+		}
 		  
 		# Output the entry
 		my $content = $response->content();
@@ -304,6 +299,13 @@ sub getKeggInfo {
 		}
 	    $info->{pathway} = join ", ", @p;
 		$koinfo->{$ko} = $info;
+	}
+
+	my $info = $koinfo->{$ko};
+	my @mapids = split /, /, $info->{pathway};
+	foreach my $mapid ( @mapids ){
+		$pathway->{$mapid} ||= 0;
+		$pathway->{$mapid}++;
 	}
 }
 
