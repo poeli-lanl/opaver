@@ -147,7 +147,7 @@ open "http://localhost:8000/pathway.html?data=metabolic_multi_timepoints&tp=outp
 
 ### Future Works
 
-1. Identifier is limited to KO# since the KEGG ortholog pathway is being considered only currently. Additional ID types support by Pathview can be added (gene ID, symbol, locus...etc).
-2. EC# comes with most of the gene annotation but Pathview doesn't support to use EC# as gene identifier.
-3. Alternative is not using Pathview. Enzyme/compound can be color coded using Javascript.
+1. Additional ID types that are supported by Pathview can be added (gene ID, symbol, locus...etc). Currently, identifier is limited to KO# because the KEGG ortholog pathway is being used.
+2. Support EC number. EC# comes with most of the gene annotation but Pathview can not take EC# as gene identifier.
+3. One of the solution is to be Pathview free. Enzyme/compound can be color coded using Javascript.
 4. Better way to handle multiple datasets. Input tsv file can use the format like NAME / ID (ko, ec...etc) / Exp timepoint1 / Exp timepoint2 / Exp timepoint3...etc. Field names can be used as gene type and time points' names.
