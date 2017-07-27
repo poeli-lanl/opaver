@@ -119,7 +119,7 @@ sub parseGFF3 {
         next if /^$/;
         last if /^>/;
         # skip gene annotation that doesn't have EC#
-        next unless /eC_number=/;
+        next unless /eC_number=/i;
 
 		my ($seqid,$source,$type,$start,$end,$score,$strand,$phase,$attributes) = split /\t/, $_;
 

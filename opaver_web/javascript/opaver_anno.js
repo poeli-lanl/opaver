@@ -280,7 +280,6 @@ function drawMap(mapdiv, mapid, showicon, org, dir) {
 								$.each(annojson[id].anno,function(gene,ginfo){
 									var url_gene = '<a href="https://www.ncbi.nlm.nih.gov/gene/?term='+ginfo.gene+'" target="_new">'+ginfo.gene+'</a>';
 									$('<tr>').append( $('<td>').html( ginfo.contig + " / " + ginfo.locus_tag ) )
-											//.append( $('<td>').html( ginfo.locus_tag ) )
                                             .append( $('<td>').html( ginfo.type ) )
                                             .append( $('<td>').html( ginfo.start + " - " + ginfo.end + " (" + ginfo.strand + ")" ) )
                                             .append( $('<td>').html( url_gene ) )
