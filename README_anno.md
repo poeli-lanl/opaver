@@ -2,7 +2,7 @@
 
 Use OPaver to display genome annotation in KEGG maps.
 
-![opaver_autoplay] (opaver_web/images/opaver_annotation.gif)
+![opaver_autoplay] (opaver_web/images/OPaver_annotation.gif)
 
 ### Quick Example
 
