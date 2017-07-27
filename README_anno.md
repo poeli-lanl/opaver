@@ -4,7 +4,7 @@ This is an modified version of OPaver that can visualize genome annotation in KE
 
 Unlike original OPaver, all pathway images and xml are natively downloaded from KEGG to the output directory. If you already have a previous run, copying previous pathway files (*.png & *.xml) to current output directory could save you a lot of time.
 
-![opaver_autoplay] (opaver_web/images/opaver_annotation.gif)
+![opaver_autoplay] (opaver_web/images/OPaver_annotation.gif)
 
 ### Quick Example
 
