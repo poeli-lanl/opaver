@@ -224,6 +224,11 @@ function drawMap(mapdiv, mapid, showicon, org, dir, tp, loadKGML) {
 			$.when( loadKGML ).done(function(){
 				$(kgml).find( "graphics" ).each(function(){
 					var entry_type = $(this).parent().attr("type");
+					var graphic_type = $(this).attr("type");
+
+					// SKIPPING any lines
+					if( graphic_type == 'line' ){return true;}
+					
 					// dealing with compund graphic
 					if( entry_type == "compound" ){
 						var url = $(this).parent().attr("link");

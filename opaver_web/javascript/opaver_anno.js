@@ -166,6 +166,10 @@ function drawMap(mapdiv, mapid, showicon, org, dir) {
 			$.when( loadKGML ).done(function(){
 				$(kgml).find( "graphics" ).each(function(){
 					var entry_type = $(this).parent().attr("type");
+					var graphic_type = $(this).attr("type");
+
+					// SKIPPING any lines
+					if( graphic_type == 'line' ){return true;}
 
 					// Dealing with ortholog/enzyme graphics
 					if ( entry_type == "enzyme" ){
