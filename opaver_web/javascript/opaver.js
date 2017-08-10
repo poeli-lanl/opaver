@@ -228,7 +228,7 @@ function drawMap(mapdiv, mapid, showicon, org, dir, tp, loadKGML) {
 
 					// SKIPPING any lines
 					if( graphic_type == 'line' ){return true;}
-					
+
 					// dealing with compund graphic
 					if( entry_type == "compound" ){
 						var url = $(this).parent().attr("link");
@@ -324,12 +324,6 @@ function drawMap(mapdiv, mapid, showicon, org, dir, tp, loadKGML) {
 						var idstring = name.replace(regex, "");
 						var idarray = idstring.split(" ");
 						var ids = $.map( idarray, function( id, i ) {
-							//for UNKNOWN reason, sessionStorage.annojson became undefined occasionally
-							//the temporary solution is trying to load again
-							if( typeof(sessionStorage.annojson) == 'undefined' ){
-								$.getJSON( expjson, function(data){sessionStorage.annojson=data;} );
-							}
-							//move sessionStorage.annojson out of "getJSON -> function" might help
 							if( typeof(annojson[id]) != 'undefined' ){
 								return id;
 							}

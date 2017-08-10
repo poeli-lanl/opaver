@@ -1,0 +1,32 @@
+test:
+  image: docker pull r-base:16.04
+  script:
+  - R -e 'source("https://bioconductor.org/biocLite.R"); biocLite("pathview")'
+  - curl -L https://cpanmin.us > cpanm
+  - chmod a+x cpanm; ./cpanm install JSON
+  - cd test/metabolic_multi_timepoints/
+  - rm -rf output_4wk output_6wk output_8wk
+  - mkdir -p output_4wk output_6wk output_8wk
+  - coverage run ../../scripts/opaver.pl -a FC_WC_4wk_S_Pro.txt -t FC_WC_4wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_4wk.txt --outdir output_4wk
+  - coverage report -m
+  - cp output_4wk/info_*.json output_6wk
+  - cp output_4wk/info_*.json output_8wk
+  - ../../scripts/opaver.pl -a FC_WC_6wk_S_Pro.txt -t FC_WC_6wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_6wk.txt --outdir output_6wk
+  - ../../scripts/opaver.pl -a FC_WC_8wk_S_Pro.txt -t FC_WC_8wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_8wk.txt --outdir output_8wk
+  - ../../scripts/opaver.r --wd=output_4wk
+  - ../../scripts/opaver.r --wd=output_6wk
+  - ../../scripts/opaver.r --wd=output_8wk
+  - cd ../../opaver_web/data/
+  - ln -s ../../test/metabolic_multi_timepoints .
+  - cd ../
+  - python -m http.server 8000 &
+  - curl -sSf "http://localhost:8000/pathway.html?data=metabolic_multi_timepoints&tp=output_6wk" > /dev/null
+  - cd ../test
+  - tar -xzf test/metabolic_multi_timepoints.tar.gz -C test/
+  - ../scripts/opaver_anno.pl -g B.anthracis.8cpu.gff --outdir B.anthracis.8cpu.output
+  - cd ../opaver_web/data/
+  - ln -s ../test/B.anthracis.8cpu.output .
+  - cd ../
+  - python -m http.server 8000 &
+  - curl -sSf "http://localhost:8000/pathway_anno.html?data=B.anthracis.8cpu.output" > /dev/null
+

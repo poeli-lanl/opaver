@@ -188,12 +188,6 @@ function drawMap(mapdiv, mapid, showicon, org, dir) {
 						var idstring = name.replace(regex, "");
 						var idarray = idstring.split(" ");
 						var ids = $.map( idarray, function( id, i ) {
-							//for UNKNOWN reason, sessionStorage.annojson became undefined occasionally
-							//the temporary solution is trying to load again
-							if( typeof(sessionStorage.annojson) == 'undefined' ){
-								$.getJSON( expjson, function(data){sessionStorage.annojson=data;} );
-							}
-							//move sessionStorage.annojson out of "getJSON -> function" might help
 							if( typeof(annojson[id]) != 'undefined' ){
 								return id;
 							}
