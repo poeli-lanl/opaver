@@ -1,5 +1,5 @@
 test:
-  image: r-base:16.04
+  image: r-base
   script:
   - R -e 'source("https://bioconductor.org/biocLite.R"); biocLite("pathview")'
   - curl -L https://cpanmin.us > cpanm

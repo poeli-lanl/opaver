@@ -66,7 +66,7 @@ Example:
 
 ### Input Expression Data
 
-The expression data must be a tab delimited plain text file with following format:
+The expression data must be a tab delimited plain text file in following format:
 
 | Column | Name | Description                                                     | 
 |--------|------|-----------------------------------------------------------------| 
