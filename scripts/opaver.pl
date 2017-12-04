@@ -33,7 +33,7 @@ my $res=GetOptions( \%opt,
     'pwyinfojson|y=s',
     'help|?') || &usage();
 
-if ( $opt{help} || !-e  $opt{prot} ) { &usage(); }
+if ( $opt{help} || !-e  $opt{tran} ) { &usage(); }
 
 # Create a user agent
 my $ua = LWP::UserAgent->new();
