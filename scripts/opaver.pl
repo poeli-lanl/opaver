@@ -33,7 +33,7 @@ my $res=GetOptions( \%opt,
     'pwyinfojson|y=s',
     'help|?') || &usage();
 
-if ( $opt{help} || !-e  $opt{tran} ) { &usage(); }
+if ( $opt{help} || ! (-e  $opt{tran} || -e  $opt{prot} || -e  $opt{meta}) ) { &usage(); }
 
 # Create a user agent
 my $ua = LWP::UserAgent->new();
@@ -68,11 +68,33 @@ if( ! defined $pwyinfo->{"00010"} ){
 my $time = time;
 
 print STDERR "[INFO] Parsing TRAN files...\n";
-my ($tran, $t_pos, $t_neg) = &parseExpressionFile($opt{tran}, $opt{tran_pv_cutoff}, "tran");
+my ($tran, $t_pos, $t_neg);
+if( -e $opt{tran} ){
+	($tran, $t_pos, $t_neg) = &parseExpressionFile($opt{tran}, $opt{tran_pv_cutoff}, "tran"); 
+}
+else{
+	print STDERR "[INFO] No input data for transcriptomics. Skipped.\n";
+}
+
 print STDERR "[INFO] Parsing PROT files...\n";
-my ($prot, $p_pos, $p_neg) = &parseExpressionFile($opt{prot}, $opt{prot_pv_cutoff}, "prot");
+my ($prot, $p_pos, $p_neg);
+if( -e $opt{prot} ){
+	($prot, $p_pos, $p_neg) = &parseExpressionFile($opt{prot}, $opt{prot_pv_cutoff}, "prot");
+}
+else{
+	print STDERR "[INFO] No input data for proteomics. Skipped.\n";
+}
+
+
 print STDERR "[INFO] Parsing METAB files...\n";
-my ($meta, $m_pos, $m_neg) = &parseExpressionFile($opt{meta}, $opt{meta_pv_cutoff}, "meta");
+my ($meta, $m_pos, $m_neg);
+if( -e $opt{meta} ){
+	($meta, $m_pos, $m_neg) = &parseExpressionFile($opt{meta}, $opt{meta_pv_cutoff}, "meta");
+}
+else{
+	print STDERR "[INFO] No input data for metabolism. Skipped.\n";
+}
+
 
 foreach my $ko ( keys %$tran ){
 	my @mapid = split /, /, $koinfo->{$ko}->{pathway};

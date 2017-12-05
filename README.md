@@ -119,7 +119,7 @@ Run following commands or simplely `sh run.sh`:
 # Run opaver.pl to gather KEGG info and expression info of time point 4wk
 ../../scripts/opaver.pl -a FC_WC_4wk_S_Pro.txt -t FC_WC_4wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_4wk.txt --outdir output_4wk
 
-# Copy KEGG map information with other time points. This step is optional but recommended. It will save a lot of time querying KEGG over internet.
+# Copy KEGG map information to other time points. This step is optional but recommended. It will save a lot of time querying KEGG over internet.
 cp output_4wk/info_*.json output_6wk
 cp output_4wk/info_*.json output_8wk
 
