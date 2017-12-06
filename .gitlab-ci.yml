@@ -2,6 +2,7 @@ test:
   image: r-base
   script:
   - R -e 'source("https://bioconductor.org/biocLite.R"); biocLite("pathview")'
+  - apt-get install curl
   - curl -L https://cpanmin.us > cpanm
   - chmod a+x cpanm; ./cpanm install JSON
   - cd test/metabolic_multi_timepoints/
@@ -29,4 +30,3 @@ test:
   - cd ../
   - python -m http.server 8000 &
   - curl -sSf "http://localhost:8000/pathway_anno.html?data=B.anthracis.8cpu.output" > /dev/null
-
