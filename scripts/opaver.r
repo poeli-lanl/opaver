@@ -35,7 +35,7 @@ names(argsL) <- argsDF$V1
 pwyFile <- argsL$pwy
 expFile <- argsL$exp
 cpdFile <- argsL$cpd
-dir     <- argsL$outdir
+dir     <- argsL$wd
 
 ## set outdir as working dir by default
 if(is.null(dir)) {
@@ -45,13 +45,13 @@ setwd(dir)
 
 ## load pathway, gene expression data and metabolic data 
 if(is.null(argsL$pwy)) {
-	pwyFile <- paste(dir, "/exp_pathway.txt", sep="")
+	pwyFile <- "exp_pathway.txt"
 }
 if(is.null(argsL$exp)) {
-	expFile <- paste(dir, "/exp_gene.txt", sep="")
+	expFile <- "exp_gene.txt"
 }
 if(is.null(argsL$exp)) {
-	cpdFile <- paste(dir, "/exp_cpd.txt", sep="")
+	cpdFile <- "exp_cpd.txt"
 }
 
 library(pathview) 
@@ -88,10 +88,13 @@ gene_matrix[,1][which(gene_matrix[,1]>0)] <- gene_matrix[,1][which(gene_matrix[,
 gene_matrix[,1][which(gene_matrix[,1]<0)] <- gene_matrix[,1][which(gene_matrix[,1]<0)]/max(qval$qpp,qval$qpn)
 gene_matrix[,2][which(gene_matrix[,2]>0)] <- gene_matrix[,2][which(gene_matrix[,2]>0)]/max(qval$qtp,qval$qtn)
 gene_matrix[,2][which(gene_matrix[,2]<0)] <- gene_matrix[,2][which(gene_matrix[,2]<0)]/max(qval$qtp,qval$qtn)
-cpd_matrix[,1][which(cpd_matrix[,1]>0)]   <- cpd_matrix[,1][which(cpd_matrix[,1]>0)]/max(qval$qcp,qval$qcn)
-cpd_matrix[,1][which(cpd_matrix[,1]<0)]   <- cpd_matrix[,1][which(cpd_matrix[,1]<0)]/max(qval$qcp,qval$qcn)
-cpd_matrix[,2][which(cpd_matrix[,2]>0)]   <- cpd_matrix[,2][which(cpd_matrix[,2]>0)]/max(qval$qcp,qval$qcn)
-cpd_matrix[,2][which(cpd_matrix[,2]<0)]   <- cpd_matrix[,2][which(cpd_matrix[,2]<0)]/max(qval$qcp,qval$qcn)
+
+if( length(cpd_matrix) ){
+	cpd_matrix[,1][which(cpd_matrix[,1]>0)] <- cpd_matrix[,1][which(cpd_matrix[,1]>0)]/max(qval$qcp,qval$qcn)
+	cpd_matrix[,1][which(cpd_matrix[,1]<0)] <- cpd_matrix[,1][which(cpd_matrix[,1]<0)]/max(qval$qcp,qval$qcn)
+	cpd_matrix[,2][which(cpd_matrix[,2]>0)] <- cpd_matrix[,2][which(cpd_matrix[,2]>0)]/max(qval$qcp,qval$qcn)
+	cpd_matrix[,2][which(cpd_matrix[,2]<0)] <- cpd_matrix[,2][which(cpd_matrix[,2]<0)]/max(qval$qcp,qval$qcn)
+}
 
 #KEDGG ID as rownames
 rownames(gene_matrix)=gene_matrix_table[,1]
@@ -100,15 +103,16 @@ rownames(cpd_matrix)=cpd_matrix_table[,1]
 sample_size<-length(gene_matrix[1,])
 for (i in 1:length(pathway$V1)){
 	tryCatch(
-			pathview(
-				pathway.id = pathway$V1[i],
-				gene.data = gene_matrix[,1:sample_size],
-				cpd.data = cpd_matrix[,1:sample_size],
-				gene.idtype = "kegg",
-				cpd.idtype = "kegg",
-				kegg.native = T,
-				species="ko",
-				same.layer=T),
+		pathview(
+			pathway.id = pathway$V1[i],
+			gene.data = gene_matrix[,1:sample_size],
+			#cpd.data = cpd_matrix[,1:sample_size],
+			gene.idtype = "kegg",
+			#cpd.idtype = "kegg",
+			kegg.native = T,
+			species="ko",
+			same.layer=T
+		),
 		error = function(e){
 			print( paste("[ERROR] Can't generate map", pathway$V1[i], ":", e) )
 			return(NULL)

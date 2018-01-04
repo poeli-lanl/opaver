@@ -70,7 +70,8 @@ my $time = time;
 print STDERR "[INFO] Parsing TRAN files...\n";
 my ($tran, $t_pos, $t_neg);
 if( -e $opt{tran} ){
-	($tran, $t_pos, $t_neg) = &parseExpressionFile($opt{tran}, $opt{tran_pv_cutoff}, "tran"); 
+	($tran, $t_pos, $t_neg) = &parseExpressionFile($opt{tran}, $tran_p, "tran"); 
+	print STDERR "[INFO] Done.\n";
 }
 else{
 	print STDERR "[INFO] No input data for transcriptomics. Skipped.\n";
@@ -79,7 +80,8 @@ else{
 print STDERR "[INFO] Parsing PROT files...\n";
 my ($prot, $p_pos, $p_neg);
 if( -e $opt{prot} ){
-	($prot, $p_pos, $p_neg) = &parseExpressionFile($opt{prot}, $opt{prot_pv_cutoff}, "prot");
+	($prot, $p_pos, $p_neg) = &parseExpressionFile($opt{prot}, $prot_p, "prot");
+	print STDERR "[INFO] Done.\n";
 }
 else{
 	print STDERR "[INFO] No input data for proteomics. Skipped.\n";
@@ -89,7 +91,8 @@ else{
 print STDERR "[INFO] Parsing METAB files...\n";
 my ($meta, $m_pos, $m_neg);
 if( -e $opt{meta} ){
-	($meta, $m_pos, $m_neg) = &parseExpressionFile($opt{meta}, $opt{meta_pv_cutoff}, "meta");
+	($meta, $m_pos, $m_neg) = &parseExpressionFile($opt{meta}, $meta_p, "meta");
+	print STDERR "[INFO] Done.\n";
 }
 else{
 	print STDERR "[INFO] No input data for metabolism. Skipped.\n";
@@ -189,7 +192,7 @@ sub parseExpressionFile {
 	foreach(<EXP>){
 		chomp;
 		#skip header
-		next if /^gene/i;
+		next if /^NAME/i;
 		next if /Pval/;
 		next if /^#/;
 
@@ -197,8 +200,8 @@ sub parseExpressionFile {
 		$pvalue = 0 if $pvalue eq "";
 		next if !$kostr;
 		
-		$kostr =~ s/"//g;
-		my @temp = split /,/, $kostr;
+		$kostr =~ s/["',;]/ /g;
+		my @temp = split /\s+/, $kostr;
 
 		foreach my $ko ( @temp ){
 			next if $ko !~ /^(K|C)/;

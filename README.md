@@ -68,12 +68,12 @@ Example:
 
 The expression data must be a tab delimited plain text file in following format:
 
-| Column | Name | Description                                                     | 
-|--------|------|-----------------------------------------------------------------| 
-| 1      | NAME | Gene symbol, locus, compound name or any other names (required) | 
-| 2      | KO   | kegg orthology number (required)                                | 
-| 3      | FC   | Fold change                                                     | 
-| 4      | PVAL | P-Value                                                         | 
+| Column | Name | Required | Description                                                                              |
+|--------|------|----------|------------------------------------------------------------------------------------------| 
+| 1      | NAME | Yes      | Gene symbol, locus, compound name or any other names                                     | 
+| 2      | KO   | Yes      | kegg orthology number; allows multiple KO numbers separated by comma, space or semicolon | 
+| 3      | FC   | No       | Fold change (FC) or logFC                                                                |
+| 4      | PVAL | No       | P-Value                                                                                  |
 
 The file can have more than 4 columns but only the first 4 columns will be processed for now.
 
