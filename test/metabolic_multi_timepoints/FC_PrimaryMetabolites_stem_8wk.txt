@@ -8,33 +8,3 @@ construct	KEGG/PubChem	FC_adt3456_S	Pval	Order
 3-Aminoisobutyric acid	C05145			7
 3-Hydroxypropionic acid	C01013	1.30175418		8
 3-Hydroxypyridine	C02502	1.105194962		9
-3-Indoleacetonitrile	C02938			10
-4-aminobutyric acid	C00334	1.558351848		11
-4-Hydroxybenzoic acid	C00156			12
-5-Aminovaleric acid	C00431	-1.126399341		13
-5'-methylthioadenosine	C00170	2.38127076		14
-6-deoxy-D-glucose	C02522	10.66332035		15
-Aconitic Acid	C00417			16
-alanine	C00041	1.899258796		17
-allose	C01487	1.17301755		18
-alpha-Tocopherol	C02477	1.07781289		19
-ascorbate	C00072	-1.168538296		20
-a-Sitosterol	C01753	-1.007075091		21
-aspartic acid	C00049	-1.022317524		22
-beta-Alanine	C00099	1.683028178		23
-beta-Mannosylglycerate	C11544	1.111749727		24
-caprylic acid	C06423	-1.197665774		25
-cellobiose	C01971	1.079406023		26
-citric acid	C00158	2.584026183		27
-conduritol b epoxide	9989541			28
-creatine degr	C00300	1.285736984		29
-D-(glycerol 1-phosphate)	C00093	1.009740111		30
-D-alanyl-D-alanine	C00993			31
-D-Arabitol	C01904	2.647221778		32
-Dehydroascorbic Acid	C05422	-1.011130173		33
-D-erythronolactone	5325915	-1.003724348		34
-D-erythro-sphingosine	C00319	1.114933057		35
-d-Glucoheptose	76599	1.14048065		36
-D-Glyceric acid	C00258	3.67210532		37
-Diglycerol	42953	1.965398563		38
-Dihydroxyacetone	C00184	1.484590324		39
