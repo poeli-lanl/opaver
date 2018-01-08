@@ -1,15 +1,18 @@
 test:
-  image: r-base
+  image: continuumio/miniconda
   script:
-  - R -e 'source("https://bioconductor.org/biocLite.R"); biocLite("pathview")'
-  - apt-get install curl
-  - curl -L https://cpanmin.us > cpanm
-  - chmod a+x cpanm; ./cpanm install JSON
+  - apt-get update && apt-get install -y build-essential
+  - conda update -y conda
+  - conda config --add channels defaults
+  - conda config --add channels conda-forge
+  - conda config --add channels bioconda
+  - conda install -y bioconductor-pathview
+  - curl -L https://cpanmin.us > /bin/cpanm
+  - chmod a+x /bin/cpanm
+  - cpanm install JSON LWP::UserAgent
   - cd test/metabolic_multi_timepoints/
-  - rm -rf output_4wk output_6wk output_8wk
-  - mkdir -p output_4wk output_6wk output_8wk
-  - coverage run ../../scripts/opaver.pl -a FC_WC_4wk_S_Pro.txt -t FC_WC_4wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_4wk.txt --outdir output_4wk
-  - coverage report -m
+  - rm -rf output_4wk output_6wk output_8wk && mkdir -p output_4wk output_6wk output_8wk
+  - ../../scripts/opaver.pl -a FC_WC_4wk_S_Pro.txt -t FC_WC_4wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_4wk.txt --outdir output_4wk
   - cp output_4wk/info_*.json output_6wk
   - cp output_4wk/info_*.json output_8wk
   - ../../scripts/opaver.pl -a FC_WC_6wk_S_Pro.txt -t FC_WC_6wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_6wk.txt --outdir output_6wk

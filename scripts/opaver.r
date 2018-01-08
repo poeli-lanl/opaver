@@ -106,9 +106,9 @@ for (i in 1:length(pathway$V1)){
 		pathview(
 			pathway.id = pathway$V1[i],
 			gene.data = gene_matrix[,1:sample_size],
-			#cpd.data = cpd_matrix[,1:sample_size],
+			cpd.data = cpd_matrix[,1:sample_size],
 			gene.idtype = "kegg",
-			#cpd.idtype = "kegg",
+			cpd.idtype = "kegg",
 			kegg.native = T,
 			species="ko",
 			same.layer=T
