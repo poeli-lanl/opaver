@@ -119,18 +119,31 @@ sub parseGFF3 {
         next if /^$/;
         last if /^>/;
         # skip gene annotation that doesn't have EC#
-        next unless /eC_number=/i;
-
+        #adding the format of EC number #EC=6.3.4.4
+        # next unless /eC_number=/i;
+        if((not /EC=/i) & (not /eC_number=/i)){
+        	next
+        }
 		my ($seqid,$source,$type,$start,$end,$score,$strand,$phase,$attributes) = split /\t/, $_;
-
         my ($id,$ec,$inf,$gene,$locus_tag,$prod);
         foreach my $attr ( split /;/, $attributes ){
             $id = $1 if $attr =~ /ID=(.*)/i;
             $ec = $1 if $attr =~ /eC_number=(.*)/i;
+            #parse EC number of the format EC=
+			$ec = $1 if $attr =~ /EC=(.*)/i;
             $inf = $1 if $attr =~ /inference=(.*)/i;
             $gene = $1 if $attr =~ /gene=(.*)/i;
+ 
+            #Extract MAKER gff gene name from attribute "Note"
+           	$gene = $1 if $attr =~ /Note=Similar\sto\s(.*):(.*)/i;
             $locus_tag = $1 if $attr =~ /locus_tag=(.*)/i;
-            $prod = $1 if $attr =~ /product=(.*)/i;
+            #extract locus tag from attribute ID=
+            $locus_tag = $1 if $attr =~ /ID=(.*)/i;
+           	$prod = $1 if $attr =~ /product=(.*)/i;
+            #Extract MAKER gff product
+            $prod = $1 if $attr =~ /Note=Similar\sto\s(.*)/i;
+            $prod = $2 if $attr =~ /Note=Similar\sto\s(.*):(.*)/i;
+            
         }
 
 		my @temp = split /,/, $ec;
@@ -148,7 +161,8 @@ sub parseGFF3 {
 
 			&getECinfo($ec);
 
-			print STDERR "$id\t$ec\t$gene\t$prod\n";
+			#print STDERR "$id\t$ec\t$gene\t$prod\n";
+			print STDERR "$id\t$ec\t$gene\t$prod\$locus_tag\n";
 		}
 	}
 	close GFF3;
