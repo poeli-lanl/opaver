@@ -1,12 +1,6 @@
 test:
   image: continuumio/miniconda
   script:
-  - apt-get update && apt-get install -y build-essential
-  - conda update -y conda
-  - conda config --add channels defaults
-  - conda config --add channels conda-forge
-  - conda config --add channels bioconda
-  - conda install -y bioconductor-pathview
   - curl -L https://cpanmin.us > /bin/cpanm
   - chmod a+x /bin/cpanm
   - cpanm install JSON LWP::UserAgent
@@ -17,5 +11,5 @@ test:
   - rm B.anthracis.8cpu.output
   - ln -s ../output/B.anthracis.8cpu.output .
   - cd ../
-  - python -m http.server 8000 &
+  - python3 -m http.server 8000 &
   - curl -sSf "http://localhost:8000/pathway_anno.html?data=B.anthracis.8cpu.output" > /dev/null
