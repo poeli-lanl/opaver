@@ -10,10 +10,11 @@ test:
   - curl -L https://cpanmin.us > /bin/cpanm
   - chmod a+x /bin/cpanm
   - cpanm install JSON LWP::UserAgent
+  - mkdir output
   - cd test
-  - ../scripts/opaver_anno.pl -g B.anthracis.8cpu.gff --outdir B.anthracis.8cpu.output
+  - ../scripts/opaver_anno.pl -g B.anthracis.8cpu.gff --outdir ../output/B.anthracis.8cpu.output
   - cd ../opaver_web/data/
-  - ln -s ../test/B.anthracis.8cpu.output .
+  - ln -s ../output/B.anthracis.8cpu.output .
   - cd ../
   - python -m http.server 8000 &
   - curl -sSf "http://localhost:8000/pathway_anno.html?data=B.anthracis.8cpu.output" > /dev/null
