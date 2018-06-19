@@ -13,4 +13,5 @@ test:
   - ln -s ../../test/test.output .
   - cd ../
   - python3 -m http.server 8000 &
+  - sleep 3
   - curl -sSf "http://localhost:8000/pathway_anno.html?data=B.anthracis.8cpu.output" > /dev/null
