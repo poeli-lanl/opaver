@@ -1,6 +1,7 @@
 test:
   image: continuumio/miniconda
   script:
+  - apt-get update && apt-get install -y build-essential
   - curl -L https://cpanmin.us > /bin/cpanm
   - chmod a+x /bin/cpanm
   - cpanm install JSON LWP::UserAgent
