@@ -1,5 +1,5 @@
 test:
-  image: continuumio/miniconda
+  image: continuumio/miniconda3
   script:
   - apt-get update && apt-get install -y build-essential
   - curl -L https://cpanmin.us > /bin/cpanm
