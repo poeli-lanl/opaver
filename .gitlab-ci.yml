@@ -14,6 +14,7 @@ test:
   - cd test
   - ../scripts/opaver_anno.pl -g B.anthracis.8cpu.gff --outdir ../output/B.anthracis.8cpu.output
   - cd ../opaver_web/data/
+  - rm B.anthracis.8cpu.output
   - ln -s ../output/B.anthracis.8cpu.output .
   - cd ../
   - python -m http.server 8000 &
