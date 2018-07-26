@@ -141,7 +141,12 @@ Open viewer with default browser in MacOS:
 
 ```
 cd ../
+
+# If Python version returned above is 3.X
 python -m http.server 8000 &
+# If Python version returned above is 2.X
+python -m SimpleHTTPServer 8000 &
+
 open "http://localhost:8000/pathway.html?data=metabolic_multi_timepoints&tp=output_6wk"
 ```
 
