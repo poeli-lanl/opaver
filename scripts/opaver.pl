@@ -345,12 +345,12 @@ print <<__END__;
 OPaver (Omics Pathway Viewer) is a web-based viewer to provide 
 an integrated and interactive visualization of omics data in KEGG maps.
 
-Version: v0.3
+Version: v0.3.1
 
 $0 [OPTIONS] -a <PROT> -t <TRAN> -m <META>
-	--prot|a              proteomic expression data
-	--tran|t              transcriptomic expression data
-	--meta|m              metabolic expression data
+	--prot|a              proteomic expression data in TSV format
+	--tran|t              transcriptomic expression data in TSV format
+	--meta|m              metabolic expression data in TSV format
 
 [OPTIONS]
 	--prot_pv_cutoff|ap   pvalue cutoff, default is 0.05

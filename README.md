@@ -33,12 +33,12 @@ biocLite("pathview")
 ```bash
 OPaver (Omics Pathway Viewer is a web-based viewer to omics data to KEGG maps.
 
-Version: v0.3
+Version: v0.3.1
 
 opaver.pl [OPTIONS] -a <PROT> -t <TRAN> -m <META>
-	--prot|a              proteomic expression data
-	--tran|t              transcriptomic expression data
-	--meta|m              metabolic expression data
+	--prot|a              proteomic expression data in TSV format
+	--tran|t              transcriptomic expression data in TSV format
+	--meta|m              metabolic expression data in TSV format
 
 [OPTIONS]
 	--prot_pv_cutoff|ap   pvalue cutoff, default is 0.05
@@ -66,7 +66,7 @@ Example:
 
 ### Input Expression Data
 
-The expression data must be a tab delimited plain text file in following format:
+The expression data must be a **TAB delimited plain text file (TSV)** in following format:
 
 | Column | Name | Required | Description                                                                              |
 |--------|------|----------|------------------------------------------------------------------------------------------| 
