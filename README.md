@@ -2,8 +2,8 @@
 
 Omics Pathway Viewer is a web-based tool to integrate transcriptomics and proteomics data in to KEGG maps. KO annotation is provided in transcriptomics tsv file. Bioconductor Pathview is used to visualize both expression level on corresponding KEGG maps.
 
-![opaver_autoplay] (opaver_web/images/opaver_autoplay.gif)
-![opaver_features] (opaver_web/images/opaver_features.gif)
+![opaver_autoplay] (https://gitlab.com/poeli/omics-pathway-viewer/raw/master/opaver_web/images/opaver_autoplay.gif)
+![opaver_features] (https://gitlab.com/poeli/omics-pathway-viewer/raw/master/opaver_web/images/opaver_features.gif)
 
 ### Quick Example
 
