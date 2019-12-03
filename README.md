@@ -2,7 +2,7 @@
 
 OPaver is a web-based tool to integrate multiple types (e.g. transcriptomics and proteomics) and time series data to KEGG maps. OPaver is written in Python3 and leveraging Python's http.server module to provide a web-based interface for users.
 
-<img width="1200px" height="1444px" src='images/opaver_screenshot.png'>
+<img src='images/opaver_screenshot.png'/>
 
 -------------------------------------------------------------------
 ## DEPENDENCY
