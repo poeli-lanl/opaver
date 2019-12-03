@@ -1,34 +1,65 @@
-# Omics Pathway Viewer
+# OPaver: Omics Pathway Viewer
 
-Omics Pathway Viewer is a web-based tool to integrate multiple types (e.g. transcriptomics and proteomics) and time series data to KEGG maps.
+OPaver is a web-based tool to integrate multiple types (e.g. transcriptomics and proteomics) and time series data to KEGG maps. OPaver is written in Python3 and leveraging Python's http.server module to provide a web-based interface for users.
 
-<img src='images/opaver_screenshot.png'>
+<img width="1200px" height="1444px" src='images/opaver_screenshot.png'>
 
 -------------------------------------------------------------------
-## Quick Example
+## DEPENDENCY
 
-The dataset for above animations is provided and pre-processed. Simply follow the command below after you download OPaver repo:
+In order to run OPaver correctly, your system requires to have following dependencies installed correctly.
+
+- Python 3.5+
+- Pandas >= 0.23
+- xlrd >= 0.9.0 (optional for supporting Excel as input)
+
+-------------------------------------------------------------------
+## INSTALLATION
+
+OPaver includes a pre-compiled KEEG file `kegg_info.tar.gz`. Please untar the file before you run OPaver.
+
+```bash
+git clone https://gitlab.com/poeli/opaver.git
+cd opaver
+tar -xzf kegg_info.tar.gz
+```
+
+-------------------------------------------------------------------
+## EXAMPLE
+
+The following example will run a dataset that includes gene expression data with 2 types and 3 timeseries. The data are stored in a excel spreadsheet `FC_WC.xlsx`. OPaver will output results to `test_opaver`. After the process completes, OPaver will start a web-server at the `localhost:5005`  and try to open the result page in your default browser. This dataset is available at the directory `test/test_ec_dataset/`.
 
 ```bash
 ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_opaver
 ```
 
 -------------------------------------------------------------------
-## Dependency
+## INPUT FORMAT
 
-OPaver is written in Python3 and leveraging Python's http.server module to display web contents. In order to run OPaver correctly, your system requires to have following dependencies installed correctly.
+The input expression data can be `plain text files` or a `Excel spreadsheet`.
 
-- Python 3.5+
-- pandas
-- xlrd >= 0.9.0 (optional for supporting Excel as input)
+The plain text files must follow the structure below and be prepared in CSV/TSV format. 
+If you have multiple time series, separate each time series in a CSV/TSV file.
+Technically you can input as many types as you want, but no more than 4 types are recommended.
+You can specify the corresponding names of the time series using `--course` option (e.g. `--course time1 time2 time3`), otherwise the basename of the input files will be used.
+
+| Column | Name  | Required | Description                                                                                                                                   |
+|--------|-------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| 1      | GENE  | Yes      | Gene symbol, locus, compound name or any text you want to use.                                                                                |
+| 2      | ENTRY | Yes      | Supports KEGG orthology number (KO), Enzyme Commission number (EC) or KEGG compound id (CID). Multiple values can be separated using `space`. |
+| 3      | type1 | Yes      | Value of expression difference for `type1`, usually in log fold change. The `type1` can be any name you want to display in OPaver.            |
+| 4      | type2 | No       | This column is optional for the second type of expression data.                                                                               |
+| ...    | ...   | No       | This column is optional for the third type of expression data.                                                                                |
+
+OPaver supports excel spreadsheet ending for both .xls and .xlsx formats. The structure above is also required for using Excel spreadsheet as input. Each `tab` represent a time course, and the name of the tab is used as the name of the time series. Examples are provided in the directory `test/test_ec_dataset/`.
 
 -------------------------------------------------------------------
-## Usage
+## USAGE
 
 ```bash
 usage: ./opaver.py [-h] (-e [FILE [FILE ...]] | -s [OUTDIR])
-                   [-c [STR [STR ...]]] [-k [DIR]] [-db [FILE]] [-o PATH]
-                   [-p PORT] [-n]
+                   [-t [STR [STR ...]]] [-k [DIR]] [-db [FILE]] [-o PATH]
+                   [-p PORT] [-n] [--debug]
 
 Omics Pathway Viewer (OPaver) v0.5.1
 
@@ -51,29 +82,10 @@ optional arguments:
                         Output directory [default: ./opaver_output]
   -p PORT, --port PORT  The port for Python http.server [default: 5005
   -n, --noserver        Not automatically start a web server [default: None]
+  --debug               Debug mode [default: None]
 ```
 
 -------------------------------------------------------------------
-## Input Expression Data
-
-The input expression data can be `plain text files` or a `Excel spreadsheet`.
-
-The plain text files must follow the structure below and be prepared in CSV/TSV format. 
-If you have multiple time series, separate each time series in a CSV/TSV file.
-Technically you can input as many types as you want, but no more than 4 types are recommended.
-You can specify the corresponding names of the time series using `--course` option (e.g. `--course time1 time2 time3`), otherwise the basename of the input files will be used.
-
-| Column | Name  | Required | Description                                                                                                                                   |
-|--------|-------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| 1      | GENE  | Yes      | Gene symbol, locus, compound name or any other names                                                                                          |
-| 2      | ENTRY | Yes      | Supports KEGG orthology number (KO), Enzyme Commission number (EC) or KEGG compound id (CID). Multiple values can be separated using `space`. |
-| 3      | type1 | Yes      | Value of expression difference for `type1`, usually in log fold change. The `type1` can be any name you want to display in OPaver.            |
-| 4      | type2 | No       | This column is optional for the second type of expression data.                                                                               |
-| ...    | ...   | No       | This column is optional for the third type of expression data.                                                                                |
-
-OPaver supports excel spreadsheet ending for both .xls and .xlsx formats. The structure above is also required for using Excel spreadsheet as input. Each `tab` represent a time course, and the name of the tab is used as the name of the time series.
-
--------------------------------------------------------------------
-## Contact
+## CONTACT
 
 Please contact Po-E Li (po-e@lanl.gov) for any questions.
