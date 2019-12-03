@@ -1,5 +1,5 @@
 before_script:
-  - apt-get update && apt-get install curl
+  - apt-get update && apt-get install -y curl
   - conda install pandas xlrd coverage coveralls
   - tar xzf kegg_info.tar.gz
   - mkdir test_output
@@ -13,7 +13,7 @@ Opaver_test:
     - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test5 &
     - coverage run -a ./opaver.py -s test_output/test4 -p 5006 &
     - sleep 5
+    - curl -sSf "http://localhost:5005/?data=test5" > /dev/null
     - curl -sSf "http://localhost:5006/?data=test4" > /dev/null
-    - curl -sSf "http://localhost:5006/?data=test5" > /dev/null
     - coverage combine
     - coverage report -m
