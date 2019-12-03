@@ -1,5 +1,5 @@
 before_script:
-  - apt-get update
+  - apt-get update && apt-get install curl
   - conda install pandas xlrd coverage coveralls
   - tar xzf kegg_info.tar.gz
   - mkdir test_output
