@@ -1,0 +1,50 @@
+colors = ["#a6cee3","#1f78b4","#b2df8a","#33a02c","#fb9a99","#e31a1c","#fdbf6f","#ff7f00","#cab2d6","#6a3d9a","#ffff99","#b15928"]
+
+function analysis_chart(gene_map_url) {
+  //load expression/annotation json file
+  let res = {
+    labels: [],
+    con_over: [],
+    con_under: [],
+    enh_over: [],
+    enh_under: [],
+    others: [] 
+  }
+
+  let data_loaded = $.getJSON(gene_map_url)
+  $.when(data_loaded).done(function (data) {
+    $.each(data, function (mid, info) {
+      if (!is_global_overview_map(mid) && res.labels.length <= 20){
+        res.labels.push(mid)
+        res.con_over.push(info.con_over.length)
+        res.enh_over.push(info.enh_over.length)
+        res.enh_under.push(-info.enh_under.length)
+        res.con_under.push(-info.con_under.length)
+        res.others.push(info.others.length)
+      }
+    })
+
+    // Bar Chart Example
+    // ['Enhancing over', 'Consistent over', 'Enhancing under', 'Consistent under', 'Inconsistent']
+    new Chartist.Bar('.mapGeneAnalysisChart', {
+      labels: res.labels,
+      series: [
+        res.enh_over, res.con_over, res.enh_under, res.con_under, res.others
+      ]
+    }, {
+      stackBars: true,
+      // axisY: {
+      //   labelInterpolationFnc: function(value) {
+      //     return (value / 1000) + 'k';
+      //   }
+      // }
+    }).on('draw', function(data) {
+      if(data.type === 'bar') {
+        data.element.attr({
+          style: 'stroke-width: 30px'
+        });
+      }
+    });
+
+  })
+}

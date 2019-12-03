@@ -83,6 +83,7 @@ class KeggParser(object):
                 self.c.execute( 'INSERT INTO kegg_pathway VALUES ("%s", "%s")' % (entry.replace('path:map',''), description) )
                 
     def info_parser(self, info_file):
+        self.logger.info(f"parsing {info_file}...")
         with open(info_file) as f:
             current_section = None
             entry = None
@@ -132,10 +133,10 @@ class KeggParser(object):
 
             if entry.startswith('C'):
                 self.c.execute('INSERT INTO c_info VALUES (?, ?, ?, ?)', (entry, name, formula, pathways) )
-            elif entry.startswith('E'):
-                self.c.execute('INSERT INTO ec_info VALUES (?, ?, ?, ?, ?)', (entry, name, ec_class, comment, pathways) )
             elif entry.startswith('K'):
                 self.c.execute('INSERT INTO ko_info VALUES (?, ?, ?, ?)', (entry, name, definition, pathways))
+            else:
+                self.c.execute('INSERT INTO ec_info VALUES (?, ?, ?, ?, ?)', (entry, name, ec_class, comment, pathways) )
             
             f.close()
 
@@ -145,7 +146,7 @@ class KeggParser(object):
         self.logger.info(f"database committed and closed.")
 
 if __name__ == "__main__":
-    parser = KeggParser(log_level=logging.INFO)
+    parser = KeggParser(db="kegg_raw/kegg_info.db", log_level=logging.INFO )
     parser.init_db(overwrite=True)
     parser.pwy_list_parser("kegg_raw/kegg_pathway_list.txt")
 

@@ -2,12 +2,6 @@ test:
   image: continuumio/miniconda3
   script:
   - apt-get update && apt-get install -y build-essential
-  - curl -L https://cpanmin.us > /bin/cpanm
-  - chmod a+x /bin/cpanm
-  - cpanm install JSON LWP::UserAgent
-  - mkdir output
-  - cd test
-  - head -100 B.anthracis.8cpu.gff > test.gff
   - ../scripts/opaver_anno.pl -g test.gff --outdir test.output
   - cd ../opaver_web/data/
   - ln -s ../../test/test.output .

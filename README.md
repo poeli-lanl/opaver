@@ -1,158 +1,74 @@
 # Omics Pathway Viewer
 
-Omics Pathway Viewer is a web-based tool to integrate transcriptomics and proteomics data in to KEGG maps. KO annotation is provided in transcriptomics tsv file. Bioconductor Pathview is used to visualize both expression level on corresponding KEGG maps.
+Omics Pathway Viewer is a web-based tool to integrate multiple types (e.g. transcriptomics and proteomics) and time series data to KEGG maps.
 
-<img src='images/opaver_autoplay.gif'>
-<img src='images/opaver_features.gif'>
+<img src='images/opaver_screenshot.png'>
 
 ### Quick Example
 
 The dataset for above animations is provided and pre-processed. Simply follow the command below after you download OPaver repo:
 
 ```bash
-tar -xzf test/metabolic_multi_timepoints.tar.gz -C test/
-cd opaver_web
-python -m http.server 8000 &
-open "http://localhost:8000/pathway.html?data=metabolic_multi_timepoints&tp=output_4wk"
+./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_opaver
 ```
 
 ### Dependency
 
-R Bioconductor Pathview - http://www.bioconductor.org/packages/release/bioc/html/pathview.html
+OPaver is written in Python3 and leveraging Python's http.server module to display web contents. In order to run OPaver correctly, your system requires to have following dependencies installed correctly.
 
-To install Pathview, start R and enter:
-
-```R
-## try http:// if https:// URLs are not supported
-source("https://bioconductor.org/biocLite.R")
-biocLite("pathview")
-```
+- Python 3.5+
+- pandas
+- xlrd >= 0.9.0 (optional for supporting Excel as input)
 
 ### Usage
 
 ```bash
-OPaver (Omics Pathway Viewer is a web-based viewer to omics data to KEGG maps.
+usage: ./opaver.py [-h] (-e [FILE [FILE ...]] | -s [OUTDIR])
+                   [-c [STR [STR ...]]] [-k [DIR]] [-db [FILE]] [-o PATH]
+                   [-p PORT] [-n]
 
-Version: v0.3.1
+Omics Pathway Viewer (OPaver) v0.5.1
 
-opaver.pl [OPTIONS] -a <PROT> -t <TRAN> -m <META>
-	--prot|a              proteomic expression data in TSV format
-	--tran|t              transcriptomic expression data in TSV format
-	--meta|m              metabolic expression data in TSV format
-
-[OPTIONS]
-	--prot_pv_cutoff|ap   pvalue cutoff, default is 0.05
-	--tran_pv_cutoff|tp   pvalue cutoff, default is 0.05
-	--meta_pv_cutoff|mp   pvalue cutoff, default is 0.05
-	--outdir|o
-	--prefix|p
-	--koinfojson|k
-	--pwyinfojson|y
-```
-
-```bash
-opaver.r --wd <DIR> [OPTIONS]
-      --wd=<DIR>     working directory (default: .)
-
-[OPTIONS]
-      --pwy=<PATH>   path of exp_pathway.txt
-      --exp=<PATH>   path of exp_gene.txt
-      --cpd=<PATH>   path of exp_cpd.txt
-      --help         print this help
- 
-Example:
-	  ./opaver.r --wd=output
+optional arguments:
+  -h, --help            show this help message and exit
+  -e [FILE [FILE ...]], --expression [FILE [FILE ...]]
+                        Expression data in plain text or excel format (.xls
+                        and .xlsx).
+  -s [OUTDIR], --show [OUTDIR]
+                        Open OPaver GUI for a OPaver pre-computed dataset.
+  -t [STR [STR ...]], --timeseries [STR [STR ...]]
+                        Description of the timeseries [default: basenames of
+                        input files]
+  -k [DIR], --kegg [DIR]
+                        Pre-downloaded directory of KEGG files [default:
+                        kegg_info]
+  -db [FILE], --db [FILE]
+                        KEGG SQLite3 db [default: kegg_info/kegg_info.db]
+  -o PATH, --outdir PATH
+                        Output directory [default: ./opaver_output]
+  -p PORT, --port PORT  The port for Python http.server [default: 5005
+  -n, --noserver        Not automatically start a web server [default: None]
 ```
 
 ### Input Expression Data
 
-The expression data must be a **TAB delimited plain text file (TSV)** in following format:
+The input expression data can be `plain text files` or a `Excel spreadsheet`.
 
-| Column | Name | Required | Description                                                                              |
-|--------|------|----------|------------------------------------------------------------------------------------------| 
-| 1      | NAME | Yes      | Gene symbol, locus, compound name or any other names                                     | 
-| 2      | KO   | Yes      | kegg orthology number; allows multiple KO numbers separated by comma, space or semicolon | 
-| 3      | FC   | No       | Fold change (FC) or logFC                                                                |
-| 4      | PVAL | No       | P-Value                                                                                  |
+The plain text files must follow the structure below and be prepared in CSV/TSV format. 
+If you have multiple time series, separate each time series in a CSV/TSV file.
+Technically you can input as many types as you want, but no more than 4 types are recommended.
+You can specify the corresponding names of the time series using `--course` option (e.g. `--course time1 time2 time3`), otherwise the basename of the input files will be used.
 
-The file can have more than 4 columns but only the first 4 columns will be processed for now.
+| Column | Name  | Required | Description                                                                                                                                   |
+|--------|-------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| 1      | GENE  | Yes      | Gene symbol, locus, compound name or any other names                                                                                          |
+| 2      | ENTRY | Yes      | Supports KEGG orthology number (KO), Enzyme Commission number (EC) or KEGG compound id (CID). Multiple values can be separated using `space`. |
+| 3      | type1 | Yes      | Value of expression difference for `type1`, usually in log fold change. The `type1` can be any name you want to display in OPaver.            |
+| 4      | type2 | No       | This column is optional for the second type of expression data.                                                                               |
+| ...    | ...   | No       | This column is optional for the third type of expression data.                                                                                |
 
-### Example for a 3 time points dataset
+OPaver supports excel spreadsheet ending for both .xls and .xlsx formats. The structure above is also required for using Excel spreadsheet as input. Each `tab` represent a time course, and the name of the tab is used as the name of the time series.
 
-Change directory to the example dir: 
+### Contact
 
-```
-cd test/metabolic_multi_timepoints/
-```
-
-Create output directories for 3 time points:
-
-```bash
-mkdir output_4wk output_6wk output_8wk
-```
-
-Create `settings.json` using your favorite text editor:
-
-```text
-{
-   1 : {
-      "name" : "4wk",
-      "desc" : "FC_WC_4wk_S",
-      "dir" : "output_4wk"
-   },
-   2 : {
-      "name" : "6wk",
-      "desc" : "FC_WC_6wk_S",
-      "dir" : "output_6wk"
-   },
-   3 : {
-      "name" : "8wk",
-      "desc" : "FC_WC_8wk_S",
-      "dir" : "output_8wk"
-   }
-}
-```
-
-Run following commands or simplely `sh run.sh`:
-
-```
-# Run opaver.pl to gather KEGG info and expression info of time point 4wk
-../../scripts/opaver.pl -a FC_WC_4wk_S_Pro.txt -t FC_WC_4wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_4wk.txt --outdir output_4wk
-
-# Copy KEGG map information to other time points. This step is optional but recommended. It will save a lot of time querying KEGG over internet.
-cp output_4wk/info_*.json output_6wk
-cp output_4wk/info_*.json output_8wk
-
-# Process 6wk and 8wk
-../../scripts/opaver.pl -a FC_WC_6wk_S_Pro.txt -t FC_WC_6wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_6wk.txt --outdir output_6wk
-../../scripts/opaver.pl -a FC_WC_8wk_S_Pro.txt -t FC_WC_8wk_S_Tran.txt -m FC_PrimaryMetabolites_stem_8wk.txt --outdir output_8wk
-
-# Run opaver.r to generate color coded KEGG map
-../../scripts/opaver.r --wd=output_4wk
-../../scripts/opaver.r --wd=output_6wk
-../../scripts/opaver.r --wd=output_8wk
-
-# link output to the viewer's data directory
-cd ../../opaver_web/data/
-ln -s ../../test/metabolic_multi_timepoints .
-```
-
-Open viewer with default browser in MacOS:
-
-```
-cd ../
-
-# If Python version returned above is 3.X
-python -m http.server 8000 &
-# If Python version returned above is 2.X
-python -m SimpleHTTPServer 8000 &
-
-open "http://localhost:8000/pathway.html?data=metabolic_multi_timepoints&tp=output_6wk"
-```
-
-### Future Works
-
-1. Additional ID types that are supported by Pathview can be added (gene ID, symbol, locus...etc). Currently, identifier is limited to KO# because the KEGG ortholog pathway is being used.
-2. Support EC number. EC# comes with most of the gene annotation but Pathview can not take EC# as gene identifier.
-3. One of the solution is to be Pathview free. Enzyme/compound can be color coded using Javascript.
-4. Better way to handle multiple datasets. Input tsv file can use the format like NAME / ID (ko, ec...etc) / Exp timepoint1 / Exp timepoint2 / Exp timepoint3...etc. Field names can be used as gene type and time points' names.
+Please contact Po-E Li (po-e@lanl.gov) for any questions.
