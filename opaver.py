@@ -1,0 +1,585 @@
+#!/usr/bin/env python3
+import argparse as ap
+import pandas as pd
+import sqlite3
+import numpy as np
+import sys
+import os
+import io
+import json
+import logging
+import warnings
+from collections import OrderedDict
+
+__version__ = "0.5.1"
+
+
+def parse_params(__version__):
+    p = ap.ArgumentParser(
+        prog=sys.argv[0], description=f"Omics Pathway Viewer (OPaver) v{__version__}")
+
+    eg = p.add_mutually_exclusive_group(required=True)
+
+    eg.add_argument(
+        '-e', '--expression', metavar='FILE', nargs='*', type=str, default=None,
+        help="""Expression data in plain text or excel format (.xls and .xlsx).""")
+
+    eg.add_argument(
+        '-s', '--show', metavar='OUTDIR', nargs='?', type=str,
+        help="""Open OPaver GUI for a OPaver pre-computed dataset.""")
+
+    p.add_argument(
+        '-t', '--timeseries', metavar='STR', nargs='*', type=str, default=[],
+        help="""Description of the timeseries [default: basenames of input files]""")
+
+    p.add_argument(
+        '-k', '--kegg', metavar='DIR', nargs='?', default="kegg_info",
+        help="Pre-downloaded directory of KEGG files [default: kegg_info]")
+
+    p.add_argument(
+        '-db', '--db', metavar='FILE', nargs='?', default="",
+        help="KEGG SQLite3 db [default: kegg_info/kegg_info.db]")
+
+    p.add_argument(
+        '-o', '--outdir', metavar='PATH', type=str, default='./',
+        help="Output directory [default: ./opaver_output]")
+
+    p.add_argument(
+        '-p', '--port', metavar='PORT', type=int, default='5005',
+        help="The port for Python http.server [default: 5005")
+
+    p.add_argument(
+        '-n', '--noserver', action='store_true', default=False,
+        help="""Not automatically start a web server [default: None]""")
+
+    args_parsed = p.parse_args()
+
+    if args_parsed.kegg and not args_parsed.db:
+        args_parsed.db = f"{args_parsed.kegg}/kegg_info.db"
+
+    return args_parsed
+
+
+class Expression:
+    """ The class of Expression info """
+
+    def __init__(self, exp_id, exp_type, exp_val, exp_name=""):
+        self.exp_id = exp_id
+        self.exp_type = exp_type
+        self.exp_val = exp_val
+        self.exp_name = exp_name
+
+
+class KeggEntry:
+    """ The class of a KEGG Entry (enzyme or compound) """
+
+    def __init__(self, eid, c):
+        self.id = eid
+        self.c = c
+        self.exp = {}
+        self.name = ""
+        self.e_class = ""
+        self.formula = ""
+        self.pathway = ""
+        self.definition = ""
+        self.dict = {}
+        self.org_type = ""
+
+        if self.id.startswith('C'):
+            self.ent_type = "compound"
+        else:
+            self.ent_type = "enzyme"
+
+        # entry of compound
+        if self.id.startswith('C'):
+            sql = "SELECT * FROM c_info WHERE ID=?"
+            self.c.execute(sql, (self.id,))
+            (eid, self.name, self.formula, self.pathway) = self.c.fetchone()
+            self.org_type = "compound"
+        # entry of KO
+        elif self.id.startswith('K'):
+            sql = "SELECT * FROM ko_info WHERE ID=?"
+            self.c.execute(sql, (self.id,))
+            (eid, self.name, self.definition, self.pathway) = self.c.fetchone()
+            self.org_type = "ko"
+        # entry of EC
+        else:
+            sql = "SELECT * FROM ec_info WHERE ID=?"
+            self.c.execute(sql, (self.id,))
+            (eid, self.name, self.e_class, self.definition,
+                self.pathway) = self.c.fetchone()
+            self.org_type = "ec"
+
+    def add_exp(self, exp):
+        if not exp.exp_type in self.exp:
+            self.exp[exp.exp_type] = []
+
+        self.exp[exp.exp_type].append(exp)
+        logger.info(
+            f"Expression object (id: {self.id}, type: {exp.exp_type}) added.")
+
+    def get_types(self):
+        return self.exp.keys()
+
+    def get_exp_by_type(self, type):
+        return self.exp[type]
+
+    def get_pathway(self):
+        return self.pathway
+
+    def get_dict(self):
+        # build info dict
+        self.dict['info'] = {}
+        self.dict['info']['name'] = self.name
+        self.dict['info']['definition'] = self.definition
+        self.dict['info']['pathway'] = self.pathway
+
+        if self.id.startswith('C'):
+            self.dict['info']['formula'] = self.formula
+
+        # build dicts for different types
+        for exp_type in self.get_types():
+            if not exp_type in self.dict:
+                self.dict[exp_type] = {}
+
+            for exp in self.get_exp_by_type(exp_type):
+                self.dict[exp_type][exp.exp_name] = {}
+                self.dict[exp_type][exp.exp_name]["diff"] = exp.exp_val
+                self.dict[exp_type][exp.exp_name]["pvalue"] = 0
+
+        return self.dict
+
+
+class PathwayMap:
+    """ The class of a KEGG reference map """
+
+    def __init__(self, mapid, c):
+        self.mapid = mapid  # path:map#
+        self.c = c
+        self.name = ""
+        self.entry = {}
+        self.org_type = ""
+
+    def add_entry(self, entry):
+        self.entry[entry.id] = entry
+        logger.debug(entry.id)
+
+        if entry.ent_type == "enzyme" and self.org_type == "":
+            self.org_type = entry.org_type
+
+        if self.name == "":
+            sql = "SELECT * FROM kegg_pathway WHERE ID=?"
+            self.c.execute(sql, (self.mapid,))
+            try:
+                (mapid, self.name) = self.c.fetchone()
+                return True
+            except:
+                logger.info(f"SKIPPED: {entry.id} not found!")
+                return False
+
+    def get_entry(self):
+        return self.entry.values()
+
+
+class KeggMaps:
+    """ The collection of kegg maps """
+
+    def __init__(self, c):
+        self.c = c
+        self.maps = {}
+        self.org_type = ""
+
+    def add_entry(self, entry):
+        for mapid in entry.get_pathway().split(', '):
+            if not mapid in self.maps:
+                self.maps[mapid] = PathwayMap(mapid, self.c)
+
+            self.maps[mapid].add_entry(entry)
+            self.org_type = self.maps[mapid].org_type
+
+    def get_maps(self):
+        return self.maps.values()
+
+
+class GeneCollection:
+    """ The class of genes """
+
+    def __init__(self):
+        self.genes = {}
+        self.maps = {}
+        self.timeseries = []
+        self.ec_cate = {}
+
+    def __is_increasing(self, items):
+        return all(i < j for i, j in zip(items, items[1:]))
+
+    def __is_decreasing(self, items):
+        return all(i > j for i, j in zip(items, items[1:]))
+
+    def __all_positive(self, items):
+        return all(item >= 0 for item in items)
+
+    def __all_negative(self, items):
+        return all(item < 0 for item in items)
+
+    def add_exp(self, exp, timeseries, maps, c):
+        if not timeseries in self.timeseries:
+            self.timeseries.append(timeseries)
+        if not exp.exp_name in self.maps:
+            self.maps[exp.exp_name] = []
+        if not exp.exp_name in self.genes:
+            self.genes[exp.exp_name] = {}
+        if not exp.exp_type in self.genes[exp.exp_name]:
+            self.genes[exp.exp_name][exp.exp_type] = []
+        if not exp.exp_name in self.ec_cate:
+            self.ec_cate[exp.exp_name] = {}
+
+        self.genes[exp.exp_name][exp.exp_type].append(exp.exp_val)
+        comb_maps = self.maps[exp.exp_name]+maps
+        self.maps[exp.exp_name] = list(set(comb_maps))
+
+        if exp.exp_id.startswith('K'):
+            ent = KeggEntry(exp.exp_id, c)
+            self.ec_cate[exp.exp_name] = ent.definition.split('EC:')[
+                1].split('.')[0]
+        else:
+            self.ec_cate[exp.exp_name] = exp.exp_id.split('.')[0]
+
+    def get_map_gene_stat(self):
+        maps_dict = {}
+        for gid in self.genes:
+            for etype in self.genes[gid]:
+                for mapid in self.maps[gid]:
+                    if mapid == "":
+                        continue
+
+                    if not mapid in maps_dict:
+                        maps_dict[mapid] = {
+                            "con_over": [],
+                            "con_under": [],
+                            "enh_over": [],
+                            "enh_under": [],
+                            "num_enhancing": 0,
+                            "num_consistent": 0,
+                            "num_all": 0,
+                            "others": [],
+                            "ec_stats": {}
+                        }
+
+                    exp_val_list = self.genes[gid][etype]
+                    tol_tc_count = len(self.timeseries)
+
+                    if len(exp_val_list) == tol_tc_count and self.__all_negative(exp_val_list):
+                        if self.__is_decreasing(exp_val_list):
+                            if not gid in maps_dict[mapid]["enh_under"]:
+                                maps_dict[mapid]["enh_under"].append(gid)
+                                maps_dict[mapid]["num_enhancing"] += 1
+                        else:
+                            if not gid in maps_dict[mapid]["con_under"]:
+                                maps_dict[mapid]["con_under"].append(gid)
+                                maps_dict[mapid]["num_consistent"] += 1
+                    elif len(exp_val_list) == tol_tc_count and self.__all_positive(exp_val_list):
+                        if self.__is_increasing(exp_val_list):
+                            if not gid in maps_dict[mapid]["enh_over"]:
+                                maps_dict[mapid]["enh_over"].append(gid)
+                                maps_dict[mapid]["num_enhancing"] += 1
+                        else:
+                            if not gid in maps_dict[mapid]["con_over"]:
+                                maps_dict[mapid]["con_over"].append(gid)
+                                maps_dict[mapid]["num_consistent"] += 1
+                    else:
+                        if not gid in maps_dict[mapid]["others"]:
+                            maps_dict[mapid]["others"].append(gid)
+
+                    maps_dict[mapid]["num_all"] += 1
+
+                    # counting ec categories
+                    ec_cate_idx = f"EC{self.ec_cate[gid]}"
+                    if not ec_cate_idx in maps_dict[mapid]["ec_stats"]:
+                        maps_dict[mapid]["ec_stats"][ec_cate_idx] = 0
+                    maps_dict[mapid]["ec_stats"][ec_cate_idx] += 1
+
+        ordered_mapid = sorted(maps_dict, key=lambda m: (
+            maps_dict[m]["num_enhancing"], maps_dict[m]["num_consistent"], maps_dict[m]["num_all"]), reverse=True)
+        ordered_maps_dict = OrderedDict()
+        for mapid in ordered_mapid:
+            ordered_maps_dict[mapid] = maps_dict[mapid]
+
+        return ordered_maps_dict
+
+
+def start_http_server(proj, port):
+    """ Start a http_server """
+    import http.server
+    import socketserver
+    import webbrowser
+    import threading
+    import time
+
+    proj_abspath = os.path.abspath(proj)
+    proj_path = proj_abspath.rstrip('/')
+    proj_name = os.path.basename(proj_path)
+
+    bin_abspath = os.path.realpath(__file__)
+    web_dir = os.path.join(os.path.dirname(bin_abspath), 'opaver_web')
+    web_data_dir = os.path.join(web_dir, 'data')
+
+    # prepare symlink for the project
+    proj_symlink = f"{web_data_dir}/{proj_name}"
+    if os.path.exists(proj_symlink):
+        os.remove(proj_symlink)
+    os.symlink(proj_path, proj_symlink)
+
+    # starting http server
+    Handler = http.server.SimpleHTTPRequestHandler
+    PORT = port
+
+    os.chdir(web_dir)
+    url = f"http://127.0.0.1:{PORT}/?data={proj_name}"
+
+    def start_server():
+        with socketserver.TCPServer(("", PORT), Handler) as httpd:
+            httpd.serve_forever()
+
+    logger.info(f"Starting http_server at port {PORT}...")
+    threaded = threading.Thread(target=start_server)
+    threaded.start()
+
+    time.sleep(1)
+
+    if threaded.is_alive():
+        logger.info(f"Opening web browser: {url}...")
+        logger.info(f"Press [Ctrl-C] to exit the server.")
+        webbrowser.open_new(url)
+
+        while True:
+            try:
+                time.sleep(1)
+            except KeyboardInterrupt:
+                sys.exit(0)
+
+
+if __name__ == '__main__':
+    warnings.simplefilter(action='ignore', category=FutureWarning)
+    argvs = parse_params(__version__)
+    #log_level = logging.ERROR
+    log_level = logging.INFO
+    #log_level = logging.DEBUG
+
+    # get logger
+    logger = logging.getLogger(__name__)
+    logger.setLevel(log_level)
+    handler = logging.StreamHandler(sys.stdout)
+    handler.setLevel(log_level)
+    formatter = logging.Formatter('%(asctime)s [%(levelname)s] %(message)s')
+    handler.setFormatter(formatter)
+    logger.addHandler(handler)
+
+    # If expression files are specified, starting to process input files.
+    # Otherwise, starting http server and load specified output directory to OPaver.
+    if argvs.expression == None and argvs.show:
+        start_http_server(argvs.show, argvs.port)
+    else:
+        # KEGG info db
+        conn = sqlite3.connect(argvs.db)
+        c = conn.cursor()
+
+        # create output directory if not exists
+        if not os.path.exists(argvs.outdir):
+            os.makedirs(argvs.outdir)
+
+        # load expression data of courses
+        exp_dfs = OrderedDict()
+
+        if argvs.expression[0].endswith('xls') or argvs.expression[0].endswith('xlsx'):
+            logger.info(f"Excel file input detected.")
+            exp_dfs = pd.read_excel(argvs.expression[0], sheet_name=None)
+        else:
+            logger.info(f"Plain text input detected.")
+            cnt = 0
+            for exp_file in argvs.expression:
+                logger.debug(f"Processing input file {exp_file}...")
+                course_name = ""
+                if len(argvs.expression) == len(argvs.course):
+                    course_name = argvs.course[cnt]
+                else:
+                    basename = os.path.basename(exp_file)
+                    basename = os.path.splitext(basename)[0]
+                    course_name = basename
+                # real types start from the third columns
+                logger.info(f"timeseries name: {course_name}...")
+                exp_dfs[course_name] = pd.read_csv(
+                    exp_file, sep=None, engine='python')
+                cnt += 1
+
+        logger.info(f"Total {len(exp_dfs)} input timeseries found.")
+
+        # settgins of courses for OPaver webpage
+        settings = {}
+        overall_pwy = {}
+        entry_datatable = {"data": []}
+        gene_collection = GeneCollection()
+        cnt = 0
+        types = []
+
+        # load expression data of courses
+        for course_name in exp_dfs:
+            logger.debug(f"Processing timeseries {cnt}: {course_name}...")
+
+            # get the dataframe of current timeseries
+            exp_df = exp_dfs[course_name]
+            exp_df.iloc[:, 1].replace(0, np.nan, inplace=True)
+
+            # create directory for this timeseries
+            basename = f"exp_timeseries_{cnt}"
+            course_outdir = f"{argvs.outdir}/{basename}"
+            if not os.path.exists(course_outdir):
+                os.makedirs(course_outdir)
+
+            # KeggMaps for the current course
+            kegg_maps = KeggMaps(c)
+
+            # real types start from the third columns
+            def _create_exp_object(x, exp_type):
+                exp_list = []
+                eid_str = x.iloc[1]
+                
+                if eid_str and not '-' in eid_str:
+                    eids = eid_str.split(' ')
+                    for eid in eids:
+                        exp_list.append(Expression(
+                            eid, exp_type, float(x[exp_type]), x.iloc[0]))
+
+                return exp_list
+
+            exp_types = exp_df.columns.values.tolist()[2:]
+            exp_list = []
+            for exp_type in exp_types:
+                idxs = (exp_df[exp_type].notnull() & exp_df.iloc[:, 1].notnull())
+                df = exp_df[idxs]
+                exp_ls = df.apply(_create_exp_object, args=[
+                                  exp_type], axis=1).to_list()
+                for exp_l in exp_ls:
+                    exp_list += exp_l
+
+            entry_dict = {}
+            for exp in exp_list:
+                if not exp.exp_id in entry_dict:
+                    entry_dict[exp.exp_id] = KeggEntry(exp.exp_id, c)
+
+                entry_dict[exp.exp_id].add_exp(exp)
+
+                maps = entry_dict[exp.exp_id].get_pathway().split(', ')
+                gene_collection.add_exp(exp, course_name, maps, c)
+
+            for ent_id in entry_dict:
+                # Keep the max number of types. While we render a enzyme box,
+                # we will divide the box by this number.
+                types = list(set(types + list(entry_dict[ent_id].get_types())))
+                kegg_maps.add_entry(entry_dict[ent_id])
+
+                for etype in entry_dict[ent_id].get_types():
+                    for exp in entry_dict[ent_id].get_exp_by_type(etype):
+                        edict = OrderedDict({
+                            "time": course_name,
+                            "gene": exp.exp_name,
+                            "id": exp.exp_id,
+                            "difference": exp.exp_val,
+                            "type": exp.exp_type,
+                            "name": entry_dict[ent_id].name,
+                            "map": entry_dict[ent_id].pathway
+                        })
+                        entry_datatable["data"].append(edict)
+
+            # save expression data of a map to JSON file
+            out_pathway_list = {}
+            for pathway_map in kegg_maps.get_maps():
+                logger.debug(
+                    f"Saving expression data for map{pathway_map.mapid}")
+                out_entry = {}
+                out_path_json = f"{course_outdir}/map{pathway_map.mapid}.exp.json"
+
+                for entry in pathway_map.get_entry():
+                    out_entry[entry.id] = entry.get_dict()
+
+                # dict for active pathway
+                mapid = pathway_map.mapid
+                out_pathway_list[mapid] = {}
+                out_pathway_list[mapid]["active"] = len(out_entry)
+                out_pathway_list[mapid]["name"] = pathway_map.name
+
+                # dict for overall pwy json
+                if not mapid in overall_pwy:
+                    overall_pwy[mapid] = {}
+                    course_names = exp_dfs.keys()
+                    # init a dict with values 0 for the number of active genes for all timeseries
+                    overall_pwy[mapid]['active'] = dict.fromkeys(
+                        course_names, 0)
+                    overall_pwy[mapid]['name'] = pathway_map.name
+
+                overall_pwy[mapid]['active'][course_name] = len(out_entry)
+
+                # save expression data of a map to JSON file
+                with open(out_path_json, 'w') as fp:
+                    json.dump(out_entry, fp, indent=4, sort_keys=True)
+                    fp.close()
+
+            # save info of active pathway to JSON
+            out_course_path_json = f"{course_outdir}/active_pathway.json"
+            with open(out_course_path_json, 'w') as fp:
+                json.dump(out_pathway_list, fp, indent=4, sort_keys=True)
+                fp.close()
+
+            # settings of the current
+            settings[str(cnt)] = {}
+            settings[str(cnt)]['name'] = basename
+            settings[str(cnt)]['desc'] = course_name
+            settings[str(cnt)]['dir'] = basename
+            settings[str(cnt)]['exp_type'] = sorted(types)
+            settings[str(cnt)]['org_type'] = kegg_maps.org_type
+            cnt += 1
+
+        # saving settings.json
+        out_path_json = f"{argvs.outdir}/settings.json"
+        logger.debug(f"Saving {out_path_json}...")
+        with open(out_path_json, 'w') as fp:
+            json.dump(settings, fp, indent=4, sort_keys=True)
+            fp.close()
+
+        # saving overall_pathway.json
+        out_overall_pwy_json = f"{argvs.outdir}/overall_pathway.json"
+        overall_pwy_list = []
+        for mapid, value in overall_pwy.items():
+            tc_active = [value['active'][tc]
+                         for tc in sorted(value['active'].keys())]
+            overall_pwy_list.append({
+                "mapid": mapid,
+                "sum_act": sum(tc_active),
+                "tc_act": '/'.join(map(str, tc_active)),
+                "name": value['name']
+            })
+        with open(out_overall_pwy_json, 'w') as fp:
+            json.dump(overall_pwy_list, fp, indent=4, sort_keys=True)
+            fp.close()
+
+        # saving expression data to datatable ajax json
+        out_exp_datatable_json = f"{argvs.outdir}/exp_datatable.json"
+        with open(out_exp_datatable_json, 'w') as fp:
+            json.dump(entry_datatable, fp, indent=4, sort_keys=False)
+            fp.close()
+
+        # saving expression data to datatable ajax json
+        out_exp_gene_analysis_json = f"{argvs.outdir}/exp_gene_analysis.json"
+        with open(out_exp_gene_analysis_json, 'w') as fp:
+            map_gene_stat = gene_collection.get_map_gene_stat()
+            json.dump(map_gene_stat, fp, indent=4, sort_keys=False)
+            fp.close()
+
+        # close
+        conn.close()
+        logger.debug(f"Database committed and closed.")
+
+        if not argvs.noserver:
+            start_http_server(argvs.outdir, argvs.port)
+
+        logger.info(f"Done")
