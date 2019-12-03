@@ -52,6 +52,10 @@ def parse_params(__version__):
         '-n', '--noserver', action='store_true', default=False,
         help="""Not automatically start a web server [default: None]""")
 
+    p.add_argument(
+        '--debug', action='store_true', default=False,
+        help="""Debug mode [default: None]""")
+
     args_parsed = p.parse_args()
 
     if args_parsed.kegg and not args_parsed.db:
@@ -115,7 +119,7 @@ class KeggEntry:
             self.exp[exp.exp_type] = []
 
         self.exp[exp.exp_type].append(exp)
-        logger.info(
+        logger.debug(
             f"Expression object (id: {self.id}, type: {exp.exp_type}) added.")
 
     def get_types(self):
@@ -174,7 +178,7 @@ class PathwayMap:
                 (mapid, self.name) = self.c.fetchone()
                 return True
             except:
-                logger.info(f"SKIPPED: {entry.id} not found!")
+                logger.warning(f"SKIPPED: {entry.id} not found!")
                 return False
 
     def get_entry(self):
@@ -200,6 +204,8 @@ class KeggMaps:
     def get_maps(self):
         return self.maps.values()
 
+    def get_map_count(self):
+        return len(self.maps)
 
 class GeneCollection:
     """ The class of genes """
@@ -362,9 +368,12 @@ def start_http_server(proj, port):
 if __name__ == '__main__':
     warnings.simplefilter(action='ignore', category=FutureWarning)
     argvs = parse_params(__version__)
-    #log_level = logging.ERROR
-    #log_level = logging.INFO
-    log_level = logging.DEBUG
+
+    log_level = logging.INFO
+    if argvs.debug:
+        log_level = logging.DEBUG
+    
+    #log_level = logging.DEBUG
 
     # get logger
     logger = logging.getLogger(__name__)
@@ -398,7 +407,7 @@ if __name__ == '__main__':
             logger.info(f"Plain text input detected.")
             cnt = 0
             for exp_file in argvs.expression:
-                logger.debug(f"Processing input file {exp_file}...")
+                logger.info(f"Processing input file {exp_file}...")
                 timeseries_name = ""
                 if len(argvs.expression) == len(argvs.timeseries):
                     timeseries_name = argvs.timeseries[cnt]
@@ -424,7 +433,7 @@ if __name__ == '__main__':
 
         # load expression data of timeseries
         for timeseries_name in exp_dfs:
-            logger.debug(f"Processing timeseries {cnt}: {timeseries_name}...")
+            logger.info(f"Processing timeseries {cnt}: {timeseries_name}...")
 
             # get the dataframe of current timeseries
             exp_df = exp_dfs[timeseries_name]
@@ -462,6 +471,8 @@ if __name__ == '__main__':
                                   exp_type], axis=1).to_list()
                 for exp_l in exp_ls:
                     exp_list += exp_l
+            
+            logger.info(f'{len(exp_list)} gene expression data loaded.')
 
             entry_dict = {}
             for exp in exp_list:
@@ -473,6 +484,8 @@ if __name__ == '__main__':
 
                 maps = entry_dict[exp.exp_id].get_pathway().split(', ')
                 gene_collection.add_exp(exp, timeseries_name, maps, c)
+
+            logger.info(f'{len(entry_dict)} entries added.')
 
             for ent_id in entry_dict:
                 # Keep the max number of types. While we render a enzyme box,
@@ -492,6 +505,8 @@ if __name__ == '__main__':
                             "map": entry_dict[ent_id].pathway
                         })
                         entry_datatable["data"].append(edict)
+
+            logger.info(f'{kegg_maps.get_map_count()} KEGG maps found.')
 
             # save expression data of a map to JSON file
             out_pathway_list = {}
@@ -525,12 +540,16 @@ if __name__ == '__main__':
                 with open(out_path_json, 'w') as fp:
                     json.dump(out_entry, fp, indent=4, sort_keys=True)
                     fp.close()
+                
+                logger.debug(f'JSON file for mapd{mapid} saved.')
 
-            # save info of active pathway to JSON
-            out_timeseries_path_json = f"{timeseries_outdir}/active_pathway.json"
-            with open(out_timeseries_path_json, 'w') as fp:
-                json.dump(out_pathway_list, fp, indent=4, sort_keys=True)
-                fp.close()
+            logger.debug(f'JSON file for {kegg_maps.get_map_count()} KEGG maps saved.')
+
+            # # save info of active pathway to JSON
+            # out_timeseries_path_json = f"{timeseries_outdir}/active_pathway.json"
+            # with open(out_timeseries_path_json, 'w') as fp:
+            #     json.dump(out_pathway_list, fp, indent=4, sort_keys=True)
+            #     fp.close()
 
             # settings of the current
             settings[str(cnt)] = {}
@@ -548,6 +567,8 @@ if __name__ == '__main__':
             json.dump(settings, fp, indent=4, sort_keys=True)
             fp.close()
 
+        logger.info(f'Settings JSON file created: {timeseries_outdir}/active_pathway.json.')
+
         # saving overall_pathway.json
         out_overall_pwy_json = f"{argvs.outdir}/overall_pathway.json"
         overall_pwy_list = []
@@ -564,11 +585,15 @@ if __name__ == '__main__':
             json.dump(overall_pwy_list, fp, indent=4, sort_keys=True)
             fp.close()
 
+        logger.info(f'Overall map stats JSON file created: {timeseries_outdir}/overall_pathway.json.')
+
         # saving expression data to datatable ajax json
         out_exp_datatable_json = f"{argvs.outdir}/exp_datatable.json"
         with open(out_exp_datatable_json, 'w') as fp:
             json.dump(entry_datatable, fp, indent=4, sort_keys=False)
             fp.close()
+
+        logger.info(f'Datatable JSON file created: {timeseries_outdir}/exp_gene_analysis.json.')
 
         # saving expression data to datatable ajax json
         out_exp_gene_analysis_json = f"{argvs.outdir}/exp_gene_analysis.json"
@@ -577,11 +602,13 @@ if __name__ == '__main__':
             json.dump(map_gene_stat, fp, indent=4, sort_keys=False)
             fp.close()
 
+        logger.info(f'Gene analysis JSON file created: {timeseries_outdir}/exp_gene_analysis.json.')
+
         # close
         conn.close()
-        logger.debug(f"Database committed and closed.")
+        logger.info(f"Database committed and closed.")
 
         if not argvs.noserver:
             start_http_server(argvs.outdir, argvs.port)
 
-        logger.info(f"Done")
+        logger.info(f"Completed!")

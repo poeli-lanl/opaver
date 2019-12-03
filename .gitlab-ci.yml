@@ -10,10 +10,10 @@ Opaver_test:
     - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test2 -k kegg_info -db kegg_info/kegg_info.db -n
     - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC_*.tsv -o test_output/test3 -n
     - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC_*.tsv -t ts1 ts2 ts3 -o test_output/test4 -n
-    - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test4
-    - coverage run -a ./opaver.py -s test_output/test3 -p 5006
-    #- python -m http.server 8000 &
-    #- sleep 3
-    #- curl -sSf "http://localhost:8000/pathway_anno.html?data=B.anthracis.8cpu.output" > /dev/null
+    - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test5 &
+    - coverage run -a ./opaver.py -s test_output/test4 -p 5006 &
+    - sleep 5
+    - curl -sSf "http://localhost:5006/?data=test4" > /dev/null
+    - curl -sSf "http://localhost:5006/?data=test5" > /dev/null
     - coverage combine
     - coverage report -m
