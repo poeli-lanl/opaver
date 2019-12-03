@@ -363,8 +363,8 @@ if __name__ == '__main__':
     warnings.simplefilter(action='ignore', category=FutureWarning)
     argvs = parse_params(__version__)
     #log_level = logging.ERROR
-    log_level = logging.INFO
-    #log_level = logging.DEBUG
+    #log_level = logging.INFO
+    log_level = logging.DEBUG
 
     # get logger
     logger = logging.getLogger(__name__)
@@ -388,7 +388,7 @@ if __name__ == '__main__':
         if not os.path.exists(argvs.outdir):
             os.makedirs(argvs.outdir)
 
-        # load expression data of courses
+        # load expression data of timeseries
         exp_dfs = OrderedDict()
 
         if argvs.expression[0].endswith('xls') or argvs.expression[0].endswith('xlsx'):
@@ -399,22 +399,22 @@ if __name__ == '__main__':
             cnt = 0
             for exp_file in argvs.expression:
                 logger.debug(f"Processing input file {exp_file}...")
-                course_name = ""
-                if len(argvs.expression) == len(argvs.course):
-                    course_name = argvs.course[cnt]
+                timeseries_name = ""
+                if len(argvs.expression) == len(argvs.timeseries):
+                    timeseries_name = argvs.timeseries[cnt]
                 else:
                     basename = os.path.basename(exp_file)
                     basename = os.path.splitext(basename)[0]
-                    course_name = basename
+                    timeseries_name = basename
                 # real types start from the third columns
-                logger.info(f"timeseries name: {course_name}...")
-                exp_dfs[course_name] = pd.read_csv(
+                logger.info(f"timeseries name: {timeseries_name}...")
+                exp_dfs[timeseries_name] = pd.read_csv(
                     exp_file, sep=None, engine='python')
                 cnt += 1
 
         logger.info(f"Total {len(exp_dfs)} input timeseries found.")
 
-        # settgins of courses for OPaver webpage
+        # settgins of timeseries for OPaver webpage
         settings = {}
         overall_pwy = {}
         entry_datatable = {"data": []}
@@ -422,21 +422,22 @@ if __name__ == '__main__':
         cnt = 0
         types = []
 
-        # load expression data of courses
-        for course_name in exp_dfs:
-            logger.debug(f"Processing timeseries {cnt}: {course_name}...")
+        # load expression data of timeseries
+        for timeseries_name in exp_dfs:
+            logger.debug(f"Processing timeseries {cnt}: {timeseries_name}...")
 
             # get the dataframe of current timeseries
-            exp_df = exp_dfs[course_name]
+            exp_df = exp_dfs[timeseries_name]
             exp_df.iloc[:, 1].replace(0, np.nan, inplace=True)
+            exp_df.iloc[:, 1].replace("0", np.nan, inplace=True)
 
             # create directory for this timeseries
             basename = f"exp_timeseries_{cnt}"
-            course_outdir = f"{argvs.outdir}/{basename}"
-            if not os.path.exists(course_outdir):
-                os.makedirs(course_outdir)
+            timeseries_outdir = f"{argvs.outdir}/{basename}"
+            if not os.path.exists(timeseries_outdir):
+                os.makedirs(timeseries_outdir)
 
-            # KeggMaps for the current course
+            # KeggMaps for the current timeseries
             kegg_maps = KeggMaps(c)
 
             # real types start from the third columns
@@ -465,12 +466,13 @@ if __name__ == '__main__':
             entry_dict = {}
             for exp in exp_list:
                 if not exp.exp_id in entry_dict:
+                    logger.debug(exp.exp_id)
                     entry_dict[exp.exp_id] = KeggEntry(exp.exp_id, c)
 
                 entry_dict[exp.exp_id].add_exp(exp)
 
                 maps = entry_dict[exp.exp_id].get_pathway().split(', ')
-                gene_collection.add_exp(exp, course_name, maps, c)
+                gene_collection.add_exp(exp, timeseries_name, maps, c)
 
             for ent_id in entry_dict:
                 # Keep the max number of types. While we render a enzyme box,
@@ -481,7 +483,7 @@ if __name__ == '__main__':
                 for etype in entry_dict[ent_id].get_types():
                     for exp in entry_dict[ent_id].get_exp_by_type(etype):
                         edict = OrderedDict({
-                            "time": course_name,
+                            "time": timeseries_name,
                             "gene": exp.exp_name,
                             "id": exp.exp_id,
                             "difference": exp.exp_val,
@@ -497,7 +499,7 @@ if __name__ == '__main__':
                 logger.debug(
                     f"Saving expression data for map{pathway_map.mapid}")
                 out_entry = {}
-                out_path_json = f"{course_outdir}/map{pathway_map.mapid}.exp.json"
+                out_path_json = f"{timeseries_outdir}/map{pathway_map.mapid}.exp.json"
 
                 for entry in pathway_map.get_entry():
                     out_entry[entry.id] = entry.get_dict()
@@ -511,13 +513,13 @@ if __name__ == '__main__':
                 # dict for overall pwy json
                 if not mapid in overall_pwy:
                     overall_pwy[mapid] = {}
-                    course_names = exp_dfs.keys()
+                    timeseries_names = exp_dfs.keys()
                     # init a dict with values 0 for the number of active genes for all timeseries
                     overall_pwy[mapid]['active'] = dict.fromkeys(
-                        course_names, 0)
+                        timeseries_names, 0)
                     overall_pwy[mapid]['name'] = pathway_map.name
 
-                overall_pwy[mapid]['active'][course_name] = len(out_entry)
+                overall_pwy[mapid]['active'][timeseries_name] = len(out_entry)
 
                 # save expression data of a map to JSON file
                 with open(out_path_json, 'w') as fp:
@@ -525,15 +527,15 @@ if __name__ == '__main__':
                     fp.close()
 
             # save info of active pathway to JSON
-            out_course_path_json = f"{course_outdir}/active_pathway.json"
-            with open(out_course_path_json, 'w') as fp:
+            out_timeseries_path_json = f"{timeseries_outdir}/active_pathway.json"
+            with open(out_timeseries_path_json, 'w') as fp:
                 json.dump(out_pathway_list, fp, indent=4, sort_keys=True)
                 fp.close()
 
             # settings of the current
             settings[str(cnt)] = {}
             settings[str(cnt)]['name'] = basename
-            settings[str(cnt)]['desc'] = course_name
+            settings[str(cnt)]['desc'] = timeseries_name
             settings[str(cnt)]['dir'] = basename
             settings[str(cnt)]['exp_type'] = sorted(types)
             settings[str(cnt)]['org_type'] = kegg_maps.org_type

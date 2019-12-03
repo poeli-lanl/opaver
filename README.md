@@ -4,7 +4,8 @@ Omics Pathway Viewer is a web-based tool to integrate multiple types (e.g. trans
 
 <img src='images/opaver_screenshot.png'>
 
-### Quick Example
+-------------------------------------------------------------------
+## Quick Example
 
 The dataset for above animations is provided and pre-processed. Simply follow the command below after you download OPaver repo:
 
@@ -12,7 +13,8 @@ The dataset for above animations is provided and pre-processed. Simply follow th
 ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_opaver
 ```
 
-### Dependency
+-------------------------------------------------------------------
+## Dependency
 
 OPaver is written in Python3 and leveraging Python's http.server module to display web contents. In order to run OPaver correctly, your system requires to have following dependencies installed correctly.
 
@@ -20,7 +22,8 @@ OPaver is written in Python3 and leveraging Python's http.server module to displ
 - pandas
 - xlrd >= 0.9.0 (optional for supporting Excel as input)
 
-### Usage
+-------------------------------------------------------------------
+## Usage
 
 ```bash
 usage: ./opaver.py [-h] (-e [FILE [FILE ...]] | -s [OUTDIR])
@@ -50,7 +53,8 @@ optional arguments:
   -n, --noserver        Not automatically start a web server [default: None]
 ```
 
-### Input Expression Data
+-------------------------------------------------------------------
+## Input Expression Data
 
 The input expression data can be `plain text files` or a `Excel spreadsheet`.
 
@@ -69,6 +73,7 @@ You can specify the corresponding names of the time series using `--course` opti
 
 OPaver supports excel spreadsheet ending for both .xls and .xlsx formats. The structure above is also required for using Excel spreadsheet as input. Each `tab` represent a time course, and the name of the tab is used as the name of the time series.
 
-### Contact
+-------------------------------------------------------------------
+## Contact
 
 Please contact Po-E Li (po-e@lanl.gov) for any questions.

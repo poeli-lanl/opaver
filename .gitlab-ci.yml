@@ -1,11 +1,19 @@
-test:
+before_script:
+  - apt-get update
+  - conda install pandas xlrd coverage coveralls
+  - tar xzf kegg_info.tar.gz
+  - mkdir test_output
+Opaver_test:
   image: continuumio/miniconda3
   script:
-  - apt-get update && apt-get install -y build-essential
-  - ../scripts/opaver_anno.pl -g test.gff --outdir test.output
-  - cd ../opaver_web/data/
-  - ln -s ../../test/test.output .
-  - cd ../
-  - python -m http.server 8000 &
-  - sleep 3
-  - curl -sSf "http://localhost:8000/pathway_anno.html?data=B.anthracis.8cpu.output" > /dev/null
+    - coverage run ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test1 -n
+    - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test2 -k kegg_info -db kegg_info/kegg_info.db -n
+    - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC_*.tsv -o test_output/test3 -n
+    - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC_*.tsv -t ts1 ts2 ts3 -o test_output/test4 -n
+    - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test4
+    - coverage run -a ./opaver.py -s test_output/test3 -p 5006
+    #- python -m http.server 8000 &
+    #- sleep 3
+    #- curl -sSf "http://localhost:8000/pathway_anno.html?data=B.anthracis.8cpu.output" > /dev/null
+    - coverage combine
+    - coverage report -m
