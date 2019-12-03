@@ -15,5 +15,5 @@ Opaver_test:
     - sleep 5
     - curl -sSf "http://localhost:5005/?data=test5" > /dev/null
     - curl -sSf "http://localhost:5006/?data=test4" > /dev/null
-    - coverage combine
+    #- coverage combine
     - coverage report -m
