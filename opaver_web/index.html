@@ -422,9 +422,11 @@
   <script src="js/bootstrap-select.min.js"></script>
   <script src="js/opaver-pie.js"></script>
   <script src="js/opaver-bar.js"></script>
+  <script src="js/opaver-obj.js"></script>
   <script src="js/opaver.js"></script>
 
   <script>
+    let mapdiv   = "keggmap"
     let data     = GetURLParameter("data") || prompt("Enter a project in 'data/': ")
     let tc       = GetURLParameter("tc") || 0
     let mapid    = GetURLParameter("mapid")

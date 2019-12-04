@@ -6,56 +6,6 @@ let scale_min_value = -2;
 let scale_max_value = 2;
 let pie_chart_data = {}
 
-
-class expColor {
-	constructor(min_fold, max_fold, interpolate="RdYlGn-i") {
-		this.min_fold = min_fold;
-		this.max_fold = max_fold;
-		this.inverse = false
-		this.image = "";
-		switch (interpolate) {
-			case "RdYlGn":
-				this.interpolate = (function(t){return d3.interpolateRdYlGn(t)})
-				this.image = "images/RdYlGn.png"
-				break;
-			case "RdYlGn-i":
-				this.inverse = true
-				this.interpolate = (function(t){return d3.interpolateRdYlGn(t)})
-				this.image = "images/RdYlGn-inverse.png"
-				break;
-			case "RdYlBu":
-				this.interpolate = (function(t){return d3.interpolateRdYlBu(t)})
-				this.image = "images/RdYlBu.png"
-				break;
-			case "RdYlBu-i":
-				this.inverse = true
-				this.interpolate = (function(t){return d3.interpolateRdYlBu(t)})
-				this.image = "images/RdYlBu-inverse.png"
-				break;
-			default:
-				this.inverse = true
-				this.interpolate = (function(t){return d3.interpolateRdYlGn(t)})
-				this.image = "images/RdYlGn-inverse.png"	
-				break;
-		}
-	}
-
-	get_rgb(fold) {
-		if (fold > this.max_fold) {
-			fold = this.max_fold
-		}
-		else if (fold < this.min_fold) {
-			fold = this.min_fold
-		}
-
-		let t = (fold - this.min_fold) / (this.max_fold - this.min_fold)
-		if (this.inverse == true) {
-			t = 1 - t
-		}
-		return this.interpolate(t)
-	}
-}
-
 let is_global_overview_map = (function(mapid){
 	return (mapid.startsWith("011") || mapid.startsWith("012"))
 })
@@ -188,9 +138,46 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 				// when mapid selected, re-draw the kegg map
 				mapid = $('#pathway-selector').val()
 				let [id, t, hm] = _ctrl_params()
-				drawMap("keggmap", mapid, showicon, proj_dir, t, hm);
+				drawMap(mapdiv, mapid, showicon, proj_dir, t, hm);
 			});
 		})
+	})
+
+	// color scale event
+	$('#scalebar-min').on("change", function () {
+		try {
+			val = Number(this.value)
+			if (val < scale_max_value) {
+				scale_min_value = val
+				mapid = $('#pathway-selector').val()
+				let [id, t, hm] = _ctrl_params()
+				drawMap(mapdiv, mapid, showicon, proj_dir, t, hm);
+			}
+			else {
+				alert("Min value must be less than max value.")
+			}
+		}
+		catch (error) {
+			console.error(error);
+		}
+	})
+
+	$('#scalebar-max').on("change", function () {
+		try {
+			val = Number(this.value)
+			if (val > scale_min_value) {
+				scale_max_value = val
+				mapid = $('#pathway-selector').val()
+				let [id, t, hm] = _ctrl_params()
+				drawMap(mapdiv, mapid, showicon, proj_dir, t, hm);
+			}
+			else {
+				alert("Max value must be greater than min value.")
+			}
+		}
+		catch (error) {
+			console.error(error);
+		}
 	})
 }
 //
@@ -241,44 +228,6 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 			$(`#${mapdiv}`).height(naturalHeight);
 			$('#map-image').width(naturalWidth);
 			$('#map-image').height(naturalHeight);
-
-			// Create a pathway info wrapper to show:
-			// 1) pathway id and timeseries
-			// 2) color-scale bar
-			let pwy_info_wrapper_dom = $('<div class="main_title">');
-
-			// color scale event
-			$('#scalebar-min').on("change", function () {
-				try {
-					val = Number(this.value)
-					if (val < scale_max_value) {
-						scale_min_value = val
-						drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler)
-					}
-					else {
-						alert("Min value must be less than max value.")
-					}
-				}
-				catch (error) {
-					console.error(error);
-				}
-			})
-
-			$('#scalebar-max').on("change", function () {
-				try {
-					val = Number(this.value)
-					if (val > scale_min_value) {
-						scale_max_value = val
-						drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler)
-					}
-					else {
-						alert("Max value must be greater than min value.")
-					}
-				}
-				catch (error) {
-					console.error(error);
-				}
-			})
 		});
 
 		// load KGML
@@ -570,8 +519,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 										.append($('<th>').html('Difference'))
 										.appendTo(theaddom);
 
-									let display_exp_lvl;
-									let max_exp_lvl = 0;
+									let cft_obj = new conflictHandler(conflict_handler)
 									let tbodydom = $('<tbody>');
 									$.each(annojson[id][type], function (gene, ginfo) {
 										let diff = Number(ginfo.diff)
@@ -587,44 +535,14 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 										if ( diff > 0 ){
 											up_reg_num ++;
 										}
-										else{
+										else if(diff < 0){
 											dn_reg_num ++;
 										}
+										
+										cft_obj.add_value(diff)
 
-										// Filling block with the color reflecting the expression level.
-										// pos-max
-										// neg-min
-										// abs-max (default)
-										if ( Object.keys(annojson[id][type]).length > 1 ){
-											// get the max absolute level
-											if (Math.abs(diff) >= max_exp_lvl) {
-												max_exp_lvl = Math.abs(diff);
-											}
-
-											if (display_exp_lvl==undefined){
-												display_exp_lvl = diff;
-											}
-
-											if (conflict_handler == 'pos-max'){
-												if (diff > 0 && Math.abs(diff) >= display_exp_lvl) {
-													display_exp_lvl = diff
-												}
-											}
-											else if (conflict_handler == 'neg-min'){
-												if (diff < 0 && Math.abs(diff) <= display_exp_lvl) {
-													display_exp_lvl = diff
-												}
-											}
-										}
-										else {
-											display_exp_lvl = diff
-										}
-
-										if ( !display_exp_lvl ){
-											display_exp_lvl = max_exp_lvl
-										}
-
-										block.css("background-color", exp_color.get_rgb(display_exp_lvl));
+										preferred_val = cft_obj.resolve()
+										block.css("background-color", exp_color.get_rgb(preferred_val));
 									});
 
 									//tabledom.table();
