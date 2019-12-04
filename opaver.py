@@ -113,6 +113,9 @@ class KeggEntry:
             (eid, self.name, self.e_class, self.definition,
                 self.pathway) = self.c.fetchone()
             self.org_type = "ec"
+        
+        if self.pathway=="":
+            logger.warning(f"No pathway maps found for the entry {self.id}.")
 
     def add_exp(self, exp):
         if not exp.exp_type in self.exp:
@@ -195,6 +198,7 @@ class KeggMaps:
 
     def add_entry(self, entry):
         for mapid in entry.get_pathway().split(', '):
+            if mapid=="": continue
             if not mapid in self.maps:
                 self.maps[mapid] = PathwayMap(mapid, self.c)
 
@@ -246,19 +250,20 @@ class GeneCollection:
 
         if exp.exp_id.startswith('K'):
             ent = KeggEntry(exp.exp_id, c)
-            self.ec_cate[exp.exp_name] = ent.definition.split('EC:')[
+            self.ec_cate[exp.exp_name] = "EC" + ent.definition.split('EC:')[
                 1].split('.')[0]
+        elif exp.exp_id.startswith('C'):
+            self.ec_cate[exp.exp_name] = "Compound"
         else:
-            self.ec_cate[exp.exp_name] = exp.exp_id.split('.')[0]
+            self.ec_cate[exp.exp_name] = "EC" + exp.exp_id.split('.')[0]
 
     def get_map_gene_stat(self):
         maps_dict = {}
         for gid in self.genes:
             for etype in self.genes[gid]:
                 for mapid in self.maps[gid]:
-                    if mapid == "":
+                    if mapid=="":
                         continue
-
                     if not mapid in maps_dict:
                         maps_dict[mapid] = {
                             "con_over": [],
@@ -300,7 +305,7 @@ class GeneCollection:
                     maps_dict[mapid]["num_all"] += 1
 
                     # counting ec categories
-                    ec_cate_idx = f"EC{self.ec_cate[gid]}"
+                    ec_cate_idx = self.ec_cate[gid]
                     if not ec_cate_idx in maps_dict[mapid]["ec_stats"]:
                         maps_dict[mapid]["ec_stats"][ec_cate_idx] = 0
                     maps_dict[mapid]["ec_stats"][ec_cate_idx] += 1
@@ -493,6 +498,7 @@ if __name__ == '__main__':
                 types = list(set(types + list(entry_dict[ent_id].get_types())))
                 kegg_maps.add_entry(entry_dict[ent_id])
 
+                # gather input data for entry_datatable
                 for etype in entry_dict[ent_id].get_types():
                     for exp in entry_dict[ent_id].get_exp_by_type(etype):
                         edict = OrderedDict({
@@ -521,6 +527,8 @@ if __name__ == '__main__':
 
                 # dict for active pathway
                 mapid = pathway_map.mapid
+                if mapid=="": continue
+
                 out_pathway_list[mapid] = {}
                 out_pathway_list[mapid]["active"] = len(out_entry)
                 out_pathway_list[mapid]["name"] = pathway_map.name
@@ -593,7 +601,7 @@ if __name__ == '__main__':
             json.dump(entry_datatable, fp, indent=4, sort_keys=False)
             fp.close()
 
-        logger.info(f'Datatable JSON file created: {timeseries_outdir}/exp_gene_analysis.json.')
+        logger.info(f'Datatable JSON file created: {timeseries_outdir}/exp_datatable.json.')
 
         # saving expression data to datatable ajax json
         out_exp_gene_analysis_json = f"{argvs.outdir}/exp_gene_analysis.json"

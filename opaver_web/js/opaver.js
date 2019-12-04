@@ -18,10 +18,6 @@ let _ctrl_params = (function () {
 	return [id, Number(t), hm]
 })
 
-let getNested = (function (obj, ...args) {
-	return args.reduce((obj, level) => obj && obj[level], obj)
-})
-
 //
 // addController
 // 
@@ -110,7 +106,7 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 	$.when(loadSettings).done(function () {
 		settings_data = loadSettings.responseJSON
 
-		// retrieve the list of all KEGG map at the time course
+		// retrieve the list of all KEGG map
 		let pwy_url = `${proj_dir}/overall_pathway.json`;
 		let loadPwy = $.getJSON(pwy_url, function (data) {
 			// add pathway map down-select menu
@@ -244,23 +240,6 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 				kgml = data
 			},
 			error: function () {
-				let popupdom = $('<div data-role="popup" id="popupDialog" data-overlay-theme="b" data-theme="b" data-dismissible="false" style="max-width:400px;">');
-				let popupheader = $('<div data-role="header" data-theme="a">').append($('<h2>Pathway Not Available</h2>'));
-				popupdom.append(popupheader);
-
-				let popmain = $('<div role="main" class="ui-content">')
-					.append($('<h3 class="ui-title">Global and overview pathways are not supported.</h3>'))
-					.append($('<p>Press OK to bring you back.</p>'))
-					.append($('<a href="#" class="ui-btn ui-corner-all ui-shadow ui-btn-inline ui-btn-b" data-rel="back">Ok</a>'));
-				popupdom.append(popmain);
-				popupdom.popup({
-					afterclose: function (event, ui) {
-						mapid = prev_mapid.pop();
-						drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler)
-					}
-				});
-				//$("#"+mapdiv).append(popupdom);
-				popupdom.popup('open');
 			}
 		});
 	}
@@ -293,9 +272,8 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 						let url = `kegg_info/kegg_compound_image/${cid}.png`;
 						let x = $(this).attr("x") - $(this).attr("width") / 2;
 						let y = $(this).attr("y") - $(this).attr("height") / 2;
-						let dom = `<a class='compound-area' href='${url}' target='new' title='cpd: ${cid}' style='left: ${x}px; top: ${y}px;'></a>`;
-						let jdom = $(dom);
-
+						let dom = `<a class='compound-area' href='${url}' target='new' title='cpd: ${cid}' style='left: ${x-2}px; top: ${y-2}px;'></a>`;
+						let cpd_area_dom = $(dom);
 
 						let tooltipcontent = $('<div>');
 
@@ -356,6 +334,9 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 							// 	  }
 							// }
 
+							let cft_obj = new conflictHandler(conflict_handler)
+							let cpd_hl_dom = $(`<div class="highlight-area">`);
+
 							if ($(annojson[cid]).length) {
 								$.each(annojson[cid], function (type, cpd_exp) {
 									if (type != "info") {
@@ -373,19 +354,23 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 
 										let tbodydom = $('<tbody>');
 										$.each(cpd_exp, function (cpd_name, exp) {
+											diff = Number(exp.diff)
 											$('<tr>').append($('<td>').html(cpd_name))
-												.append($('<td>').html(exp.diff))
+												.append($('<td>').html(diff))
 												.appendTo(tbodydom);
+											cft_obj.add_value(diff)
 										})
+										let preferred_val = cft_obj.resolve()
+										cpd_hl_dom.css("background-color", exp_color.get_rgb(preferred_val));
+										cpd_hl_dom.appendTo(cpd_area_dom)
 										tabledom.append(tbodydom);
-
 										tooltipcontent.append(tabledom);
 									}
 								})
 							}
 						}
-						jdom.tooltipster({ content: tooltipcontent, arrow: false, offsetX: 4, offsetY: 20, position: 'right', interactive: true });
-						jdom.appendTo($(`#${mapdiv}`));
+						cpd_area_dom.tooltipster({ content: tooltipcontent, arrow: false, offsetX: 4, offsetY: 20, position: 'right', interactive: true });
+						cpd_area_dom.appendTo($(`#${mapdiv}`));
 					}
 					// dealing with enzyme and ortholog graphics
 					else if (entry_type == "enzyme" || entry_type == "ortholog") {
@@ -538,6 +523,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 
 									let cft_obj = new conflictHandler(conflict_handler)
 									let tbodydom = $('<tbody>');
+									
 									$.each(annojson[id][type], function (gene, ginfo) {
 										let diff = Number(ginfo.diff)
 										let url_gene = `<a href="https://www.ncbi.nlm.nih.gov/gene/?term=${gene}" target="_new">${gene}</a>`;
@@ -578,12 +564,8 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 											.appendTo(tbodydom);
 
 										// counting up- or down-regulation genes
-										if (diff > 0) {
-											up_reg_num++;
-										}
-										else if (diff < 0) {
-											dn_reg_num++;
-										}
+										if (diff > 0) { up_reg_num++; }
+										else if (diff < 0) { dn_reg_num++; }
 
 										cft_obj.add_value(diff)
 
