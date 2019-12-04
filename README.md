@@ -41,7 +41,7 @@ The input expression data can be `plain text files` or a `Excel spreadsheet`.
 The plain text files must follow the structure below and be prepared in CSV/TSV format. 
 If you have multiple time series, separate each time series in a CSV/TSV file.
 Technically you can input as many types as you want, but no more than 4 types are recommended.
-You can specify the corresponding names of the time series using `--course` option (e.g. `--course time1 time2 time3`), otherwise the basename of the input files will be used.
+You can specify the corresponding names of the time series using `--timeseries` option (e.g. `--timeseries time1 time2 time3`), otherwise the basename of the input files will be used.
 
 | Column | Name  | Required | Description                                                                                                                                   |
 |--------|-------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------|

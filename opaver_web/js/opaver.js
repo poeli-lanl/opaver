@@ -341,8 +341,8 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 						let y = $(this).attr("y") - $(this).attr("height") / 2;
 						let dom = `<a class='compound-area' href='${url}' target='new' title='cpd: ${cid}' style='left: ${x}px; top: ${y}px;'></a>`;
 						let jdom = $(dom);
-						jdom.appendTo($(`#${mapdiv}`));
-
+						
+				
 						let tooltipcontent = $('<div>');
 
 						if (typeof (annojson[cid]) == 'undefined') {
@@ -366,7 +366,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 							$.each(pwys, function (idx, pwy) {
 								$('<a data-ajax="false" style="margin-right:0.5em">')
 									.html(pwy)
-									.on("click", function () { if (pwy != mapid) { drawMap(mapdiv, pwy, showicon, proj_dir, tp, conflict_handler) } })
+									.on("click", function () { if (pwy != mapid) { drawMap(mapdiv, pwy, showicon, proj_dir, tc, conflict_handler) } })
 									.appendTo(pathwayTd);
 							});
 
@@ -387,29 +387,51 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 							tabledom.append(tbodydom);
 							tooltipcontent.append(tabledom);
 
-							if ($(annojson[cid].cpd).length) {
-								let tabledom = $('<table data-role="table" data-mode="reflow" class="gene-info ui-responsive">');
-								let theaddom = $('<thead>');
-								$('<tr>').append($('<th>').html('Compound'))
-									.append($('<th>').html('FC'))
-									//.append( $('<th>').html('P-value') )
-									.appendTo(theaddom);
+							// "C00334": {
+							// 	 "FC_adt3456_WC_peptide": {
+							// 		"4-aminobutyric acid": {
+							// 			"diff": 1.558351848,
+							// 			"pvalue": 0
+							// 		}
+							// 	  },
+							// 	  "info": {
+							// 		"definition": "",
+							// 		"formula": "C4H9NO2",
+							// 		"name": "GABA",
+							// 		"pathway": "00250, 00330, 00410"
+							// 	  }
+							// }
 
-								let tbodydom = $('<tbody>');
-								$.each(annojson[cid].cpd, function (name, cinfo) {
-									$('<tr>').append($('<td>').html(name))
-										.append($('<td>').html(cinfo.diff))
-										//.append( $('<td>').html( cinfo.pvalue ) )
-										.appendTo(tbodydom);
-								});
+							if ($(annojson[cid]).length) {
+								$.each(annojson[cid], function (type, cpd_exp) {
+									if ( type!="info" ) {
+										let cnt = Object.keys(annojson[cid][type]).length
+										tooltipcontent.append($('<span>').html(`${type} (${cnt})`));
 
-								//tabledom.table();
-								tabledom.append(theaddom);
-								tabledom.append(tbodydom);
-								tooltipcontent.append(tabledom);
+										let tabledom = $('<table data-role="table" data-mode="reflow" class="gene-info ui-responsive">');
+										let theaddom = $('<thead>');
+
+										$('<tr>').append($('<th>').html('Name'))
+											.append($('<th>').html('Difference'))
+											//.append( $('<th>').html('P-value') )
+											.appendTo(theaddom);
+											tabledom.append(theaddom);
+
+										let tbodydom = $('<tbody>');
+										$.each(cpd_exp, function (cpd_name, exp) {	
+											$('<tr>').append($('<td>').html(cpd_name))
+												.append($('<td>').html(exp.diff))
+												.appendTo(tbodydom);
+										})
+										tabledom.append(tbodydom);
+
+										tooltipcontent.append(tabledom);
+									}
+								})
 							}
 						}
 						jdom.tooltipster({ content: tooltipcontent, arrow: false, offsetX: 4, offsetY: 20, position: 'right', interactive: true });
+						jdom.appendTo($(`#${mapdiv}`));
 					}
 					// dealing with enzyme and ortholog graphics
 					else if (entry_type == "enzyme" || entry_type == "ortholog") {

@@ -1,5 +1,5 @@
 .navbar-search {
-	width: 30rem !important;
+	min-width: 30rem !important;
 }
 
 div.collapse-item {
