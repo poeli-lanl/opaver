@@ -5,16 +5,21 @@ let prev_mapid = [];
 let scale_min_value = -2;
 let scale_max_value = 2;
 let pie_chart_data = {}
+let display_exp_val_pref = {}
 
-let is_global_overview_map = (function(mapid){
+let is_global_overview_map = (function (mapid) {
 	return (mapid.startsWith("011") || mapid.startsWith("012"))
 })
 
-let _ctrl_params = (function(){
+let _ctrl_params = (function () {
 	id = $('#home-pathway-id').text()
 	t = $('#timeseries-selector > div.active').attr("data-value")
 	hm = $('#conflicts-handler > div.active').attr("data-value")
 	return [id, Number(t), hm]
+})
+
+let getNested = (function (obj, ...args) {
+	return args.reduce((obj, level) => obj && obj[level], obj)
 })
 
 //
@@ -23,16 +28,16 @@ let _ctrl_params = (function(){
 
 function addController(mapdiv, mapid, proj_dir, tc) {
 	// Zoom buttons
-	$('#map-zoom-out').on("click", function(){
+	$('#map-zoom-out').on("click", function () {
 		let cur_zoom = Number($('#keggmap').css('zoom')) || 1;
-		$('#keggmap').css('zoom', cur_zoom-0.1)
+		$('#keggmap').css('zoom', cur_zoom - 0.1)
 	})
-	$('#map-zoom-reset').on("click", function(){
+	$('#map-zoom-reset').on("click", function () {
 		$('#keggmap').css('zoom', 1)
 	})
-	$('#map-zoom-in').on("click", function(){
+	$('#map-zoom-in').on("click", function () {
 		let cur_zoom = Number($('#keggmap').css('zoom')) || 1;
-		$('#keggmap').css('zoom', cur_zoom+0.1)
+		$('#keggmap').css('zoom', cur_zoom + 0.1)
 	})
 
 	// Autoplay controller 
@@ -48,11 +53,11 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 
 			interval = window.setInterval(function () {
 				let target_tc = $('#timeseries-selector > div.active').next()
-				if( target_tc.length==0 ){
+				if (target_tc.length == 0) {
 					target_tc = $('#timeseries-selector > div:first')
 				}
 				target_tc.click()
-			}, ivl_sec*1000);
+			}, ivl_sec * 1000);
 		}
 		else {
 			window.clearInterval(interval);
@@ -94,7 +99,7 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 				$(this).addClass('active');
 				let [id, t, hm] = _ctrl_params()
 				drawMap(mapdiv, id, showicon, proj_dir, idx, hm);
-			});	
+			});
 			odom.appendTo(selectdom);
 		});
 
@@ -109,8 +114,8 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 		let pwy_url = `${proj_dir}/overall_pathway.json`;
 		let loadPwy = $.getJSON(pwy_url, function (data) {
 			// add pathway map down-select menu
-			data = data.sort(function(a, b) {
-				return Number(b.sum_act)-Number(a.sum_act);
+			data = data.sort(function (a, b) {
+				return Number(b.sum_act) - Number(a.sum_act);
 			});
 
 			let selectdom = $('#pathway-selector');
@@ -118,7 +123,7 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 				idx = pwy.mapid;
 				let note = "";
 				// add non-overview map only
-				if (is_global_overview_map(idx)==false) {
+				if (is_global_overview_map(idx) == false) {
 					//note = " [View only]";
 					let select_flag = "";
 					if (!mapid) { mapid = idx }
@@ -199,7 +204,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 
 	org = settings_data[tc].org_type //default organism id type: ec or ko
 	let mapxml = `kegg_info/kegg_pathway_kgml/${org}${mapid}.xml`;
-	
+
 	// updating cards
 	$('#home-pathway-id').html(mapid)
 	$('#home-timeseries-desc').html(settings_data[tc].desc)
@@ -290,8 +295,8 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 						let y = $(this).attr("y") - $(this).attr("height") / 2;
 						let dom = `<a class='compound-area' href='${url}' target='new' title='cpd: ${cid}' style='left: ${x}px; top: ${y}px;'></a>`;
 						let jdom = $(dom);
-						
-				
+
+
 						let tooltipcontent = $('<div>');
 
 						if (typeof (annojson[cid]) == 'undefined') {
@@ -353,7 +358,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 
 							if ($(annojson[cid]).length) {
 								$.each(annojson[cid], function (type, cpd_exp) {
-									if ( type!="info" ) {
+									if (type != "info") {
 										let cnt = Object.keys(annojson[cid][type]).length
 										tooltipcontent.append($('<span>').html(`${type} (${cnt})`));
 
@@ -364,10 +369,10 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 											.append($('<th>').html('Difference'))
 											//.append( $('<th>').html('P-value') )
 											.appendTo(theaddom);
-											tabledom.append(theaddom);
+										tabledom.append(theaddom);
 
 										let tbodydom = $('<tbody>');
-										$.each(cpd_exp, function (cpd_name, exp) {	
+										$.each(cpd_exp, function (cpd_name, exp) {
 											$('<tr>').append($('<td>').html(cpd_name))
 												.append($('<td>').html(exp.diff))
 												.appendTo(tbodydom);
@@ -441,10 +446,12 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 							let pathwayTd = $('<td>');
 							let pwys = annojson[id].info.pathway.split(", ");
 							$.each(pwys, function (idx, pwy) {
-								$('<a data-ajax="false" style="margin-right:0.5em">')
+								if (is_global_overview_map(pwy)==false){
+									$('<a data-ajax="false" style="margin-right:0.5em; cursor: pointer;">')
 									.html(pwy)
 									.on("click", function () { if (pwy != mapid) { drawMap(mapdiv, pwy, showicon, proj_dir, tc, conflict_handler) } })
 									.appendTo(pathwayTd);
+								}
 							});
 
 							$('<tr>')
@@ -455,7 +462,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 								.append($('<td>').html('Desc'))
 								.append($('<td>').html(annojson[id].info.definition))
 								.appendTo(tbodydom);
-							
+
 							//tabledom.table();
 							tabledom.append(tbodydom);
 							tooltipcontent.append(tabledom);
@@ -470,10 +477,12 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 								let ex = w_block * index;
 								let ey = 1;
 								let block = $('<div class="type-block">')
+								let blockid = id.replace(/\./g, '-') + "-block-" + index;
 								block.css("left", ex + "px");
 								block.css("top", ey + "px");
 								block.css("width", w_block + 1 + "px");
 								block.css("height", (h + 1) + "px");
+								block.addClass(blockid);
 
 								// add counter icon
 								if (typeof (annojson[id][type]) != "undefined" && Object.keys(annojson[id][type]).length >= showicon) {
@@ -519,29 +528,71 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 										.append($('<th>').html('Difference'))
 										.appendTo(theaddom);
 
+									// check if a saved preferred value is available for this type
+									let saved_pref_val;
+									try {
+										saved_pref_val = display_exp_val_pref[mapid][tc][id][type];
+									}
+									catch (e) {
+									}
+
 									let cft_obj = new conflictHandler(conflict_handler)
 									let tbodydom = $('<tbody>');
 									$.each(annojson[id][type], function (gene, ginfo) {
 										let diff = Number(ginfo.diff)
 										let url_gene = `<a href="https://www.ncbi.nlm.nih.gov/gene/?term=${gene}" target="_new">${gene}</a>`;
-										
+										let exp_val_dom;
+
+										if (saved_pref_val == diff) {
+											exp_val_dom = $(`<span>${saved_pref_val}</span><i class="fas fa-check-circle ml-3"></i>`);
+										}
+										else {
+											exp_val_dom = $(`<span style="cursor: pointer;">${diff}</span>`)
+										}
+
+										exp_val_dom.on("click", function () {
+											// store pref value
+											if (display_exp_val_pref[mapid] == undefined) {
+												display_exp_val_pref[mapid] = {}
+											}
+											if (display_exp_val_pref[mapid][tc] == undefined) {
+												display_exp_val_pref[mapid][tc] = {}
+											}
+											if (display_exp_val_pref[mapid][tc][id] == undefined) {
+												display_exp_val_pref[mapid][tc][id] = {}
+											}
+
+											display_exp_val_pref[mapid][tc][id][type] = diff
+
+											// update clicked value
+											$('.' + blockid).css("background-color", exp_color.get_rgb(diff));
+
+											$(this).closest('table').find(".fa-check-circle").remove()
+											$(this).append($('<i class="fas fa-check-circle ml-3"></i>'))
+										})
+
 										// adding Gene records to the tooltip tables
-										$('<tr>').append($('<td>').html(url_gene))
+										let row = $('<tr>').append($('<td>').html(url_gene))
 											//.append( $('<td>').html( ginfo.pvalue ) )
-											.append($('<td>').html(diff))
+											.append($(`<td>`).append(exp_val_dom))
 											.appendTo(tbodydom);
 
 										// counting up- or down-regulation genes
-										if ( diff > 0 ){
-											up_reg_num ++;
+										if (diff > 0) {
+											up_reg_num++;
 										}
-										else if(diff < 0){
-											dn_reg_num ++;
+										else if (diff < 0) {
+											dn_reg_num++;
 										}
-										
+
 										cft_obj.add_value(diff)
 
 										preferred_val = cft_obj.resolve()
+
+										if (saved_pref_val != undefined) {
+											preferred_val = saved_pref_val
+										}
+
 										block.css("background-color", exp_color.get_rgb(preferred_val));
 									});
 
@@ -559,11 +610,11 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 							let ec_tag_dom = $(dom);
 							ec_tag_dom.addClass("enzyme-area-number-tag");
 							ec_tag_dom.css("top", "1px");
-							ec_tag_dom.css("width", w+1 + "px");
-							ec_tag_dom.css("height", h+1 + "px");
+							ec_tag_dom.css("width", w + 1 + "px");
+							ec_tag_dom.css("height", h + 1 + "px");
 							ec_wrapper_dom.append(ec_tag_dom)
 
-							if (ids.length && is_global_overview_map(mapid)==false ) {
+							if (ids.length && is_global_overview_map(mapid) == false) {
 								ec_wrapper_dom.tooltipster('destroy');
 								ec_wrapper_dom.tooltipster({ content: tooltipcontent, arrow: false, interactive: true, offsetY: -100, position: 'right' });
 							}
@@ -611,21 +662,21 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 	});
 
 	// add icons for latest used maps
-	if($(`#prev_maps > button[data-value='${mapid}']`).length == 0){
+	if ($(`#prev_maps > button[data-value='${mapid}']`).length == 0) {
 		// remove the first map icon if it's already 5 of them
-		if( $(`#prev_maps > button`).length == 5 ){
+		if ($(`#prev_maps > button`).length == 5) {
 			$(`#prev_maps > button`).first().remove()
 		}
 		let map_icon = $(`<button type="button" class="btn-sm btn-secondary" data-value="${mapid}">`)
-		map_icon.html(mapid+" ")
-		map_icon.on('click', function(){
+		map_icon.html(mapid + " ")
+		map_icon.on('click', function () {
 			let id = $(this).attr('data-value')
 			$('#pathway-selector').selectpicker('val', id);
 			let [fid, t, hm] = _ctrl_params()
-			drawMap("keggmap", id, showicon, proj_dir, t, hm);	
+			drawMap("keggmap", id, showicon, proj_dir, t, hm);
 		})
 		let close_icon = $('<i class="fas fa-times-circle">')
-		close_icon.on("click", function(){
+		close_icon.on("click", function () {
 			$(this).parent().remove();
 		})
 		close_icon.appendTo(map_icon)
