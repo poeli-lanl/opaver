@@ -2,7 +2,7 @@
 Chart.defaults.global.defaultFontFamily = 'sans-serif', '-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
 Chart.defaults.global.defaultFontColor = '#858796';
 
-let colors = ["#a6cee3","#1f78b4","#b2df8a","#33a02c","#fb9a99","#e31a1c","#fdbf6f","#ff7f00","#cab2d6","#6a3d9a","#ffff99","#b15928"]
+let colors = ["#a6cee3", "#1f78b4", "#b2df8a", "#33a02c", "#fb9a99", "#e31a1c", "#fdbf6f", "#ff7f00", "#cab2d6", "#6a3d9a", "#ffff99", "#b15928"]
 let gene_map_analysis_data = {}
 
 function analysis_chart(gene_map_url) {
@@ -13,7 +13,7 @@ function analysis_chart(gene_map_url) {
     con_under: [],
     enh_over: [],
     enh_under: [],
-    others: [] 
+    others: []
   }
 
   let data_loaded = $.getJSON(gene_map_url)
@@ -21,7 +21,7 @@ function analysis_chart(gene_map_url) {
     gene_map_analysis_data = data
 
     $.each(data, function (mid, info) {
-      if (!is_global_overview_map(mid) && res.labels.length <= 20){
+      if (!is_global_overview_map(mid) && res.labels.length <= 20) {
         res.labels.push(mid)
         res.con_over.push(info.con_over.length)
         res.enh_over.push(info.enh_over.length)
@@ -35,8 +35,8 @@ function analysis_chart(gene_map_url) {
     let [id, t, hm] = _ctrl_params()
     id = res.labels[0]
     $('#pathway-selector').selectpicker('val', id);
-    drawMap("keggmap", id, showicon, proj_dir, t, hm);
-    
+    drawMap(mapdiv, id, display_badge, proj_dir, t, hm);
+
     let datasets = [{
       label: 'Enhancing over',
       backgroundColor: "#e31a1c",
@@ -122,13 +122,13 @@ function analysis_chart(gene_map_url) {
           mode: 'index',
           intersect: false
         },
-        onClick: function(e){
+        onClick: function (e) {
           let clickedBar = this.getElementAtEvent(e)[0];
           if (clickedBar) {
             let [id, t, hm] = _ctrl_params()
             id = this.data.labels[clickedBar._index];
             $('#pathway-selector').selectpicker('val', id);
-            drawMap("keggmap", id, showicon, proj_dir, t, hm);
+            drawMap(mapdiv, id, display_badge, proj_dir, t, hm);
           }
         }
       }

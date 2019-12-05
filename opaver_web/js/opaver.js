@@ -68,18 +68,24 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 		hm = $(this).attr("data-value")
 		$(this).parent().find("div").removeClass('active');
 		$(this).addClass('active');
-		drawMap(mapdiv, id, showicon, proj_dir, t, hm);
+		drawMap(mapdiv, id, display_badge, proj_dir, t, hm);
 	});
 
 	// Badge-handler
 	$('#badge-handler > div').on("click", function () {
 		let [id, t, hm] = _ctrl_params()
-		gtb = $(this).attr("data-value")
+		temp = $(this).attr("data-value")
+		if( temp=="y"){
+			display_badge = true
+			$('.gene-number-icon').show()
+		}
+		else{
+			display_badge = false
+			$('.gene-number-icon').hide()
+		}
 		$(this).parent().find("div").removeClass('active');
 		$(this).addClass('active');
-		$(`#${mapdiv} a`).remove()
-		showicon = Number(gtb)
-		drawMap(mapdiv, id, showicon, proj_dir, t, hm);
+		//drawMap(mapdiv, id, display_badge, proj_dir, t, hm);
 	});
 
 	// timeseries changer
@@ -105,7 +111,7 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 				$(this).parent().find("div").removeClass('active');
 				$(this).addClass('active');
 				let [id, t, hm] = _ctrl_params()
-				drawMap(mapdiv, id, showicon, proj_dir, idx, hm);
+				drawMap(mapdiv, id, display_badge, proj_dir, idx, hm);
 			});
 			odom.appendTo(selectdom);
 		});
@@ -150,7 +156,7 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 				// when mapid selected, re-draw the kegg map
 				mapid = $('#pathway-selector').val()
 				let [id, t, hm] = _ctrl_params()
-				drawMap(mapdiv, mapid, showicon, proj_dir, t, hm);
+				drawMap(mapdiv, mapid, display_badge, proj_dir, t, hm);
 			});
 		})
 	})
@@ -163,7 +169,7 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 				scale_min_value = val
 				mapid = $('#pathway-selector').val()
 				let [id, t, hm] = _ctrl_params()
-				drawMap(mapdiv, mapid, showicon, proj_dir, t, hm);
+				drawMap(mapdiv, mapid, display_badge, proj_dir, t, hm);
 			}
 			else {
 				alert("Min value must be less than max value.")
@@ -181,7 +187,7 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 				scale_max_value = val
 				mapid = $('#pathway-selector').val()
 				let [id, t, hm] = _ctrl_params()
-				drawMap(mapdiv, mapid, showicon, proj_dir, t, hm);
+				drawMap(mapdiv, mapid, display_badge, proj_dir, t, hm);
 			}
 			else {
 				alert("Max value must be greater than min value.")
@@ -196,10 +202,9 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 // drawMap
 // 
 
-function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
+function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 	settings_data = JSON.parse(localStorage.getItem('settings'))
 	mapid = mapid;        //initial map
-	showicon = showicon;  //show number of genes icon if number of genes > gene_show
 
 	let exp_color = new expColor(scale_min_value, scale_max_value);
 	let types = settings_data[tc].exp_type
@@ -305,10 +310,12 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 							let pathwayTd = $('<td>');
 							let pwys = annojson[cid].info.pathway.split(", ");
 							$.each(pwys, function (idx, pwy) {
-								$('<a data-ajax="false" style="margin-right:0.5em">')
-									.html(pwy)
-									.on("click", function () { if (pwy != mapid) { drawMap(mapdiv, pwy, showicon, proj_dir, tc, conflict_handler) } })
-									.appendTo(pathwayTd);
+								if (is_global_overview_map(pwy)==false){
+									$('<a data-ajax="false" style="margin-right:0.5em">')
+										.html(pwy)
+										.on("click", function () { if (pwy != mapid) { drawMap(mapdiv, pwy, display_badge, proj_dir, tc, conflict_handler) } })
+										.appendTo(pathwayTd);
+								}
 							});
 
 							$('<tr>')
@@ -443,7 +450,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 								if (is_global_overview_map(pwy)==false){
 									$('<a data-ajax="false" style="margin-right:0.5em; cursor: pointer;">')
 									.html(pwy)
-									.on("click", function () { if (pwy != mapid) { drawMap(mapdiv, pwy, showicon, proj_dir, tc, conflict_handler) } })
+									.on("click", function () { if (pwy != mapid) { drawMap(mapdiv, pwy, display_badge, proj_dir, tc, conflict_handler) } })
 									.appendTo(pathwayTd);
 								}
 							});
@@ -479,7 +486,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 								block.addClass(blockid);
 
 								// add counter badge(a circle icon)
-								if (typeof (annojson[id][type]) != "undefined" && Object.keys(annojson[id][type]).length > showicon) {
+								if (typeof (annojson[id][type]) != "undefined" && Object.keys(annojson[id][type]).length > 1) {
 									let ix = ex + w_block - 6;
 									// for the first type, put the counter icon the left top corner.
 									// Otherwise, put the counter icon to the right top corner.
@@ -507,6 +514,8 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 											}
 										}
 									});
+
+									if (display_badge==false){ counterIcon.hide() }
 									counterIcon.appendTo(ec_wrapper_dom)
 								}
 
@@ -538,7 +547,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 										let exp_val_dom;
 
 										if (saved_pref_val == diff) {
-											exp_val_dom = $(`<span>${saved_pref_val}</span><i class="fas fa-check-circle ml-3"></i>`);
+											exp_val_dom = $(`<span>${saved_pref_val}</span><i class="fas fa-check-circle ml-2"></i>`);
 										}
 										else {
 											exp_val_dom = $(`<span style="cursor: pointer;">${diff}</span>`)
@@ -562,7 +571,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 											$('.' + blockid).css("background-color", exp_color.get_rgb(diff));
 
 											$(this).closest('table').find(".fa-check-circle").remove()
-											$(this).append($('<i class="fas fa-check-circle ml-3"></i>'))
+											$(this).append($('<i class="fas fa-check-circle ml-2"></i>'))
 										})
 
 										// adding Gene records to the tooltip tables
@@ -663,7 +672,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 			let id = $(this).attr('data-value')
 			$('#pathway-selector').selectpicker('val', id);
 			let [fid, t, hm] = _ctrl_params()
-			drawMap("keggmap", id, showicon, proj_dir, t, hm);
+			drawMap("keggmap", id, display_badge, proj_dir, t, hm);
 		})
 		let close_icon = $('<i class="fas fa-times-circle">')
 		close_icon.on("click", function () {

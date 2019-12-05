@@ -47,7 +47,7 @@ You can specify the corresponding names of the time series using `--timeseries` 
 |--------|-------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------|
 | 1      | GENE  | Yes      | Gene symbol, locus, compound name or any text you want to use.                                                                                |
 | 2      | ENTRY | Yes      | Supports KEGG orthology number (KO), Enzyme Commission number (EC) or KEGG compound id (CID). Multiple values can be separated using `space`. |
-| 3      | type1 | Yes      | Value of expression difference for `type1`, usually in log fold change. The `type1` can be any name you want to display in OPaver.            |
+| 3      | type1 | Yes      | Value of expression difference for `type1`, usually in log fold change. The `type1` can be any name you want to display in OPaver. The only exceptions are `compound` and `cpd` - you can use either one of them for compound expressions.           |
 | 4      | type2 | No       | This column is optional for the second type of expression data.                                                                               |
 | ...    | ...   | No       | This column is optional for the third type of expression data.                                                                                |
 

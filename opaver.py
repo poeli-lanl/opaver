@@ -11,7 +11,7 @@ import logging
 import warnings
 from collections import OrderedDict
 
-__version__ = "0.5.1"
+__version__ = "0.5.2"
 
 
 def parse_params(__version__):
@@ -553,11 +553,15 @@ if __name__ == '__main__':
 
             logger.debug(f'JSON file for {kegg_maps.get_map_count()} KEGG maps saved.')
 
-            # # save info of active pathway to JSON
-            # out_timeseries_path_json = f"{timeseries_outdir}/active_pathway.json"
-            # with open(out_timeseries_path_json, 'w') as fp:
-            #     json.dump(out_pathway_list, fp, indent=4, sort_keys=True)
-            #     fp.close()
+            # Not saving name of type belongs to "compound" to settings[]['exp_type'].
+            # Removing "compound" will prevent an empty compound sub-block 
+            # being created on the web page.
+            cpd_type = None
+            for t in types:
+                if t.casefold()=="compound".casefold() or t.casefold()=="cpd".casefold():
+                    cpd_type = t
+            if cpd_type:
+                types.remove(cpd_type)
 
             # settings of the current
             settings[str(cnt)] = {}
@@ -575,7 +579,7 @@ if __name__ == '__main__':
             json.dump(settings, fp, indent=4, sort_keys=True)
             fp.close()
 
-        logger.info(f'Settings JSON file created: {timeseries_outdir}/active_pathway.json.')
+        logger.info(f'Settings JSON file created: {out_path_json}.')
 
         # saving overall_pathway.json
         out_overall_pwy_json = f"{argvs.outdir}/overall_pathway.json"
@@ -593,7 +597,7 @@ if __name__ == '__main__':
             json.dump(overall_pwy_list, fp, indent=4, sort_keys=True)
             fp.close()
 
-        logger.info(f'Overall map stats JSON file created: {timeseries_outdir}/overall_pathway.json.')
+        logger.info(f'Overall map stats JSON file created: {out_overall_pwy_json}.')
 
         # saving expression data to datatable ajax json
         out_exp_datatable_json = f"{argvs.outdir}/exp_datatable.json"
@@ -601,7 +605,7 @@ if __name__ == '__main__':
             json.dump(entry_datatable, fp, indent=4, sort_keys=False)
             fp.close()
 
-        logger.info(f'Datatable JSON file created: {timeseries_outdir}/exp_datatable.json.')
+        logger.info(f'Datatable JSON file created: {out_exp_datatable_json}.')
 
         # saving expression data to datatable ajax json
         out_exp_gene_analysis_json = f"{argvs.outdir}/exp_gene_analysis.json"
@@ -610,7 +614,7 @@ if __name__ == '__main__':
             json.dump(map_gene_stat, fp, indent=4, sort_keys=False)
             fp.close()
 
-        logger.info(f'Gene analysis JSON file created: {timeseries_outdir}/exp_gene_analysis.json.')
+        logger.info(f'Gene analysis JSON file created: {out_exp_gene_analysis_json}.')
 
         # close
         conn.close()
