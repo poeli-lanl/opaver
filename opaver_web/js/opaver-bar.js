@@ -16,8 +16,7 @@ function analysis_chart(gene_map_url) {
     others: []
   }
 
-  let data_loaded = $.getJSON(gene_map_url)
-  $.when(data_loaded).done(function (data) {
+  let data_loaded = $.getJSON(gene_map_url).done(function (data) {
     gene_map_analysis_data = data
 
     $.each(data, function (mid, info) {

@@ -250,12 +250,13 @@ class GeneCollection:
 
         if exp.exp_id.startswith('K'):
             ent = KeggEntry(exp.exp_id, c)
-            self.ec_cate[exp.exp_name] = "EC" + ent.definition.split('EC:')[
-                1].split('.')[0]
+            ec_parts = ent.definition.split('EC:')[1].split('.')
+            self.ec_cate[exp.exp_name] = f"EC{ec_parts[0]}.{ec_parts[1]}"
         elif exp.exp_id.startswith('C'):
-            self.ec_cate[exp.exp_name] = "Compound"
+            self.ec_cate[exp.exp_name] = "Compound.Cpd"
         else:
-            self.ec_cate[exp.exp_name] = "EC" + exp.exp_id.split('.')[0]
+            ec_parts = exp.exp_id.split('.')
+            self.ec_cate[exp.exp_name] = f"EC{ec_parts[0]}.{ec_parts[1]}"
 
     def get_map_gene_stat(self):
         maps_dict = {}
@@ -306,9 +307,15 @@ class GeneCollection:
 
                     # counting ec categories
                     ec_cate_idx = self.ec_cate[gid]
-                    if not ec_cate_idx in maps_dict[mapid]["ec_stats"]:
-                        maps_dict[mapid]["ec_stats"][ec_cate_idx] = 0
-                    maps_dict[mapid]["ec_stats"][ec_cate_idx] += 1
+                    (c1, c2) = ec_cate_idx.split('.')
+                    c2 = f"{c1}.{c2}"
+
+                    if not c1 in maps_dict[mapid]["ec_stats"]:
+                        maps_dict[mapid]["ec_stats"][c1] = {}
+                    if not c2 in maps_dict[mapid]["ec_stats"][c1]:
+                        maps_dict[mapid]["ec_stats"][c1][c2] = 0
+
+                    maps_dict[mapid]["ec_stats"][c1][c2] += 1
 
         ordered_mapid = sorted(maps_dict, key=lambda m: (
             maps_dict[m]["num_enhancing"], maps_dict[m]["num_consistent"], maps_dict[m]["num_all"]), reverse=True)

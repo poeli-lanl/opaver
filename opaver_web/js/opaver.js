@@ -501,7 +501,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 									// Otherwise, put the counter icon to the right top corner.
 									if (index == 0) { ix = -6 }
 									let iy = -8;
-									counterIcon = $(`<span class="badge badge-primary gene-number-icon" data-timeseries='${tc}'>`).html(0)
+									counterIcon = $(`<span class="badge badge-primary gene-number-icon">`).html(0)
 									let num = counterIcon.html();
 									let tolnum = Number(num) + Object.keys(annojson[id][type]).length;
 									counterIcon.html(tolnum);
@@ -695,8 +695,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 	anno_pie_chart(gene_map_analysis_data[mapid]['ec_stats']);
 
 	// remove previous entry block
-	$(`.entry-block[data-timeseries~="${tc}"]`).remove()
-	$(`.gene-number-icon[data-timeseries~="${tc}"]`).remove()
+	$(`.entry-block[data-timeseries!="${tc}"]`).remove()
 }
 
 function GetURLParameter(sParam) {
