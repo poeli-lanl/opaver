@@ -108,6 +108,24 @@
           </div>
         </li>
   
+      <!-- Controller - Badge Menu -->
+      <li class="nav-item">
+          <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBadge" aria-expanded="true" aria-controls="collapseBadge">
+            <i class="fab fa-fw fa-confluence"></i>
+            <span>Display Badge</span>
+          </a>
+          <div id="collapseBadge" class="collapse" aria-labelledby="headingBadge" data-parent="#accordionSidebar">
+            <div id="badge-handler" class="bg-white py-2 collapse-inner rounded">
+              <h6 class="collapse-header">When the # of gene:</h6>
+              <div class="collapse-item" data-value="0">Always display</div>
+              <div class="collapse-item active" data-value="1">more than 1</div>
+              <div class="collapse-item" data-value="2">more than 2</div>
+              <div class="collapse-item" data-value="3">more than 3</div>
+              <div class="collapse-item" data-value="4">more than 4</div>
+            </div>
+          </div>
+        </li>
+
       <!-- Divider -->
       <hr class="sidebar-divider">
 
@@ -430,7 +448,7 @@
     let data     = GetURLParameter("data") || prompt("Enter a project in 'data/': ")
     let tc       = GetURLParameter("tc") || 0
     let mapid    = GetURLParameter("mapid")
-    let showicon = GetURLParameter("showicon") || 2
+    let showicon = GetURLParameter("showicon") || 1
     let proj_dir = `data/${data}`
   
     // // loading time course settings from settings.json file

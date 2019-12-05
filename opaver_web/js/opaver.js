@@ -71,6 +71,17 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 		drawMap(mapdiv, id, showicon, proj_dir, t, hm);
 	});
 
+	// Badge-handler
+	$('#badge-handler > div').on("click", function () {
+		let [id, t, hm] = _ctrl_params()
+		gtb = $(this).attr("data-value")
+		$(this).parent().find("div").removeClass('active');
+		$(this).addClass('active');
+		$(`#${mapdiv} a`).remove()
+		showicon = Number(gtb)
+		drawMap(mapdiv, id, showicon, proj_dir, t, hm);
+	});
+
 	// timeseries changer
 	$('#tc-previous').on("click", function () {
 		$('#timeseries-selector > div.active').prev().click()
@@ -197,6 +208,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 	let loadKGML;
 	let up_reg_num = 0
 	let dn_reg_num = 0
+	let re_render_all_entry_block = true
 
 	org = settings_data[tc].org_type //default organism id type: ec or ko
 	let mapxml = `kegg_info/kegg_pathway_kgml/${org}${mapid}.xml`;
@@ -206,9 +218,6 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 	$('#home-timeseries-desc').html(settings_data[tc].desc)
 
 	// Init pathway map
-	// clean tooltipster and KEGG map
-	$(`#${mapdiv} a`).remove();
-
 	if ($("#map-image").length) {
 		mapImg = $("#map-image")
 	}
@@ -217,8 +226,8 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 		$(`#${mapdiv}`).append(mapImg)
 	}
 
-	// render pathway map if the current one isn't the specified one
 	if (mapImg.attr("alt") != mapid) {
+		$(`#${mapdiv} a`).remove()
 		//loading background pathway map		
 		mapImg.attr("src", `kegg_info/kegg_pathway_image/map${mapid}.png`);
 		mapImg.attr("alt", mapid);
@@ -266,13 +275,13 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 					// SKIPPING any lines
 					if (graphic_type == 'line') { return true; }
 
-					// dealing with compund graphic
+					// dealing with COMPOUND graphic
 					if (entry_type == "compound") {
 						let cid = $(this).attr("name");
 						let url = `kegg_info/kegg_compound_image/${cid}.png`;
 						let x = $(this).attr("x") - $(this).attr("width") / 2;
 						let y = $(this).attr("y") - $(this).attr("height") / 2;
-						let dom = `<a class='compound-area' href='${url}' target='new' title='cpd: ${cid}' style='left: ${x-2}px; top: ${y-2}px;'></a>`;
+						let dom = `<a class='compound-area entry-block' data-timeseries='${tc}' href='${url}' target='new' title='cpd: ${cid}' style='left: ${x-2}px; top: ${y-2}px;'></a>`;
 						let cpd_area_dom = $(dom);
 
 						let tooltipcontent = $('<div>');
@@ -394,7 +403,7 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 
 						// Each enzyme has a wrapper-block that holds available expression block
 						// and provide tooltips
-						let dom = `<a class='enzyme-area' alt='${name}' href='${url}' target='new' title='${name}'></a>`;
+						let dom = `<a class='enzyme-area entry-block' data-timeseries='${tc}' alt='${name}' href='${url}' target='new' title='${name}'></a>`;
 						let ec_wrapper_dom = $(dom);
 						ec_wrapper_dom.css("left", x + "px");
 						ec_wrapper_dom.css("top", y + "px");
@@ -469,8 +478,8 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 								block.css("height", (h + 1) + "px");
 								block.addClass(blockid);
 
-								// add counter icon
-								if (typeof (annojson[id][type]) != "undefined" && Object.keys(annojson[id][type]).length >= showicon) {
+								// add counter badge(a circle icon)
+								if (typeof (annojson[id][type]) != "undefined" && Object.keys(annojson[id][type]).length > showicon) {
 									let ix = ex + w_block - 6;
 									// for the first type, put the counter icon the left top corner.
 									// Otherwise, put the counter icon to the right top corner.
@@ -498,7 +507,6 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 											}
 										}
 									});
-
 									counterIcon.appendTo(ec_wrapper_dom)
 								}
 
@@ -667,6 +675,9 @@ function drawMap(mapdiv, mapid, showicon, proj_dir, tc, conflict_handler) {
 
 	// update pie chart
 	anno_pie_chart(gene_map_analysis_data[mapid]['ec_stats']);
+
+	// remove previous entry block
+	$(`.entry-block[data-timeseries~="${tc}"]`).remove()
 }
 
 function GetURLParameter(sParam) {
