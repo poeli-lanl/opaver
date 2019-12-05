@@ -21,6 +21,14 @@ div.collapse-item {
 	position:absolute;
 }
 
+#keggmap-indicator {
+	top: 7px;
+	left: 7px;
+	z-index: 1;
+	opacity: 0.5;
+	position:absolute;
+}
+
 .compound-area {
 	width: 12px;
 	height: 12px;

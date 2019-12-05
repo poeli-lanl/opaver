@@ -323,7 +323,7 @@
               </div>
               <input id="scalebar-min" type="text" value="-2" style="width: 2em; text-align: center;">
               <span class="border-top border-bottom"><img src="images/RdYlGn-inverse.png" width="80px" height="100%" alt="RdYlGn-inverse"></span>
-              <input id="scalebar-max" type="text" value="2" style="width: 2em; text-align: center;">
+              <input id="scalebar-max btn-sm" type="text" value="2" style="width: 2em; text-align: center;">
               <div class="input-group-append">
                   <div class="input-group-text" id="btnGroupAddon">max</div>
               </div>
@@ -342,6 +342,10 @@
 
           <!-- Content KEGG MAPS -->
           <div id="keggmap">
+              <button id="keggmap-indicator" class="btn btn-primary btn-sm" type="button" disabled>
+                  <span id="keggmap-ts"></span>
+                  <span id="loading-spinner" class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+              </button>
           </div>
         </div>
         <!-- /.container-fluid -->

@@ -4,6 +4,7 @@ before_script:
   - tar xzf kegg_info.tar.gz
   - mkdir test_output
 Opaver_test:
+  stage: test
   image: continuumio/miniconda3
   script:
     - coverage run ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test1 -n

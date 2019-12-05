@@ -18,6 +18,14 @@ let _ctrl_params = (function () {
 	return [id, Number(t), hm]
 })
 
+let loading = $('#loading-spinner').hide()
+$(document).ajaxStart(function () {
+    loading.fadeIn();
+  })
+  .ajaxStop(function () {
+    loading.fadeOut();
+  });
+
 //
 // addController
 // 
@@ -218,9 +226,10 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 	org = settings_data[tc].org_type //default organism id type: ec or ko
 	let mapxml = `kegg_info/kegg_pathway_kgml/${org}${mapid}.xml`;
 
-	// updating cards
+	// updating cards/indicators
 	$('#home-pathway-id').html(mapid)
 	$('#home-timeseries-desc').html(settings_data[tc].desc)
+	$('#keggmap-ts').html(settings_data[tc].desc)
 
 	// Init pathway map
 	if ($("#map-image").length) {
