@@ -265,6 +265,9 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 			error: function () {
 			}
 		});
+
+		// update pie chart
+		anno_pie_chart(gene_map_analysis_data[mapid]['ec_stats']);
 	}
 
 	//load expression/annotation json file
@@ -690,9 +693,6 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 		close_icon.appendTo(map_icon)
 		map_icon.appendTo($('#prev_maps'))
 	}
-
-	// update pie chart
-	anno_pie_chart(gene_map_analysis_data[mapid]['ec_stats']);
 
 	// remove previous entry block
 	$(`.entry-block[data-timeseries!="${tc}"]`).remove()

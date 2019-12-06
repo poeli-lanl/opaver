@@ -18,10 +18,7 @@ let getColorGroup = (function(rgb, num){
 // Set new default font family and font color to mimic Bootstrap's default styling
 pie_chart_data = {
   labels: ["None"],
-  datasets: [{
-    data: [55],
-    backgroundColor: pie_colors[0]
-  }]
+  datasets: []
 }
 
 // Pie Chart Example

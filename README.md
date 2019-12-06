@@ -43,13 +43,13 @@ If you have multiple time series, separate each time series in a CSV/TSV file.
 Technically you can input as many types as you want, but no more than 4 types are recommended.
 You can specify the corresponding names of the time series using `--timeseries` option (e.g. `--timeseries time1 time2 time3`), otherwise the basename of the input files will be used.
 
-| Column | Name  | Required | Description                                                                                                                                   |
-|--------|-------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| 1      | GENE  | Yes      | Gene symbol, locus, compound name or any text you want to use.                                                                                |
-| 2      | ENTRY | Yes      | Supports KEGG orthology number (KO), Enzyme Commission number (EC) or KEGG compound id (CID). Multiple values can be separated using `space`. |
-| 3      | type1 | Yes      | Value of expression difference for `type1`, usually in log fold change. The `type1` can be any name you want to display in OPaver. The only exceptions are `compound` and `cpd` - you can use either one of them for compound expressions.           |
-| 4      | type2 | No       | This column is optional for the second type of expression data.                                                                               |
-| ...    | ...   | No       | This column is optional for the third type of expression data.                                                                                |
+| Column | Name      | Required | Description                                                                                                                                                                                                                                               |
+|--------|-----------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1      | GENE      | Yes      | Gene symbol, locus, compound name or any text you want to use.                                                                                                                                                                                            |
+| 2      | ENTRY     | Yes      | Specify a type of the entry; it can be either KO (KEGG Orthology) identifier, EC (Enzyme Commission) number or KEGG compound (identified by the C number, such as C00047 for L-lysine). Multiple values are acceptable by using `space` as the separator. |
+| 3      | [method]  | Yes      | The value of the differential expression (DE) for the `method`, usually in log fold change. The `method` can be any name you want to display in OPaver. If multiple methods are provided (in separated columns), an KEGG enzyme entry will be split into the number of methods. The only exceptions are `compound` and `cpd` - they are reserved method indicates input values are for compounds.       |
+| 4      | [method2] | No       | This column is optional for the second method of the DE.                                                                                                                                                                                           |
+| ...    | ...       | No       | This column is optional for the third method of the DE.                                                                                                                                                                                            |
 
 OPaver supports excel spreadsheet ending for both .xls and .xlsx formats. The structure above is also required for using Excel spreadsheet as input. Each `tab` represent a time course, and the name of the tab is used as the name of the time series. Examples are provided in the directory `test/test_ec_dataset/`.
 
