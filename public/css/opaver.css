@@ -25,7 +25,17 @@ div.collapse-item {
 	top: 7px;
 	left: 7px;
 	z-index: 10;
+	opacity: 0.8;
 	position:absolute;
+}
+
+.error-message {
+	position: fixed;
+	top: 10px;
+    right: 10px;
+	width: 37%;
+	display: none;
+	z-index: 10;
 }
 
 .compound-area {

@@ -219,7 +219,7 @@
               <div class="card shadow mb-4">
                 <!-- Card Header - Dropdown -->
                 <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                  <h6 class="m-0 font-weight-bold text-primary">Categories</h6>
+                  <h6 class="m-0 font-weight-bold text-primary">Entry Categories</h6>
                 </div>
                 <!-- Card Body -->
                 <div class="card-body">
@@ -347,9 +347,9 @@
                     <span id="loading-spinner" class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
                     <span class="sr-only">Loading...</span>
                 </button>  
-                <button class="btn btn-primary btn-sm mr-2" type="button" data-toggle="tooltip" data-placement="top" title="Timepoint" disabled>
+                <!-- <button class="btn btn-primary btn-sm mr-2" type="button" data-toggle="tooltip" data-placement="top" title="Timepoint" disabled>
                     <span id="keggmap-ts"></span>
-                </button>
+                </button> -->
                 <div class="input-group input-group-sm btn-group-sm mr-2 shadow" role="group" aria-label="entry group" data-toggle="tooltip" data-placement="top" title="Expression data types">
                     <div class="input-group-prepend">
                       <div class="input-group-text" id="btnGroupAddon">Element(s)</div>
@@ -428,6 +428,12 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Alert -->
+  <div class="alert alert-danger error-message">
+    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+    <i class="fas fa-exclamation-triangle"></i> <span></span>
   </div>
 
   <!-- Bootstrap core JavaScript-->

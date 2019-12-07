@@ -7,16 +7,24 @@ let scale_max_value = 2;
 let pie_chart_data = {}
 let display_exp_val_pref = {}
 
-let is_global_overview_map = (function (mapid) {
+let is_global_overview_map = (mapid) => {
 	return (mapid.startsWith("011") || mapid.startsWith("012"))
-})
+}
 
-let _ctrl_params = (function () {
+let _ctrl_params = () => {
 	id = $('#home-pathway-id').text()
 	t = $('#timeseries-selector > div.active').attr("data-value")
 	hm = $('#conflicts-handler > div.active').attr("data-value")
 	return [id, Number(t), hm]
-})
+}
+
+let alertError = (msg) => {
+	$(".error-message > span").html(msg);
+	$(".error-message").show();
+	setTimeout(function(){
+		$(".error-message").fadeOut(); 
+	}, 5000);
+}
 
 let loading = $('#loading-spinner').hide()
 $(document).ajaxStart(function () {
@@ -229,7 +237,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 	// updating cards/indicators
 	$('#home-pathway-id').html(mapid)
 	$('#home-timeseries-desc').html(settings_data[tc].desc)
-	$('#keggmap-ts').html(settings_data[tc].desc)
+	//$('#keggmap-ts').html(settings_data[tc].desc)
 
 	// Init pathway map
 	if ($("#map-image").length) {
@@ -262,6 +270,14 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 			dataType: "xml",
 			success: function (data) {
 				kgml = data
+			},
+			error: function(xhr, status, text) {
+				// var response = $.parseJSON(xhr.responseText);
+				if (text) {
+					alertError(text)
+				} else {
+					alertError(`ERR_CONNECTION_REFUSED: This site can’t be reached.`)
+				}
 			}
 		});
 
@@ -676,9 +692,14 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 				});
 			});
 		},
-		error: function () {
-			//alert("ERROR: Failed to read json file from " + expjson + ".");
-		},
+		error: function(xhr, status, text) {
+			//var response = $.parseJSON(xhr.responseText);
+			if (text) {
+				alertError(text)
+			} else {
+				alertError(`ERR_CONNECTION_REFUSED: This site can’t be reached.`)
+			}
+		}		
 	});
 
 	// add tag-buttom for latest used maps

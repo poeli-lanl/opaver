@@ -339,7 +339,7 @@ def start_http_server(proj, port):
     proj_name = os.path.basename(proj_path)
 
     bin_abspath = os.path.realpath(__file__)
-    web_dir = os.path.join(os.path.dirname(bin_abspath), 'opaver_web')
+    web_dir = os.path.join(os.path.dirname(bin_abspath), 'public')
     web_data_dir = os.path.join(web_dir, 'data')
 
     # prepare symlink for the project
