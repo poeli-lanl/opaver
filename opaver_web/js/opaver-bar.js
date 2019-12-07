@@ -37,23 +37,23 @@ function analysis_chart(gene_map_url) {
     drawMap(mapdiv, id, display_badge, proj_dir, t, hm);
 
     let datasets = [{
-      label: 'Enhancing over',
+      label: 'Increasing over-exp',
       backgroundColor: "#e31a1c",
       data: res.enh_over
     }, {
-      label: 'Consistent over',
+      label: 'Consistent over-exp',
       backgroundColor: "#fb9a99",
       data: res.con_over
     }, {
-      label: 'Enhancing under',
+      label: 'Decreasing under-exp',
       backgroundColor: "#1f78b4",
       data: res.enh_under
     }, {
-      label: 'Consistent under',
+      label: 'Consistent under-exp',
       backgroundColor: "#a6cee3",
       data: res.con_under
     }, {
-      label: 'Inconsistent',
+      label: 'Inconsisten exp',
       backgroundColor: "lightgrey",
       data: res.others
     }]
@@ -92,6 +92,10 @@ function analysis_chart(gene_map_url) {
             ticks: {
               maxTicksLimit: 7,
               padding: 5,
+              // Showing abs number
+              callback: function(value, index, values) {
+                return Math.abs(value);
+              }
             },
             gridLines: {
               color: "rgb(234, 236, 244)",
@@ -101,10 +105,14 @@ function analysis_chart(gene_map_url) {
               zeroLineBorderDash: [2]
             },
             stacked: true,
+            scaleLabel: {
+                display: true,
+                labelString: "Number of Genes",    
+            },
           }],
         },
         legend: {
-          display: false
+          display: false,
         },
         tooltips: {
           titleMarginBottom: 10,
@@ -119,7 +127,15 @@ function analysis_chart(gene_map_url) {
           displayColors: true,
           caretPadding: 10,
           mode: 'index',
-          intersect: false
+          intersect: false,
+          callbacks: {
+            label: function (tooltipItem, data) {
+                let label = data.datasets[tooltipItem.datasetIndex].label
+                let value = data.datasets[tooltipItem.datasetIndex].data[tooltipItem.index]
+                label = `${label}: ${Math.abs(value)}`
+                return label;
+            }
+          },
         },
         onClick: function (e) {
           let clickedBar = this.getElementAtEvent(e)[0];

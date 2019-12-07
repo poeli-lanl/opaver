@@ -240,6 +240,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 		$(`#${mapdiv}`).append(mapImg)
 	}
 
+	// when map changes
 	if (mapImg.attr("alt") != mapid) {
 		$(`#${mapdiv} a`).remove()
 		//loading background pathway map		
@@ -261,10 +262,18 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 			dataType: "xml",
 			success: function (data) {
 				kgml = data
-			},
-			error: function () {
 			}
 		});
+
+		// update Enzyme type indicators
+		$(`#entry-type-identifier > button`).remove()
+
+		let holder = $('#entry-type-identifier')
+		$(types).each(function(idx, val){
+			let type_tag = $(`<button type="button" class="btn btn-sm btn-primary" disabled>`)
+			type_tag.html(val)
+			type_tag.appendTo(holder)
+		})
 
 		// update pie chart
 		anno_pie_chart(gene_map_analysis_data[mapid]['ec_stats']);
@@ -298,7 +307,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 						let url = `kegg_info/kegg_compound_image/${cid}.png`;
 						let x = $(this).attr("x") - $(this).attr("width") / 2;
 						let y = $(this).attr("y") - $(this).attr("height") / 2;
-						let dom = `<a class='compound-area entry-block' data-timeseries='${tc}' href='${url}' target='new' title='cpd: ${cid}' style='left: ${x-2}px; top: ${y-2}px;'></a>`;
+						let dom = `<a class='compound-area entry-block' data-timeseries='${mapid}-${tc}' href='${url}' target='new' title='cpd: ${cid}' style='left: ${x-2}px; top: ${y-2}px;'></a>`;
 						let cpd_area_dom = $(dom);
 
 						let tooltipcontent = $('<div>');
@@ -422,7 +431,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 
 						// Each enzyme has a wrapper-block that holds available expression block
 						// and provide tooltips
-						let dom = `<a class='enzyme-area entry-block' data-timeseries='${tc}' alt='${name}' href='${url}' target='new' title='${name}'></a>`;
+						let dom = `<a class='enzyme-area entry-block' data-timeseries='${mapid}-${tc}' data-map='${mapid}' alt='${name}' href='${url}' target='new' title='${name}'></a>`;
 						let ec_wrapper_dom = $(dom);
 						ec_wrapper_dom.css("left", x + "px");
 						ec_wrapper_dom.css("top", y + "px");
@@ -672,7 +681,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 		},
 	});
 
-	// add icons for latest used maps
+	// add tag-buttom for latest used maps
 	if ($(`#prev_maps > button[data-value='${mapid}']`).length == 0) {
 		// remove the first map icon if it's already 5 of them
 		if ($(`#prev_maps > button`).length == 5) {
@@ -695,7 +704,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 	}
 
 	// remove previous entry block
-	$(`.entry-block[data-timeseries!="${tc}"]`).remove()
+	$(`.entry-block[data-timeseries!="${mapid}-${tc}"]`).remove()
 }
 
 function GetURLParameter(sParam) {
