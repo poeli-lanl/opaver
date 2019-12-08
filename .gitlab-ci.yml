@@ -25,12 +25,8 @@ pages:
   script:
     - mkdir .public
     - cp -r * .public
-    - ls .public
-    - ls -l
-    - pwd
-    - rm .public/kegg_info
-    - tar xzf ../kegg_info.tar.gz -C .public/
-    - tar xzf ../test/test_ec_dataset/test.tar.gz -C .public/data/
+    - tar xzf kegg_info.tar.gz -C .public/
+    - tar xzf test.tar.gz -C .public/data/
     - perl -pi -e "s/prompt.*$/'test'/" .public/index.html
     - mv .public public
   artifacts:
