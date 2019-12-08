@@ -1,11 +1,11 @@
-before_script:
-  - apt-get update && apt-get install -y curl
-  - conda install pandas xlrd coverage coveralls
-  - tar xzf kegg_info.tar.gz
-  - mkdir test_output
 Opaver_test:
   stage: test
   image: continuumio/miniconda3
+  before_script:
+    - apt-get update && apt-get install -y curl
+    - conda install pandas xlrd coverage coveralls
+    - tar xzf kegg_info.tar.gz
+    - mkdir test_output
   script:
     - coverage run ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test1 -n
     - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test2 -k kegg_info -db kegg_info/kegg_info.db -n
