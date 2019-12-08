@@ -29,8 +29,8 @@ def parse_params(__version__):
         help="""Open OPaver GUI for a OPaver pre-computed dataset.""")
 
     p.add_argument(
-        '-t', '--timeseries', metavar='STR', nargs='*', type=str, default=[],
-        help="""Description of the timeseries [default: basenames of input files]""")
+        '-t', '--timepoint', metavar='STR', nargs='*', type=str, default=[],
+        help="""Description of the timepoint [default: basenames of input files]""")
 
     p.add_argument(
         '-k', '--kegg', metavar='DIR', nargs='?', default="kegg_info",
@@ -217,7 +217,7 @@ class GeneCollection:
     def __init__(self):
         self.genes = {}
         self.maps = {}
-        self.timeseries = []
+        self.timepoint = []
         self.ec_cate = {}
 
     def __is_increasing(self, items):
@@ -232,9 +232,9 @@ class GeneCollection:
     def __all_negative(self, items):
         return all(item < 0 for item in items)
 
-    def add_exp(self, exp, timeseries, maps, c):
-        if not timeseries in self.timeseries:
-            self.timeseries.append(timeseries)
+    def add_exp(self, exp, timepoint, maps, c):
+        if not timepoint in self.timepoint:
+            self.timepoint.append(timepoint)
         if not exp.exp_name in self.maps:
             self.maps[exp.exp_name] = []
         if not exp.exp_name in self.genes:
@@ -250,8 +250,11 @@ class GeneCollection:
 
         if exp.exp_id.startswith('K'):
             ent = KeggEntry(exp.exp_id, c)
-            ec_parts = ent.definition.split('EC:')[1].split('.')
-            self.ec_cate[exp.exp_name] = f"EC{ec_parts[0]}.{ec_parts[1]}"
+            try:
+                ec_parts = ent.definition.split('EC:')[1].split('.')
+                self.ec_cate[exp.exp_name] = f"EC{ec_parts[0]}.{ec_parts[1]}"
+            except:
+                logger.debug(f"No EC number found for {exp.exp_id}")
         elif exp.exp_id.startswith('C'):
             self.ec_cate[exp.exp_name] = "Compound.Cpd"
         else:
@@ -279,7 +282,7 @@ class GeneCollection:
                         }
 
                     exp_val_list = self.genes[gid][etype]
-                    tol_tc_count = len(self.timeseries)
+                    tol_tc_count = len(self.timepoint)
 
                     if len(exp_val_list) == tol_tc_count and self.__all_negative(exp_val_list):
                         if self.__is_decreasing(exp_val_list):
@@ -307,15 +310,17 @@ class GeneCollection:
 
                     # counting ec categories
                     ec_cate_idx = self.ec_cate[gid]
-                    (c1, c2) = ec_cate_idx.split('.')
-                    c2 = f"{c1}.{c2}"
 
-                    if not c1 in maps_dict[mapid]["ec_stats"]:
-                        maps_dict[mapid]["ec_stats"][c1] = {}
-                    if not c2 in maps_dict[mapid]["ec_stats"][c1]:
-                        maps_dict[mapid]["ec_stats"][c1][c2] = 0
+                    if len(ec_cate_idx)>0:
+                        (c1, c2) = ec_cate_idx.split('.')
+                        c2 = f"{c1}.{c2}"
 
-                    maps_dict[mapid]["ec_stats"][c1][c2] += 1
+                        if not c1 in maps_dict[mapid]["ec_stats"]:
+                            maps_dict[mapid]["ec_stats"][c1] = {}
+                        if not c2 in maps_dict[mapid]["ec_stats"][c1]:
+                            maps_dict[mapid]["ec_stats"][c1][c2] = 0
+
+                        maps_dict[mapid]["ec_stats"][c1][c2] += 1
 
         ordered_mapid = sorted(maps_dict, key=lambda m: (
             maps_dict[m]["num_enhancing"], maps_dict[m]["num_consistent"], maps_dict[m]["num_all"]), reverse=True)
@@ -392,7 +397,7 @@ if __name__ == '__main__':
     logger.setLevel(log_level)
     handler = logging.StreamHandler(sys.stdout)
     handler.setLevel(log_level)
-    formatter = logging.Formatter('%(asctime)s [%(levelname)s] %(message)s')
+    formatter = logging.Formatter('%(asctime)s [%(levelname)s] %(message)s', '%H:%M:%S')
     handler.setFormatter(formatter)
     logger.addHandler(handler)
 
@@ -409,7 +414,7 @@ if __name__ == '__main__':
         if not os.path.exists(argvs.outdir):
             os.makedirs(argvs.outdir)
 
-        # load expression data of timeseries
+        # load expression data of timepoint
         exp_dfs = OrderedDict()
 
         if argvs.expression[0].endswith('xls') or argvs.expression[0].endswith('xlsx'):
@@ -420,22 +425,22 @@ if __name__ == '__main__':
             cnt = 0
             for exp_file in argvs.expression:
                 logger.info(f"Processing input file {exp_file}...")
-                timeseries_name = ""
-                if len(argvs.expression) == len(argvs.timeseries):
-                    timeseries_name = argvs.timeseries[cnt]
+                timepoint_name = ""
+                if len(argvs.expression) == len(argvs.timepoint):
+                    timepoint_name = argvs.timepoint[cnt]
                 else:
                     basename = os.path.basename(exp_file)
                     basename = os.path.splitext(basename)[0]
-                    timeseries_name = basename
+                    timepoint_name = basename
                 # real types start from the third columns
-                logger.info(f"timeseries name: {timeseries_name}...")
-                exp_dfs[timeseries_name] = pd.read_csv(
+                logger.info(f"timepoint name: {timepoint_name}...")
+                exp_dfs[timepoint_name] = pd.read_csv(
                     exp_file, sep=None, engine='python')
                 cnt += 1
 
-        logger.info(f"Total {len(exp_dfs)} input timeseries found.")
+        logger.info(f"Total {len(exp_dfs)} input timepoint found.")
 
-        # settgins of timeseries for OPaver webpage
+        # settgins of timepoint for OPaver webpage
         settings = {}
         overall_pwy = {}
         entry_datatable = {"data": []}
@@ -443,22 +448,22 @@ if __name__ == '__main__':
         cnt = 0
         types = []
 
-        # load expression data of timeseries
-        for timeseries_name in exp_dfs:
-            logger.info(f"Processing timeseries {cnt}: {timeseries_name}...")
+        # load expression data of timepoint
+        for timepoint_name in exp_dfs:
+            logger.info(f"Processing timepoint {cnt}: {timepoint_name}...")
 
-            # get the dataframe of current timeseries
-            exp_df = exp_dfs[timeseries_name]
+            # get the dataframe of current timepoint
+            exp_df = exp_dfs[timepoint_name]
             exp_df.iloc[:, 1].replace(0, np.nan, inplace=True)
             exp_df.iloc[:, 1].replace("0", np.nan, inplace=True)
 
-            # create directory for this timeseries
-            basename = f"exp_timeseries_{cnt}"
-            timeseries_outdir = f"{argvs.outdir}/{basename}"
-            if not os.path.exists(timeseries_outdir):
-                os.makedirs(timeseries_outdir)
+            # create directory for this timepoint
+            basename = f"exp_timepoint_{cnt}"
+            timepoint_outdir = f"{argvs.outdir}/{basename}"
+            if not os.path.exists(timepoint_outdir):
+                os.makedirs(timepoint_outdir)
 
-            # KeggMaps for the current timeseries
+            # KeggMaps for the current timepoint
             kegg_maps = KeggMaps(c)
 
             # real types start from the third columns
@@ -495,7 +500,7 @@ if __name__ == '__main__':
                 entry_dict[exp.exp_id].add_exp(exp)
 
                 maps = entry_dict[exp.exp_id].get_pathway().split(', ')
-                gene_collection.add_exp(exp, timeseries_name, maps, c)
+                gene_collection.add_exp(exp, timepoint_name, maps, c)
 
             logger.info(f'{len(entry_dict)} entries added.')
 
@@ -509,7 +514,7 @@ if __name__ == '__main__':
                 for etype in entry_dict[ent_id].get_types():
                     for exp in entry_dict[ent_id].get_exp_by_type(etype):
                         edict = OrderedDict({
-                            "time": timeseries_name,
+                            "time": timepoint_name,
                             "gene": exp.exp_name,
                             "id": exp.exp_id,
                             "difference": exp.exp_val,
@@ -527,7 +532,7 @@ if __name__ == '__main__':
                 logger.debug(
                     f"Saving expression data for map{pathway_map.mapid}")
                 out_entry = {}
-                out_path_json = f"{timeseries_outdir}/map{pathway_map.mapid}.exp.json"
+                out_path_json = f"{timepoint_outdir}/map{pathway_map.mapid}.exp.json"
 
                 for entry in pathway_map.get_entry():
                     out_entry[entry.id] = entry.get_dict()
@@ -543,13 +548,13 @@ if __name__ == '__main__':
                 # dict for overall pwy json
                 if not mapid in overall_pwy:
                     overall_pwy[mapid] = {}
-                    timeseries_names = exp_dfs.keys()
-                    # init a dict with values 0 for the number of active genes for all timeseries
+                    timepoint_names = exp_dfs.keys()
+                    # init a dict with values 0 for the number of active genes for all timepoint
                     overall_pwy[mapid]['active'] = dict.fromkeys(
-                        timeseries_names, 0)
+                        timepoint_names, 0)
                     overall_pwy[mapid]['name'] = pathway_map.name
 
-                overall_pwy[mapid]['active'][timeseries_name] = len(out_entry)
+                overall_pwy[mapid]['active'][timepoint_name] = len(out_entry)
 
                 # save expression data of a map to JSON file
                 with open(out_path_json, 'w') as fp:
@@ -573,7 +578,7 @@ if __name__ == '__main__':
             # settings of the current
             settings[str(cnt)] = {}
             settings[str(cnt)]['name'] = basename
-            settings[str(cnt)]['desc'] = timeseries_name
+            settings[str(cnt)]['desc'] = timepoint_name
             settings[str(cnt)]['dir'] = basename
             settings[str(cnt)]['exp_type'] = sorted(types)
             settings[str(cnt)]['org_type'] = kegg_maps.org_type

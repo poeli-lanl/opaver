@@ -7,34 +7,40 @@ Opaver_test:
     - tar xzf kegg_info.tar.gz
     - mkdir test_output
   script:
-    - coverage run ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test1 -n
-    - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test2 -k kegg_info -db kegg_info/kegg_info.db -n
-    - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC_*.tsv -o test_output/test3 -n
-    - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC_*.tsv -t ts1 ts2 ts3 -o test_output/test4 -n
-    - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC_ec_cpd.xlsx -o test_output/test6 -k kegg_info -db kegg_info/kegg_info.db -n
-    - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC_ec_cpd3rdType.xlsx -o test_output/test7 -k kegg_info -db kegg_info/kegg_info.db -n
-    - coverage run -a ./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_output/test5 &
+    - coverage run ./opaver.py -e test/test_dataset/FC_WC.xlsx -o test_output/test1 -n
+    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC.xlsx -o test_output/test2 -k kegg_info -db kegg_info/kegg_info.db -n
+    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC_*.tsv -o test_output/test3 -n
+    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC_*.tsv -t ts1 ts2 ts3 -o test_output/test4 -n
+    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC_ec_cpd.xlsx -o test_output/test6 -k kegg_info -db kegg_info/kegg_info.db -n
+    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC_ec_cpd3rdType.xlsx -o test_output/test7 -k kegg_info -db kegg_info/kegg_info.db -n
+    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC_ko.xlsx -o test_output/test8 -n
+    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC.xlsx -o test_output/test5 &
     - sleep 6
     - curl -sSf "http://localhost:5005/?data=test5" > /dev/null
-    - kill -SIGINT %1 && sleep 1 && kill -SIGINT %1
+    - kill -SIGINT %1
+    - sleep 1
+    - kill -SIGINT %1
     - coverage run -a ./opaver.py -s test_output/test4 -p 5006 &
     - sleep 6
     - curl -sSf "http://localhost:5006/?data=test4" > /dev/null
-    - kill -SIGINT %1 && sleep 1 && kill -SIGINT %1
+    - kill -SIGINT %1
+    - sleep 1
+    - kill -SIGINT %1
     # - coverage combine
+    - sleep 5
     - coverage report -m
-pages:
-  stage: deploy
-  script:
-    - mkdir .public
-    - cp -r * .public
-    - rm .public/public/kegg_info
-    - tar xzf kegg_info.tar.gz -C .public/public/
-    - tar xzf test/test_ec_dataset/test.tar.gz -C .public/public/data/
-    - perl -pi -e "s/prompt.*$/'test'/" .public/public/index.html
-    - mv .public public
-  artifacts:
-    paths:
-      - public
-  only:
-    - master    
+# pages:
+#   stage: deploy
+#   script:
+#     - mkdir .public
+#     - cp -r * .public
+#     - rm .public/public/kegg_info
+#     - tar xzf kegg_info.tar.gz -C .public/public/
+#     - tar xzf test/test_dataset/test.tar.gz -C .public/public/data/
+#     - perl -pi -e "s/prompt.*$/'test'/" .public/public/index.html
+#     - mv .public public
+#   artifacts:
+#     paths:
+#       - public
+#   only:
+#     - master    

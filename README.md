@@ -27,10 +27,16 @@ tar -xzf kegg_info.tar.gz
 -------------------------------------------------------------------
 ## EXAMPLE
 
-The following example will run a dataset that includes gene expression data with 2 types and 3 timeseries. The data are stored in a excel spreadsheet `FC_WC.xlsx`. OPaver will output results to `test_opaver`. After the process completes, OPaver will start a web-server at the `localhost:5005`  and try to open the result page in your default browser. This dataset is available at the directory `test/test_ec_dataset/`.
+The `opaver.py` is the main script to process input data and display results in the viewer. The following example will run a dataset that includes gene differential expression data using 2 methods at 3 time points. The data are stored in a excel spreadsheet `FC_WC.xlsx`. OPaver will output results to `test_opaver`. After the process completes, OPaver will start a web-server at the `localhost:5005`  and try to open the result page in your default browser. This dataset is available at the directory `test/test_dataset/`.
 
 ```bash
-./opaver.py -e test/test_ec_dataset/FC_WC.xlsx -o test_opaver
+./opaver.py -e test/test_dataset/FC_WC.xlsx -o test_opaver
+```
+
+When you have OPaver's output in `test_opaver` directory, you can launch a web-server to display result directly using `--show [DIR]` option:
+
+```bash
+./opaver.py -s test_opaver -p 6000
 ```
 
 -------------------------------------------------------------------
@@ -39,19 +45,19 @@ The following example will run a dataset that includes gene expression data with
 The input expression data can be `plain text files` or a `Excel spreadsheet`.
 
 The plain text files must follow the structure below and be prepared in CSV/TSV format. 
-If you have multiple time series, separate each time series in a CSV/TSV file.
+If you have multiple timepoints, separate each timepoint in a CSV/TSV file.
 Technically you can input as many types as you want, but no more than 4 types are recommended.
-You can specify the corresponding names of the time series using `--timeseries` option (e.g. `--timeseries time1 time2 time3`), otherwise the basename of the input files will be used.
+You can specify the corresponding names of the time series using `--timepoint` option (e.g. `--timepoint time1 time2 time3`), otherwise the basename of the input files will be used.
 
-| Column | Name      | Required | Description                                                                                                                                                                                                                                               |
-|--------|-----------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1      | GENE      | Yes      | Gene symbol, locus, compound name or any text you want to use.                                                                                                                                                                                            |
-| 2      | ENTRY     | Yes      | Specify a type of the entry; it can be either KO (KEGG Orthology) identifier, EC (Enzyme Commission) number or KEGG compound (identified by the C number, such as C00047 for L-lysine). Multiple values are acceptable by using `space` as the separator. |
-| 3      | [method]  | Yes      | The value of the differential expression (DE) for the `method`, usually in log fold change. The `method` can be any name you want to display in OPaver. If multiple methods are provided (in separated columns), an KEGG enzyme entry will be split into the number of methods. The only exceptions are `compound` and `cpd` - they are reserved method indicates input values are for compounds.       |
-| 4      | [method2] | No       | This column is optional for the second method of the DE.                                                                                                                                                                                           |
-| ...    | ...       | No       | This column is optional for the third method of the DE.                                                                                                                                                                                            |
+| Column | Name      | Required | Description                                                                                                                                                                                                                                                                                                                                                                                       |
+|--------|-----------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1      | GENE      | Yes      | Gene symbol, locus, compound name or any text you want to use.                                                                                                                                                                                                                                                                                                                                    |
+| 2      | ENTRY     | Yes      | Specify a type of the entry; it can be either KO (KEGG Orthology) identifier, EC (Enzyme Commission) number or KEGG compound (identified by the C number, such as C00047 for L-lysine). Multiple values are acceptable by using `space` as the separator.                                                                                                                                         |
+| 3      | [method]  | Yes      | The value of the differential expression (DE) for the `method`, usually in log fold change. The `method` can be any name you want to display in OPaver. If multiple methods are provided (in separated columns), an KEGG enzyme entry will be split into the number of methods. The only exceptions are `compound` and `cpd` - they are reserved method names indicate the input values are for compounds. |
+| 4      | [method2] | No       | This column is optional for the second method of the DE.                                                                                                                                                                                                                                                                                                                                          |
+| ...    | ...       | No       | This column is optional for the third method of the DE.                                                                                                                                                                                                                                                                                                                                           |
 
-OPaver supports excel spreadsheet ending for both .xls and .xlsx formats. The structure above is also required for using Excel spreadsheet as input. Each `tab` represent a time course, and the name of the tab is used as the name of the time series. Examples are provided in the directory `test/test_ec_dataset/`.
+OPaver supports excel spreadsheet ending for both .xls and .xlsx formats. The structure above is also required for using Excel spreadsheet as input. Each `tab` represent a time course, and the name of the tab is used as the name of the time series. Examples are provided in the directory `test/test_dataset/`.
 
 -------------------------------------------------------------------
 ## USAGE
@@ -70,8 +76,8 @@ optional arguments:
                         and .xlsx).
   -s [OUTDIR], --show [OUTDIR]
                         Open OPaver GUI for a OPaver pre-computed dataset.
-  -t [STR [STR ...]], --timeseries [STR [STR ...]]
-                        Description of the timeseries [default: basenames of
+  -t [STR [STR ...]], --timepoint [STR [STR ...]]
+                        Description of the timepoint [default: basenames of
                         input files]
   -k [DIR], --kegg [DIR]
                         Pre-downloaded directory of KEGG files [default:

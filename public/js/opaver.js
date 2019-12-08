@@ -13,7 +13,7 @@ let is_global_overview_map = (mapid) => {
 
 let _ctrl_params = () => {
 	id = $('#home-pathway-id').text()
-	t = $('#timeseries-selector > div.active').attr("data-value")
+	t = $('#timepoint-selector > div.active').attr("data-value")
 	hm = $('#conflicts-handler > div.active').attr("data-value")
 	return [id, Number(t), hm]
 }
@@ -63,9 +63,9 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 			$(this).addClass("active")
 
 			interval = window.setInterval(function () {
-				let target_tc = $('#timeseries-selector > div.active').next()
+				let target_tc = $('#timepoint-selector > div.active').next()
 				if (target_tc.length == 0) {
-					target_tc = $('#timeseries-selector > div:first')
+					target_tc = $('#timepoint-selector > div:first')
 				}
 				target_tc.click()
 			}, ivl_sec * 1000);
@@ -103,20 +103,20 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 		//drawMap(mapdiv, id, display_badge, proj_dir, t, hm);
 	});
 
-	// timeseries changer
+	// timepoint changer
 	$('#tc-previous').on("click", function () {
-		$('#timeseries-selector > div.active').prev().click()
+		$('#timepoint-selector > div.active').prev().click()
 	})
 	$('#tc-next').on("click", function () {
-		$('#timeseries-selector > div.active').next().click()
+		$('#timepoint-selector > div.active').next().click()
 	})
 
 	// loading settings from settings.json file and adding time course options
 	let settings_json = `${proj_dir}/settings.json`;
 
 	let loadSettings = $.getJSON(settings_json, function (data) {
-		// adding timeseries down-select menu
-		let selectdom = $('#timeseries-selector');
+		// adding timepoint down-select menu
+		let selectdom = $('#timepoint-selector');
 		$.each(data, function (idx, tpinfo) {
 			let odom = $(`<div id="tp_selec${idx}" data-value="${idx}" class="collapse-item">${tpinfo.desc}</option>`);
 			if (tc == idx) {
@@ -235,7 +235,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 
 	// updating cards/indicators
 	$('#home-pathway-id').html(mapid)
-	$('#home-timeseries-desc').html(settings_data[tc].desc)
+	$('#home-timepoint-desc').html(settings_data[tc].desc)
 	//$('#keggmap-ts').html(settings_data[tc].desc)
 
 	// Init pathway map
@@ -324,7 +324,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 						let url = `kegg_info/kegg_compound_image/${cid}.png`;
 						let x = $(this).attr("x") - $(this).attr("width") / 2;
 						let y = $(this).attr("y") - $(this).attr("height") / 2;
-						let dom = `<a class='compound-area entry-block' data-timeseries='${mapid}-${tc}' href='${url}' target='new' title='cpd: ${cid}' style='left: ${x-2}px; top: ${y-2}px;'></a>`;
+						let dom = `<a class='compound-area entry-block' data-timepoint='${mapid}-${tc}' href='${url}' target='new' title='cpd: ${cid}' style='left: ${x-2}px; top: ${y-2}px;'></a>`;
 						let cpd_area_dom = $(dom);
 
 						let tooltipcontent = $('<div>');
@@ -448,7 +448,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 
 						// Each enzyme has a wrapper-block that holds available expression block
 						// and provide tooltips
-						let dom = `<a class='enzyme-area entry-block' data-timeseries='${mapid}-${tc}' data-map='${mapid}' alt='${name}' href='${url}' target='new' title='${name}'></a>`;
+						let dom = `<a class='enzyme-area entry-block' data-timepoint='${mapid}-${tc}' data-map='${mapid}' alt='${name}' href='${url}' target='new' title='${name}'></a>`;
 						let ec_wrapper_dom = $(dom);
 						ec_wrapper_dom.css("left", x + "px");
 						ec_wrapper_dom.css("top", y + "px");
@@ -705,7 +705,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 		},
 		complete: ()=>{
 			// remove previous entry block
-			$(`.entry-block[data-timeseries!="${mapid}-${tc}"]`).remove()
+			$(`.entry-block[data-timepoint!="${mapid}-${tc}"]`).remove()
 		}	
 	});
 
