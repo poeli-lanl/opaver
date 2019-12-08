@@ -28,7 +28,7 @@ pages:
   script:
     - mkdir .public
     - cp -r * .public
-    - rm -f .public/public/kegg_info
+    - rm .public/public/kegg_info
     - tar xzf kegg_info.tar.gz -C .public/public/
     - tar xzf test/test_ec_dataset/test.tar.gz -C .public/public/data/
     - perl -pi -e "s/prompt.*$/'test'/" .public/public/index.html
