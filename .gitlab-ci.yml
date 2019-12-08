@@ -25,6 +25,9 @@ pages:
   script:
     - mkdir .public
     - cp -r * .public
+    - ls .public
+    - ls -l
+    - pwd
     - rm .public/kegg_info
     - tar xzf ../kegg_info.tar.gz -C .public/
     - tar xzf ../test/test_ec_dataset/test.tar.gz -C .public/data/
