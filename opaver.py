@@ -66,16 +66,46 @@ def parse_params(__version__):
 
 class Expression:
     """ The class of Expression info """
+    
+    # Collection of instances
+    _member_list = []
+
+    @classmethod
+    def get_instances(cls):
+        return cls._member_list
+
+    @classmethod
+    def empty_instances(cls):
+        cls._member_list = []
 
     def __init__(self, exp_id, exp_type, exp_val, exp_name=""):
         self.exp_id = exp_id
         self.exp_type = exp_type
         self.exp_val = exp_val
         self.exp_name = exp_name
+        self.__class__._member_list.append(self)
 
 
 class KeggEntry:
     """ The class of a KEGG Entry (enzyme or compound) """
+
+    # Collection of instances
+    _member_dict = {}
+
+    @classmethod
+    def get_by_key(cls, key):
+        if key in cls._member_dict:
+            return cls._member_dict[key]
+        else:
+            return None
+
+    @classmethod
+    def get_instances(cls):
+        return cls._member_dict.values()
+
+    @classmethod
+    def empty_instances(cls):
+        cls._member_dict = {}
 
     def __init__(self, eid, c):
         self.id = eid
@@ -88,6 +118,7 @@ class KeggEntry:
         self.definition = ""
         self.dict = {}
         self.org_type = ""
+        self.__class__._member_dict[eid] = self
 
         if self.id.startswith('C'):
             self.ent_type = "compound"
@@ -113,8 +144,8 @@ class KeggEntry:
             (eid, self.name, self.e_class, self.definition,
                 self.pathway) = self.c.fetchone()
             self.org_type = "ec"
-        
-        if self.pathway=="":
+
+        if self.pathway == "":
             logger.warning(f"No pathway maps found for the entry {self.id}.")
 
     def add_exp(self, exp):
@@ -198,7 +229,8 @@ class KeggMaps:
 
     def add_entry(self, entry):
         for mapid in entry.get_pathway().split(', '):
-            if mapid=="": continue
+            if mapid == "":
+                continue
             if not mapid in self.maps:
                 self.maps[mapid] = PathwayMap(mapid, self.c)
 
@@ -210,6 +242,7 @@ class KeggMaps:
 
     def get_map_count(self):
         return len(self.maps)
+
 
 class GeneCollection:
     """ The class of genes """
@@ -266,7 +299,7 @@ class GeneCollection:
         for gid in self.genes:
             for etype in self.genes[gid]:
                 for mapid in self.maps[gid]:
-                    if mapid=="":
+                    if mapid == "":
                         continue
                     if not mapid in maps_dict:
                         maps_dict[mapid] = {
@@ -311,7 +344,7 @@ class GeneCollection:
                     # counting ec categories
                     ec_cate_idx = self.ec_cate[gid]
 
-                    if len(ec_cate_idx)>0:
+                    if len(ec_cate_idx) > 0:
                         (c1, c2) = ec_cate_idx.split('.')
                         c2 = f"{c1}.{c2}"
 
@@ -389,15 +422,14 @@ if __name__ == '__main__':
     log_level = logging.INFO
     if argvs.debug:
         log_level = logging.DEBUG
-    
-    #log_level = logging.DEBUG
 
     # get logger
     logger = logging.getLogger(__name__)
     logger.setLevel(log_level)
     handler = logging.StreamHandler(sys.stdout)
     handler.setLevel(log_level)
-    formatter = logging.Formatter('%(asctime)s [%(levelname)s] %(message)s', '%H:%M:%S')
+    formatter = logging.Formatter(
+        '%(asctime)s [%(levelname)s] %(message)s', '%H:%M:%S')
     handler.setFormatter(formatter)
     logger.addHandler(handler)
 
@@ -452,6 +484,10 @@ if __name__ == '__main__':
         for timepoint_name in exp_dfs:
             logger.info(f"Processing timepoint {cnt}: {timepoint_name}...")
 
+            # clean up classes: Expression, KeggEntry
+            Expression.empty_instances()
+            KeggEntry.empty_instances()
+
             # get the dataframe of current timepoint
             exp_df = exp_dfs[timepoint_name]
             exp_df.iloc[:, 1].replace(0, np.nan, inplace=True)
@@ -468,59 +504,54 @@ if __name__ == '__main__':
 
             # real types start from the third columns
             def _create_exp_object(x, exp_type):
-                exp_list = []
                 eid_str = x.iloc[1]
-                
+
                 if eid_str and not '-' in eid_str:
                     eids = eid_str.split(' ')
                     for eid in eids:
-                        exp_list.append(Expression(
-                            eid, exp_type, float(x[exp_type]), x.iloc[0]))
-
-                return exp_list
+                        Expression(eid, exp_type, float(x[exp_type]), x.iloc[0])
 
             exp_types = exp_df.columns.values.tolist()[2:]
-            exp_list = []
             for exp_type in exp_types:
-                idxs = (exp_df[exp_type].notnull() & exp_df.iloc[:, 1].notnull())
+                idxs = (exp_df[exp_type].notnull() &
+                        exp_df.iloc[:, 1].notnull())
                 df = exp_df[idxs]
-                exp_ls = df.apply(_create_exp_object, args=[
-                                  exp_type], axis=1).to_list()
-                for exp_l in exp_ls:
-                    exp_list += exp_l
-            
-            logger.info(f'{len(exp_list)} gene expression data loaded.')
+                df.apply(_create_exp_object, args=[exp_type], axis=1)
 
-            entry_dict = {}
-            for exp in exp_list:
-                if not exp.exp_id in entry_dict:
+            logger.info(f'{len(Expression.get_instances())} gene expression data loaded.')
+
+            kegg_entry = None
+            for exp in Expression.get_instances():
+                if not KeggEntry.get_by_key(exp.exp_id):
                     logger.debug(exp.exp_id)
-                    entry_dict[exp.exp_id] = KeggEntry(exp.exp_id, c)
+                    kegg_entry = KeggEntry(exp.exp_id, c)
+                else:
+                    kegg_entry = KeggEntry.get_by_key(exp.exp_id)
 
-                entry_dict[exp.exp_id].add_exp(exp)
+                kegg_entry.add_exp(exp)
 
-                maps = entry_dict[exp.exp_id].get_pathway().split(', ')
+                maps = kegg_entry.get_pathway().split(', ')
                 gene_collection.add_exp(exp, timepoint_name, maps, c)
 
-            logger.info(f'{len(entry_dict)} entries added.')
+            logger.info(f'{len(KeggEntry.get_instances())} entries added.')
 
-            for ent_id in entry_dict:
+            for kegg_entry in KeggEntry.get_instances():
                 # Keep the max number of types. While we render a enzyme box,
                 # we will divide the box by this number.
-                types = list(set(types + list(entry_dict[ent_id].get_types())))
-                kegg_maps.add_entry(entry_dict[ent_id])
+                types = list(set(types + list(kegg_entry.get_types())))
+                kegg_maps.add_entry(kegg_entry)
 
                 # gather input data for entry_datatable
-                for etype in entry_dict[ent_id].get_types():
-                    for exp in entry_dict[ent_id].get_exp_by_type(etype):
+                for etype in kegg_entry.get_types():
+                    for exp in kegg_entry.get_exp_by_type(etype):
                         edict = OrderedDict({
                             "time": timepoint_name,
                             "gene": exp.exp_name,
                             "id": exp.exp_id,
                             "difference": exp.exp_val,
                             "type": exp.exp_type,
-                            "name": entry_dict[ent_id].name,
-                            "map": entry_dict[ent_id].pathway
+                            "name": kegg_entry.name,
+                            "map": kegg_entry.pathway
                         })
                         entry_datatable["data"].append(edict)
 
@@ -539,7 +570,8 @@ if __name__ == '__main__':
 
                 # dict for active pathway
                 mapid = pathway_map.mapid
-                if mapid=="": continue
+                if mapid == "":
+                    continue
 
                 out_pathway_list[mapid] = {}
                 out_pathway_list[mapid]["active"] = len(out_entry)
@@ -560,17 +592,18 @@ if __name__ == '__main__':
                 with open(out_path_json, 'w') as fp:
                     json.dump(out_entry, fp, indent=4, sort_keys=True)
                     fp.close()
-                
+
                 logger.debug(f'JSON file for mapd{mapid} saved.')
 
-            logger.debug(f'JSON file for {kegg_maps.get_map_count()} KEGG maps saved.')
+            logger.debug(
+                f'JSON file for {kegg_maps.get_map_count()} KEGG maps saved.')
 
             # Not saving name of type belongs to "compound" to settings[]['exp_type'].
-            # Removing "compound" will prevent an empty compound sub-block 
+            # Removing "compound" will prevent an empty compound sub-block
             # being created on the web page.
             cpd_type = None
             for t in types:
-                if t.casefold()=="compound".casefold() or t.casefold()=="cpd".casefold():
+                if t.casefold() == "compound".casefold() or t.casefold() == "cpd".casefold():
                     cpd_type = t
             if cpd_type:
                 types.remove(cpd_type)
@@ -609,7 +642,8 @@ if __name__ == '__main__':
             json.dump(overall_pwy_list, fp, indent=4, sort_keys=True)
             fp.close()
 
-        logger.info(f'Overall map stats JSON file created: {out_overall_pwy_json}.')
+        logger.info(
+            f'Overall map stats JSON file created: {out_overall_pwy_json}.')
 
         # saving expression data to datatable ajax json
         out_exp_datatable_json = f"{argvs.outdir}/exp_datatable.json"
@@ -626,7 +660,8 @@ if __name__ == '__main__':
             json.dump(map_gene_stat, fp, indent=4, sort_keys=False)
             fp.close()
 
-        logger.info(f'Gene analysis JSON file created: {out_exp_gene_analysis_json}.')
+        logger.info(
+            f'Gene analysis JSON file created: {out_exp_gene_analysis_json}.')
 
         # close
         conn.close()
