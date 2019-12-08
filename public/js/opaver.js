@@ -1,9 +1,9 @@
-let mapImg;
-let kgml;
-let interval;
-let prev_mapid = [];
-let scale_min_value = -2;
-let scale_max_value = 2;
+let mapImg
+let kgml
+let interval
+let prev_mapid = []
+let scale_min_value = -2
+let scale_max_value = 2
 let pie_chart_data = {}
 let display_exp_val_pref = {}
 
@@ -27,10 +27,9 @@ let alertError = (msg) => {
 }
 
 let loading = $('#loading-spinner').hide()
-$(document).ajaxStart(function () {
+$(document).ajaxStart( () => {
     loading.fadeIn();
-  })
-  .ajaxStop(function () {
+  }).ajaxStop( () => {
     loading.fadeOut();
   });
 
@@ -278,6 +277,8 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 				} else {
 					alertError(`ERR_CONNECTION_REFUSED: This site can’t be reached.`)
 				}
+				loading.fadeOut()
+				$('#map-image').remove()
 			}
 		});
 
@@ -699,7 +700,13 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 			} else {
 				alertError(`ERR_CONNECTION_REFUSED: This site can’t be reached.`)
 			}
-		}		
+			loading.fadeOut()
+			$('#map-image').remove()
+		},
+		complete: ()=>{
+			// remove previous entry block
+			$(`.entry-block[data-timeseries!="${mapid}-${tc}"]`).remove()
+		}	
 	});
 
 	// add tag-buttom for latest used maps
@@ -723,9 +730,6 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 		close_icon.appendTo(map_icon)
 		map_icon.appendTo($('#prev_maps'))
 	}
-
-	// remove previous entry block
-	$(`.entry-block[data-timeseries!="${mapid}-${tc}"]`).remove()
 }
 
 function GetURLParameter(sParam) {
