@@ -6,6 +6,7 @@ let scale_min_value = -2
 let scale_max_value = 2
 let pie_chart_data = {}
 let display_exp_val_pref = {}
+let exp_color
 
 let is_global_overview_map = (mapid) => {
 	return (mapid.startsWith("011") || mapid.startsWith("012"))
@@ -34,10 +35,10 @@ $(document).ajaxStart( () => {
   });
 
 //
-// addController
+// addController: init controllers
 // 
 
-function addController(mapdiv, mapid, proj_dir, tc) {
+function addController(mapdiv, mapid, proj_dir, tc, color) {
 	// Zoom buttons
 	$('#map-zoom-out').on("click", function () {
 		let cur_zoom = Number($('#keggmap').css('zoom')) || 1;
@@ -212,7 +213,11 @@ function addController(mapdiv, mapid, proj_dir, tc) {
 			console.error(error);
 		}
 	})
+
+	// init colors
+	exp_color = new expColor(scale_min_value, scale_max_value, color);
 }
+
 //
 // drawMap
 // 
@@ -221,7 +226,6 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 	settings_data = JSON.parse(localStorage.getItem('settings'))
 	mapid = mapid;        //initial map
 
-	let exp_color = new expColor(scale_min_value, scale_max_value);
 	let types = settings_data[tc].exp_type
 	let tc_dir = settings_data[tc].dir
 	let expjson = `${proj_dir}/${tc_dir}/map${mapid}.exp.json`;

@@ -322,7 +322,7 @@
                 <div class="input-group-text" id="btnGroupAddon">min</div>
               </div>
               <input id="scalebar-min" type="text" value="-2" style="width: 2em; text-align: center;">
-              <span class="border-top border-bottom"><img src="images/RdYlGn-inverse.png" width="80px" height="100%" alt="RdYlGn-inverse"></span>
+              <span class="border-top border-bottom"><img id="scalebar-color" src="images/RdYlGn-inverse.png" width="80px" height="100%" alt="RdYlGn-inverse"></span>
               <input id="scalebar-max btn-sm" type="text" value="2" style="width: 2em; text-align: center;">
               <div class="input-group-append">
                   <div class="input-group-text" id="btnGroupAddon">max</div>
@@ -466,6 +466,7 @@
     let data     = GetURLParameter("data") || prompt("Enter a project in 'data/': ")
     let tc       = GetURLParameter("tc") || 0
     let mapid    = GetURLParameter("mapid")
+    let color    = GetURLParameter("color")
     let display_badge = true
     let proj_dir = `data/${data}`
   
@@ -474,7 +475,7 @@
     // let loadSettings = $.getJSON(settings_json)
     $(document).ready(function() {
       // init controllers
-      addController("keggmap", mapid, `data/${data}`, tc);
+      addController("keggmap", mapid, `data/${data}`, tc, color);
       // init datatables
       $('#exp-datatable').DataTable( {
         "ajax": `data/${data}/exp_datatable.json`,

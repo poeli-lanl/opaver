@@ -57,7 +57,7 @@ class conflictHandler {
 class expColor {
 	//class for generate color based on colorscale
 
-	constructor(min_fold, max_fold, interpolate = "RdYlGn-i") {
+	constructor(min_fold, max_fold, interpolate = "GnYlRd") {
 		this.min_fold = min_fold;
 		this.max_fold = max_fold;
 		this.inverse = false
@@ -67,7 +67,7 @@ class expColor {
 				this.interpolate = (function (t) { return d3.interpolateRdYlGn(t) })
 				this.image = "images/RdYlGn.png"
 				break;
-			case "RdYlGn-i":
+			case "GnYlRd":
 				this.inverse = true
 				this.interpolate = (function (t) { return d3.interpolateRdYlGn(t) })
 				this.image = "images/RdYlGn-inverse.png"
@@ -76,7 +76,7 @@ class expColor {
 				this.interpolate = (function (t) { return d3.interpolateRdYlBu(t) })
 				this.image = "images/RdYlBu.png"
 				break;
-			case "RdYlBu-i":
+			case "BuYlRd":
 				this.inverse = true
 				this.interpolate = (function (t) { return d3.interpolateRdYlBu(t) })
 				this.image = "images/RdYlBu-inverse.png"
@@ -87,6 +87,7 @@ class expColor {
 				this.image = "images/RdYlGn-inverse.png"
 				break;
 		}
+		$("#scalebar-color").attr("src", this.image)
 	}
 
 	get_rgb(fold) {
