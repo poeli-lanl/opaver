@@ -2,10 +2,9 @@ let mapImg
 let kgml
 let interval
 let prev_mapid = []
-let scale_min_value = -2
-let scale_max_value = 2
 let pie_chart_data = {}
 let display_exp_val_pref = {}
+let display_badge = true
 let exp_color
 
 let is_global_overview_map = (mapid) => {
@@ -38,7 +37,7 @@ $(document).ajaxStart( () => {
 // addController: init controllers
 // 
 
-function addController(mapdiv, mapid, proj_dir, tc, color) {
+function addController(mapdiv, mapid, proj_dir, tc, color, scaleMin, scaleMax) {
 	// Zoom buttons
 	$('#map-zoom-out').on("click", function () {
 		let cur_zoom = Number($('#keggmap').css('zoom')) || 1;
@@ -178,11 +177,14 @@ function addController(mapdiv, mapid, proj_dir, tc, color) {
 	})
 
 	// color scale event
+	$('#scalebar-min').val(Number(scaleMin))
+	$('#scalebar-max').val(Number(scaleMax))
+
 	$('#scalebar-min').on("change", function () {
 		try {
 			val = Number(this.value)
-			if (val < scale_max_value) {
-				scale_min_value = val
+			if (val < scaleMax) {
+				scaleMin = val
 				mapid = $('#pathway-selector').val()
 				let [id, t, hm] = _ctrl_params()
 				drawMap(mapdiv, mapid, display_badge, proj_dir, t, hm);
@@ -199,8 +201,8 @@ function addController(mapdiv, mapid, proj_dir, tc, color) {
 	$('#scalebar-max').on("change", function () {
 		try {
 			val = Number(this.value)
-			if (val > scale_min_value) {
-				scale_max_value = val
+			if (val > scaleMin) {
+				scaleMax = val
 				mapid = $('#pathway-selector').val()
 				let [id, t, hm] = _ctrl_params()
 				drawMap(mapdiv, mapid, display_badge, proj_dir, t, hm);
@@ -215,7 +217,7 @@ function addController(mapdiv, mapid, proj_dir, tc, color) {
 	})
 
 	// init colors
-	exp_color = new expColor(scale_min_value, scale_max_value, color);
+	exp_color = new expColor(scaleMin, scaleMax, color);
 }
 
 //

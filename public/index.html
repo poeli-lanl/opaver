@@ -467,7 +467,8 @@
     let tc       = GetURLParameter("tc") || 0
     let mapid    = GetURLParameter("mapid")
     let color    = GetURLParameter("color")
-    let display_badge = true
+    let scaleMin = GetURLParameter("scaleMin") || -2
+    let scaleMax = GetURLParameter("scaleMax") || 2
     let proj_dir = `data/${data}`
   
     // // loading time course settings from settings.json file
@@ -475,7 +476,7 @@
     // let loadSettings = $.getJSON(settings_json)
     $(document).ready(function() {
       // init controllers
-      addController("keggmap", mapid, `data/${data}`, tc, color);
+      addController("keggmap", mapid, `data/${data}`, tc, color, scaleMin, scaleMax);
       // init datatables
       $('#exp-datatable').DataTable( {
         "ajax": `data/${data}/exp_datatable.json`,
