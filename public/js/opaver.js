@@ -23,7 +23,7 @@ let alertError = (msg) => {
 	$(".error-message").show();
 	setTimeout(function(){
 		$(".error-message").fadeOut(); 
-	}, 5000);
+	}, 10000);
 }
 
 let loading = $('#loading-spinner').hide()
@@ -255,6 +255,9 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 		$(`#${mapdiv}`).append(mapImg)
 	}
 
+	// sync selectpicker to the same map
+	$('#pathway-selector').selectpicker('val', mapid);
+
 	// when map changes
 	if (mapImg.attr("alt") != mapid) {
 		$(`#${mapdiv} a`).remove()
@@ -444,7 +447,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 						let y = $(this).attr("y") - 2 - h / 2;
 						let w_block = w / types.length
 
-						//Retrieve the ids of entries (ec or ko) having expression data
+						// Retrieve all ids of entries (ec or ko) having expression data
 						let regex = new RegExp(org + ":", "g")
 						let idstring = name.replace(regex, "");
 						let idarray = idstring.split(" ");
@@ -454,9 +457,10 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 							}
 						});
 
+						// For the blocks having multiple EC/KOs, rename the block to '{id}..'
 						let entry_name = ids[0]
 						if (ids.length>1){
-							entry_name = `${ids[0]}+`
+							entry_name = `${ids[0]}..`
 						}
 
 						// Each enzyme has a wrapper-block that holds available expression block
@@ -474,7 +478,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 						let icon_doms_list = []
 
 						// adding KEGG enzyme information to the tooltip content
-						let tooltipcontent = $('<div>');
+						let tooltipcontent = $('<div class="tooltipcontent">');
 
 						// Iterates enzymes that have expression data.
 						$.each(ids, function (index, id) {
@@ -528,7 +532,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 							// 3) table for all expression data
 
 							$.each(types, function (index, type) {
-								let blockid = id.replace(/\./g, '-') + "-block-" + index;
+								let blockid = entry_name.replace(/\./g, '-') + "-block-" + index;
 								// Init a sub-block of expression type for the first time seeing this type.
 								// Setting sub-block to absolute coordinate of the wrapper.
 								// append the sub-block to a list
@@ -567,6 +571,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 									tooltipcontent.append($('<span>').html(`${type} (${Object.keys(annojson[id][type]).length})`));
 
 									let tabledom = $('<table data-role="table" data-mode="reflow" class="gene-info ui-responsive">');
+									tabledom.attr("data-type", type)
 									let theaddom = $('<thead>');
 									$('<tr>').append($('<th>').html('Gene'))
 										//.append( $('<th>').html('P-value') )
@@ -597,6 +602,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 											exp_val_dom = $(`<span style="cursor: pointer;">${diff}</span>`)
 										}
 
+										// set the clock of sub-block by clicking the value
 										exp_val_dom.on("click", function () {
 											// store pref value
 											if (display_exp_val_pref[mapid] == undefined) {
@@ -611,10 +617,10 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 
 											display_exp_val_pref[mapid][tc][entry_name][type] = diff
 
-											// update clicked value
-											$('.' + blockid).css("background-color", exp_color.get_rgb(diff));
+											// update sub-block to clicked value
+											$('.'+blockid).css("background-color", exp_color.get_rgb(diff));
 
-											$(this).closest('table').find(".fa-check-circle").remove()
+											$(this).closest('.tooltipcontent').find(`table[data-type="${type}"]`).find(".fa-check-circle").remove()
 											$(this).append($('<i class="fas fa-check-circle ml-2"></i>'))
 										})
 
@@ -769,7 +775,6 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 		map_icon.html(mapid + " ")
 		map_icon.on('click', function () {
 			let id = $(this).attr('data-value')
-			$('#pathway-selector').selectpicker('val', id);
 			let [fid, t, hm] = _ctrl_params()
 			drawMap("keggmap", id, display_badge, proj_dir, t, hm);
 		})

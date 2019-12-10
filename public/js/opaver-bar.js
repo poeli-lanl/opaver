@@ -129,11 +129,16 @@ function analysis_chart(gene_map_url) {
           mode: 'index',
           intersect: false,
           callbacks: {
-            label: function (tooltipItem, data) {
+            label: (tooltipItem, data) => {
                 let label = data.datasets[tooltipItem.datasetIndex].label
                 let value = data.datasets[tooltipItem.datasetIndex].data[tooltipItem.index]
                 label = `${label}: ${Math.abs(value)}`
                 return label;
+            },
+            title: (tooltipItem, data) => {
+                let mapid = tooltipItem[0].xLabel
+                let text = $(`#pathway-selector > option[value="${mapid}"]`).text()
+                return text.replace(/^\S+\s/, "").replace(/\s\S+$/, "");
             }
           },
         },

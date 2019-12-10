@@ -321,9 +321,9 @@
               <div class="input-group-prepend">
                 <div class="input-group-text" id="btnGroupAddon">min</div>
               </div>
-              <input id="scalebar-min" type="text" value="-2" style="width: 2em; text-align: center;">
+              <input id="scalebar-min" calss="btn-sm" type="text" value="-2" style="width: 2em; text-align: center;">
               <span class="border-top border-bottom"><img id="scalebar-color" src="images/RdYlGn-inverse.png" width="80px" height="100%" alt="RdYlGn-inverse"></span>
-              <input id="scalebar-max btn-sm" type="text" value="2" style="width: 2em; text-align: center;">
+              <input id="scalebar-max" calss="btn-sm" type="text" value="2" style="width: 2em; text-align: center;">
               <div class="input-group-append">
                   <div class="input-group-text" id="btnGroupAddon">max</div>
               </div>
@@ -495,6 +495,9 @@
       analysis_chart(gene_map_url)
 
       //$('[data-toggle="tooltip"]').tooltip()
+      $.fn.dataTable.ext.errMode = function ( settings, helpPage, message ) { 
+        alertError(message)
+      };
     });
   </script>
 
