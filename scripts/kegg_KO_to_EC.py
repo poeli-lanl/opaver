@@ -89,6 +89,7 @@ if __name__ == '__main__':
             tree = ET.parse(kgml)
         except:
             logger.warning(f"FAILED: {kgml}")
+            continue
 
         root = tree.getroot()
         for entry in root.findall('entry'):

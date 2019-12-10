@@ -185,6 +185,7 @@ function addController(mapdiv, mapid, proj_dir, tc, color, scaleMin, scaleMax) {
 			val = Number(this.value)
 			if (val < scaleMax) {
 				scaleMin = val
+				exp_color = new expColor(scaleMin, scaleMax, color);
 				mapid = $('#pathway-selector').val()
 				let [id, t, hm] = _ctrl_params()
 				drawMap(mapdiv, mapid, display_badge, proj_dir, t, hm);
@@ -203,6 +204,7 @@ function addController(mapdiv, mapid, proj_dir, tc, color, scaleMin, scaleMax) {
 			val = Number(this.value)
 			if (val > scaleMin) {
 				scaleMax = val
+				exp_color = new expColor(scaleMin, scaleMax, color);
 				mapid = $('#pathway-selector').val()
 				let [id, t, hm] = _ctrl_params()
 				drawMap(mapdiv, mapid, display_badge, proj_dir, t, hm);
@@ -446,22 +448,33 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 						let regex = new RegExp(org + ":", "g")
 						let idstring = name.replace(regex, "");
 						let idarray = idstring.split(" ");
-						let ids = $.map(idarray, function (id, i) {
-							if (typeof (annojson[id]) != 'undefined') {
-								return id;
+						let ids = $.map(idarray, (eid) => {
+							if (typeof (annojson[eid]) != 'undefined') {
+								return eid;
 							}
 						});
 
+						let entry_name = ids[0]
+						if (ids.length>1){
+							entry_name = `${ids[0]}+`
+						}
+
 						// Each enzyme has a wrapper-block that holds available expression block
 						// and provide tooltips
-						let dom = `<a class='enzyme-area entry-block' data-timepoint='${mapid}-${tc}' data-map='${mapid}' alt='${name}' href='${url}' target='new' title='${name}'></a>`;
-						let ec_wrapper_dom = $(dom);
+						let ec_wrapper_dom = $(`<a class='enzyme-area entry-block' data-timepoint='${mapid}-${tc}' data-map='${mapid}' alt='${name}' href='${url}' target='new' title='${name}'></a>`);
 						ec_wrapper_dom.css("left", x + "px");
 						ec_wrapper_dom.css("top", y + "px");
 						ec_wrapper_dom.css("width", w + "px");
 						ec_wrapper_dom.css("height", h + "px");
 						ec_wrapper_dom.tooltipster({ interactive: true });
-						ec_wrapper_dom.appendTo($(`#${mapdiv}`));
+
+						// type counts
+						let type_vals = {}
+						let type_doms_list = []
+						let icon_doms_list = []
+
+						// adding KEGG enzyme information to the tooltip content
+						let tooltipcontent = $('<div>');
 
 						// Iterates enzymes that have expression data.
 						$.each(ids, function (index, id) {
@@ -470,9 +483,6 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 							// 1) create a tooltip content
 							// 2) creating a div and filling a color reflecting the expression level
 							// 3) add the number icon
-
-							// adding KEGG enzyme information to the tooltip content
-							let tooltipcontent = $('<div>');
 
 							let idtag = $(`<span class="tag-label">${org}:${id}</span>`);
 							idtag.on("click", function () {
@@ -518,49 +528,38 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 							// 3) table for all expression data
 
 							$.each(types, function (index, type) {
-								// add a block of expression type and set to absolute coordinate of the wrapper
-								let ex = w_block * index;
-								let ey = 1;
-								let block = $('<div class="type-block">')
 								let blockid = id.replace(/\./g, '-') + "-block-" + index;
-								block.css("left", ex + "px");
-								block.css("top", ey + "px");
-								block.css("width", w_block + 1 + "px");
-								block.css("height", (h + 1) + "px");
-								block.addClass(blockid);
+								// Init a sub-block of expression type for the first time seeing this type.
+								// Setting sub-block to absolute coordinate of the wrapper.
+								// append the sub-block to a list
+								if (typeof(type_vals[type])=="undefined"){
+									// Init the dict using type as the key
+									type_vals[type] = []
 
-								// add counter badge(a circle icon)
-								if (typeof (annojson[id][type]) != "undefined" && Object.keys(annojson[id][type]).length > 1) {
-									let ix = ex + w_block - 6;
-									// for the first type, put the counter icon the left top corner.
-									// Otherwise, put the counter icon to the right top corner.
-									if (index == 0) { ix = -6 }
-									let iy = -8;
-									counterIcon = $(`<span class="badge badge-primary gene-number-icon">`).html(0)
-									let num = counterIcon.html();
-									let tolnum = Number(num) + Object.keys(annojson[id][type]).length;
-									counterIcon.html(tolnum);
-									counterIcon.css("left", ix + "px");
-									counterIcon.css("top", iy + "px");
+									let ex = w_block * index;
+									let ey = 1;
+									let block = $('<div class="type-block">')
+									block.attr("data-type", type)
+									block.css("left", ex + "px");
+									block.css("top", ey + "px");
+									block.css("width", w_block + 1 + "px");
+									block.css("height", (h + 1) + "px");
+									block.addClass(blockid)
+									type_doms_list.push(block)
 
-									// determining if there is a conflict of up- and down-regulation
-									let sign = 0
-									$.each(annojson[id][type], function (gene, ginfo) {
-										if (!sign) {
-											sign = Math.sign(ginfo.diff)
-										}
-										else {
-											sign_current = Math.sign(ginfo.diff)
-											if (sign_current != sign) {
-												counterIcon.removeClass("badge-primary");
-												counterIcon.addClass("badge-warning");
-												return
-											}
-										}
-									});
-
-									if (display_badge==false){ counterIcon.hide() }
-									counterIcon.appendTo(ec_wrapper_dom)
+									// add counter badge(a circle icon)
+									if (typeof (annojson[id][type]) != "undefined") {
+										let ix = ex + w_block - 6;
+										// for the first type, put the counter icon the left top corner.
+										// Otherwise, put the counter icon to the right top corner.
+										if (index == 0) { ix = -8 }
+										let iy = -8;
+										counterIcon = $(`<span class="badge badge-primary gene-number-icon">`)
+										counterIcon.css("left", ix + "px");
+										counterIcon.css("top", iy + "px");
+										counterIcon.attr("data-type", type)
+										icon_doms_list.push(counterIcon)
+									}
 								}
 
 								// add expression data
@@ -582,11 +581,12 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 									catch (e) {
 									}
 
-									let cft_obj = new conflictHandler(conflict_handler)
 									let tbodydom = $('<tbody>');
 									
 									$.each(annojson[id][type], function (gene, ginfo) {
 										let diff = Number(ginfo.diff)
+										type_vals[type].push(diff)
+
 										let url_gene = `<a href="https://www.ncbi.nlm.nih.gov/gene/?term=${gene}" target="_new">${gene}</a>`;
 										let exp_val_dom;
 
@@ -605,11 +605,11 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 											if (display_exp_val_pref[mapid][tc] == undefined) {
 												display_exp_val_pref[mapid][tc] = {}
 											}
-											if (display_exp_val_pref[mapid][tc][id] == undefined) {
-												display_exp_val_pref[mapid][tc][id] = {}
+											if (display_exp_val_pref[mapid][tc][entry_name] == undefined) {
+												display_exp_val_pref[mapid][tc][entry_name] = {}
 											}
 
-											display_exp_val_pref[mapid][tc][id][type] = diff
+											display_exp_val_pref[mapid][tc][entry_name][type] = diff
 
 											// update clicked value
 											$('.' + blockid).css("background-color", exp_color.get_rgb(diff));
@@ -627,16 +627,6 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 										// counting up- or down-regulation genes
 										if (diff > 0) { up_reg_num++; }
 										else if (diff < 0) { dn_reg_num++; }
-
-										cft_obj.add_value(diff)
-
-										preferred_val = cft_obj.resolve()
-
-										if (saved_pref_val != undefined) {
-											preferred_val = saved_pref_val
-										}
-
-										block.css("background-color", exp_color.get_rgb(preferred_val));
 									});
 
 									//tabledom.table();
@@ -644,28 +634,82 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 									tabledom.append(tbodydom);
 									tooltipcontent.append(tabledom);
 								}
-
-								ec_wrapper_dom.append(block)
 							})
+						});
 
-							// A EC number tag
-							let dom = `<div><div>${id}</div></div>`;
-							let ec_tag_dom = $(dom);
+						// Finalize sub-block and appendTo block
+						$.each(type_doms_list, (idx, block) => {
+							let type = block.attr("data-type")
+
+							if (type_vals[type].length>0) {
+								// check if a saved preferred value is available for this type
+								let saved_pref_val
+								let preferred_val
+								let cft_obj = new conflictHandler(conflict_handler)
+								try {
+									saved_pref_val = display_exp_val_pref[mapid][tc][entry_name][type];
+								}
+								catch (e) {
+								}
+	
+								if (saved_pref_val != undefined) {
+									preferred_val = saved_pref_val
+								}
+								else {
+									$.each(type_vals[type], (idx, diff) => {
+										cft_obj.add_value(diff)
+									})
+									preferred_val = cft_obj.resolve()
+								}
+	
+								block.css("background-color", exp_color.get_rgb(preferred_val));	
+							}
+							ec_wrapper_dom.append(block)
+						})
+
+						// Finalize icon and appendTo block
+						$.each(icon_doms_list, (idx, counterIcon) => {
+							let type = counterIcon.attr("data-type")
+							if (type_vals[type].length > 1){
+								// determining if there is a conflict of up- and down-regulation
+								if (type_vals[type].some(v => v < 0) & type_vals[type].some(v => v > 0)){
+									counterIcon.removeClass("badge-primary");
+									counterIcon.addClass("badge-warning");						
+								}
+								counterIcon.html(type_vals[type].length)
+								if (display_badge==false){ counterIcon.hide() }
+								counterIcon.appendTo(ec_wrapper_dom)
+							}
+							else{
+								counterIcon.remove()
+							}
+						})
+
+						// Add EC/KO name tag
+						if (ids.length && is_global_overview_map(mapid) == false) {
+							let ec_tag_dom = $(`<div><div>${entry_name}</div></div>`)
 							ec_tag_dom.addClass("enzyme-area-number-tag");
 							ec_tag_dom.css("top", "1px");
 							ec_tag_dom.css("width", w + 1 + "px");
 							ec_tag_dom.css("height", h + 1 + "px");
 							ec_wrapper_dom.append(ec_tag_dom)
 
-							if (ids.length && is_global_overview_map(mapid) == false) {
-								ec_wrapper_dom.tooltipster('destroy');
-								ec_wrapper_dom.tooltipster({ content: tooltipcontent, arrow: false, interactive: true, offsetY: -100, position: 'right' });
-							}
-						});
+							ec_wrapper_dom.tooltipster('destroy');
+							ec_wrapper_dom.tooltipster({
+								content: tooltipcontent, 
+								arrow: false, 
+								interactive: true, 
+								offsetY: -100, 
+								position: 'right'
+							});
+						}
 
 						// updating cards
 						$('#home-dn-reg-num').html(dn_reg_num)
 						$('#home-up-reg-num').html(up_reg_num)
+
+						// append entry block to the map
+						ec_wrapper_dom.appendTo($(`#${mapdiv}`));
 					}
 					//dealing with maps graphics //skip the title block of current map
 					else if (entry_type == "map" && !$(this).attr("name").startsWith("TITLE")) {
