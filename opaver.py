@@ -118,7 +118,6 @@ class KeggEntry:
         self.definition = ""
         self.dict = {}
         self.org_type = ""
-        self.__class__._member_dict[eid] = self
 
         if self.id.startswith('C'):
             self.ent_type = "compound"
@@ -147,6 +146,8 @@ class KeggEntry:
 
         if self.pathway == "":
             logger.warning(f"No pathway maps found for the entry {self.id}.")
+
+        self.__class__._member_dict[eid] = self
 
     def add_exp(self, exp):
         if not exp.exp_type in self.exp:
@@ -282,7 +283,7 @@ class GeneCollection:
         self.maps[exp.exp_name] = list(set(comb_maps))
 
         if exp.exp_id.startswith('K'):
-            ent = KeggEntry(exp.exp_id, c)
+            ent = KeggEntry.get_by_key(exp.exp_id)
             try:
                 ec_parts = ent.definition.split('EC:')[1].split('.')
                 self.ec_cate[exp.exp_name] = f"EC{ec_parts[0]}.{ec_parts[1]}"
