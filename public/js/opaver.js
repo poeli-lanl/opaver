@@ -771,7 +771,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 		if ($(`#prev_maps > button`).length == 5) {
 			$(`#prev_maps > button`).first().remove()
 		}
-		let map_icon = $(`<button type="button" class="btn-sm btn-secondary" data-value="${mapid}">`)
+		let map_icon = $(`<button type="button" class="btn btn-sm btn-secondary" data-value="${mapid}">`)
 		map_icon.html(mapid + " ")
 		map_icon.on('click', function () {
 			let id = $(this).attr('data-value')
