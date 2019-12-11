@@ -57,37 +57,43 @@ class conflictHandler {
 class expColor {
 	//class for generate color based on colorscale
 
-	constructor(min_fold, max_fold, interpolate = "GnYlRd") {
-		this.min_fold = min_fold;
-		this.max_fold = max_fold;
+	constructor(min_fold, max_fold, interpolator = "RdYlGn-r") {
+		this.min_fold = Number(min_fold)
+		this.max_fold = Number(max_fold)
 		this.inverse = false
-		this.image = "";
-		switch (interpolate) {
-			case "RdYlGn":
-				this.interpolate = (function (t) { return d3.interpolateRdYlGn(t) })
-				this.image = "images/RdYlGn.png"
-				break;
-			case "GnYlRd":
+		let d3i = `interpolate${interpolator}`
+		let d3s = `scheme${interpolator}`
+		let colors = []
+
+		try {
+			if (interpolator.endsWith("-r")==true){
+				d3i = d3i.replace(/-r$/, '');
+				d3s = d3s.replace(/-r$/, '');
+				colors = d3[d3s][11].reverse()
 				this.inverse = true
-				this.interpolate = (function (t) { return d3.interpolateRdYlGn(t) })
-				this.image = "images/RdYlGn-inverse.png"
-				break;
-			case "RdYlBu":
-				this.interpolate = (function (t) { return d3.interpolateRdYlBu(t) })
-				this.image = "images/RdYlBu.png"
-				break;
-			case "BuYlRd":
-				this.inverse = true
-				this.interpolate = (function (t) { return d3.interpolateRdYlBu(t) })
-				this.image = "images/RdYlBu-inverse.png"
-				break;
-			default:
-				this.inverse = true
-				this.interpolate = (function (t) { return d3.interpolateRdYlGn(t) })
-				this.image = "images/RdYlGn-inverse.png"
-				break;
+			}
+			else{
+				colors = d3[d3s][11]
+			}
+			this.interpolate = d3[d3i]
+		} catch (error) {
+			this.inverse = true
+			colors = d3.schemeRdYlGn[11].reverse()
+			this.interpolate = d3.interpolateRdYlGn
+			alertError(`Color interpolator "${interpolator}" is invalid.`)
 		}
-		$("#scalebar-color").attr("src", this.image)
+
+		let data = d3.range(11);
+		let svg = d3.select("#scalebar-color");
+		let rects = svg.selectAll(".rects")
+					.data(data)
+					.enter()
+					.append("rect")
+					.attr("y", 1)
+					.attr("height", 30)
+					.attr("x", (d,i)=>0 + i*8)
+					.attr("width", 8)
+					.attr("fill", d=>colors[d])
 	}
 
 	get_rgb(fold) {
