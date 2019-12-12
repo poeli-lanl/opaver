@@ -107,28 +107,25 @@ class expColor {
 		this.max_fold = Number(max_fold)
 		this.inverse = false
 		let d3i = `interpolate${interpolator}`
-		let d3s = `scheme${interpolator}`
-		let colors = []
 
 		try {
 			if (interpolator.endsWith("-r")==true){
 				d3i = d3i.replace(/-r$/, '');
-				d3s = d3s.replace(/-r$/, '');
-				colors = d3[d3s][11].reverse()
 				this.inverse = true
 			}
-			else{
-				colors = d3[d3s][11]
-			}
-			this.interpolate = d3[d3i]
 		} catch (error) {
+			interpolator = "RdYlGn-r"
+			d3i = `interpolate${interpolator}`
 			this.inverse = true
-			colors = d3.schemeRdYlGn[11].reverse()
-			this.interpolate = d3.interpolateRdYlGn
 			alertError(`Color interpolator "${interpolator}" is invalid.`)
 		}
 
+		this.interpolate = d3[d3i]
+		let colorScale = d3.scaleSequential().domain([0,10]).interpolator(this.interpolate)
+
 		let data = d3.range(11);
+		if (this.inverse) data = data.reverse()
+
 		let svg = d3.select("#scalebar-color");
 		let rects = svg.selectAll(".rects")
 					.data(data)
@@ -136,9 +133,9 @@ class expColor {
 					.append("rect")
 					.attr("y", 1)
 					.attr("height", 30)
-					.attr("x", (d,i)=>0 + i*8)
+					.attr("x", (d, i) => i*8)
 					.attr("width", 8)
-					.attr("fill", d=>colors[d])
+					.attr("fill", (d) => colorScale(d))
 	}
 
 	get_rgb(fold) {

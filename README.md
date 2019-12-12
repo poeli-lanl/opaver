@@ -74,38 +74,6 @@ The default display settings can be passed to OPaver's web-server using HTTP GET
 | scaleMax  | The DGE greater than the certain value will be represented using the rightmost color on the scale-bar. The default is `2`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 -------------------------------------------------------------------
-## USAGE
-
-```bash
-usage: ./opaver.py [-h] (-e [FILE [FILE ...]] | -s [OUTDIR])
-                   [-t [STR [STR ...]]] [-k [DIR]] [-db [FILE]] [-o PATH]
-                   [-p PORT] [-n] [--debug]
-
-Omics Pathway Viewer (OPaver) v0.5.1
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -e [FILE [FILE ...]], --expression [FILE [FILE ...]]
-                        Expression data in plain text or excel format (.xls
-                        and .xlsx).
-  -s [OUTDIR], --show [OUTDIR]
-                        Open OPaver GUI for a OPaver pre-computed dataset.
-  -t [STR [STR ...]], --timepoint [STR [STR ...]]
-                        Description of the timepoint [default: basenames of
-                        input files]
-  -k [DIR], --kegg [DIR]
-                        Pre-downloaded directory of KEGG files [default:
-                        kegg_info]
-  -db [FILE], --db [FILE]
-                        KEGG SQLite3 db [default: kegg_info/kegg_info.db]
-  -o PATH, --outdir PATH
-                        Output directory [default: ./opaver_output]
-  -p PORT, --port PORT  The port for Python http.server [default: 5005
-  -n, --noserver        Not automatically start a web server [default: None]
-  --debug               Debug mode [default: None]
-```
-
--------------------------------------------------------------------
 ## CONTACT
 
 Please contact Po-E Li (po-e@lanl.gov) for any questions.
