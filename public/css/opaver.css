@@ -29,6 +29,17 @@ div.collapse-item {
 	position:absolute;
 }
 
+.highlight-is-active {
+	pointer-events:  none;
+}
+  
+.highlight {
+	box-shadow: 0 0 0 99999px rgba(0, 0, 0, .8);
+	z-index: 9999;
+	pointer-events:  auto;
+	transition: all 0.5s ease;
+}
+
 .error-message {
 	position: fixed;
 	top: 10px;
@@ -39,17 +50,39 @@ div.collapse-item {
 }
 
 .compound-area {
-	width: 12px;
-	height: 12px;
+	width: 18px;
+	height: 18px;
 	position: absolute;
 	z-index: 1;
+	border-radius: 50%;
 }
 
-.compound-area .highlight-area {
-	width: 12px;
-	height: 12px;
-	border-radius: 50%;
+.compound-area .cpd-type-0{
+	width: 7px;
+	height: 14px;
 	border: 0.5px solid rgb(106, 106, 106);
+	border-top-left-radius: 14px;
+	border-bottom-left-radius: 14px;
+	border-right: 0;
+	position: absolute;
+
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+.compound-area .cpd-type-1 {
+	width: 7px;
+	height: 14px;
+	border: 0.5px solid rgb(106, 106, 106);
+	border-top-right-radius: 14px;
+	border-bottom-right-radius: 14px;
+	border-left: 0;
+	position: absolute;
+
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 .map-area {
@@ -86,11 +119,6 @@ div.collapse-item {
 	position: absolute;
 	z-index: 10;
 	vertical-align: middle;
-}
-
-.enzyme-area.glow {
-	border: 1px solid #FFBC00;
-	box-shadow: inset 0 0 5px #DD2323, /* inner white */ 0 0 20px #FFBC00;
 }
 
 .enzyme-area-target{

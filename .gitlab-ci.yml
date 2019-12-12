@@ -21,6 +21,8 @@ Opaver_test:
     - coverage run -a ./opaver.py -e test/test_dataset/FC_WC_ec_cpd.xlsx -o test_output/test5 -k kegg_info -db kegg_info/kegg_info.db -n
     - coverage run -a ./opaver.py -e test/test_dataset/FC_WC_ec_cpd3rdType.xlsx -o test_output/test6 -k kegg_info -db kegg_info/kegg_info.db -n
     - coverage run -a ./opaver.py -e test/test_dataset/FC_WC_ko.xlsx -o test_output/test7 -n
+    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC_ec2types_cpd2types.xlsx -o test_output/test8 -n
+    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC_gene_name_test.xlsx -o test_output/test9 -n
     - coverage report -m
 # pages:
 #   stage: deploy

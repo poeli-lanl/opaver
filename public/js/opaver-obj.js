@@ -54,6 +54,51 @@ class conflictHandler {
 	}
 }
 
+
+
+class highlightBlock {
+
+	constructor(body_selector) {
+		this.HIGHLIGHT_CLASS = "highlight";
+		this.HIGHLIGHT_ACTIVE_CLASS = "highlight-is-active";
+		this.body = $(body_selector);	
+		this.highlightIsActive = false;
+	}
+
+	enable(name){
+		this.body.find(`.entry-block[alt*='${name}']`).addClass(this.HIGHLIGHT_CLASS);
+
+		// if (this.highlightIsActive) return;
+		// // CLICK OUTSIDE OF HIGHLIGHT ELEMENT
+		// this.body.on('click', function (e) {
+		// 	if (
+		// 		!this.highlightIsActive ||
+		// 		$(e.target).attr(this.HIGHLIGHT_CLASS)// check when HIGHLIGHTER is clicked
+		// 	) return;
+
+		// 	let $highlightedParent = $(e.target).closest('.' + this.HIGHLIGHT_CLASS);
+		// 	if (!$highlightedParent.length) {
+		// 		this.deactivateHighlight();
+		// 	}
+		// });
+	}
+
+	// HIGHLIGHT HELPERS
+	activateHighlight($element) {
+		this.highlightedElement = $element;
+		this.highlightIsActive = true;
+		this.body.addClass(this.HIGHLIGHT_ACTIVE_CLASS);
+		this.highlightedElement.addClass(this.HIGHLIGHT_CLASS);
+	}
+
+	deactivateHighlight() {
+		this.body.removeClass(this.HIGHLIGHT_ACTIVE_CLASS);
+		this.highlightedElement.removeClass(this.HIGHLIGHT_CLASS);
+		this.highlightedElement = $();
+		this.highlightIsActive = false;
+	}
+}
+
 class expColor {
 	//class for generate color based on colorscale
 

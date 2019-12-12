@@ -6,6 +6,7 @@ import numpy as np
 import sys
 import os
 import io
+import re
 import json
 import logging
 import warnings
@@ -66,7 +67,7 @@ def parse_params(__version__):
 
 class Expression:
     """ The class of Expression info """
-    
+
     # Collection of instances
     _member_list = []
 
@@ -78,8 +79,9 @@ class Expression:
     def empty_instances(cls):
         cls._member_list = []
 
-    def __init__(self, exp_id, exp_type, exp_val, exp_name=""):
+    def __init__(self, exp_id, exp_orig_id, exp_type, exp_val, exp_name=""):
         self.exp_id = exp_id
+        self.exp_orig_id = exp_orig_id
         self.exp_type = exp_type
         self.exp_val = exp_val
         self.exp_name = exp_name
@@ -169,6 +171,7 @@ class KeggEntry:
     def get_dict(self):
         # build info dict
         self.dict['info'] = {}
+        self.dict['info']['type'] = self.ent_type
         self.dict['info']['name'] = self.name
         self.dict['info']['definition'] = self.definition
         self.dict['info']['pathway'] = self.pathway
@@ -184,7 +187,7 @@ class KeggEntry:
             for exp in self.get_exp_by_type(exp_type):
                 self.dict[exp_type][exp.exp_name] = {}
                 self.dict[exp_type][exp.exp_name]["diff"] = exp.exp_val
-                self.dict[exp_type][exp.exp_name]["pvalue"] = 0
+                self.dict[exp_type][exp.exp_name]["orig_id"] = exp.exp_orig_id
 
         return self.dict
 
@@ -416,6 +419,32 @@ def start_http_server(proj, port):
                 sys.exit(0)
 
 
+def unknown_id_to_ko(id, c):
+    """
+    convert non KO/EC/CPD number to KO number
+    """
+
+    if (not id) or id=="0" or id=="" or str(id)=="nan":
+        return np.nan
+    elif re.search('^K\d{5}', id) or \
+            re.search('^C\d{5}', id) or \
+            re.search('^\d+\.\d+\.', id):
+        return id
+    else:
+        sql = "SELECT id FROM ko_info WHERE NAME like ? OR NAME like ? OR NAME like ?"
+        c.execute(sql, (f"%, {id}", id, f"{id}, %"))
+        rows = c.fetchall()
+        ko_list = [row[0] for row in rows]
+
+        if len(ko_list) > 0:
+            converted = " ".join(ko_list)
+            logger.warning(f"Input entry id [{id}] converted to [{converted}]")
+            return converted
+        else:
+            logger.warning(f"No associated KOs found for {id}.")
+            return np.nan
+
+
 if __name__ == '__main__':
     warnings.simplefilter(action='ignore', category=FutureWarning)
     argvs = parse_params(__version__)
@@ -479,7 +508,8 @@ if __name__ == '__main__':
         entry_datatable = {"data": []}
         gene_collection = GeneCollection()
         cnt = 0
-        types = []
+        ec_types = []
+        cpd_types = []
 
         # load expression data of timepoint
         for timepoint_name in exp_dfs:
@@ -491,8 +521,17 @@ if __name__ == '__main__':
 
             # get the dataframe of current timepoint
             exp_df = exp_dfs[timepoint_name]
-            exp_df.iloc[:, 1].replace(0, np.nan, inplace=True)
-            exp_df.iloc[:, 1].replace("0", np.nan, inplace=True)
+
+            # get all entry types from the column names
+            exp_types = exp_df.columns.values.tolist()[2:]
+
+            # Handling unknown ids at the second column.
+            # The converted ids store back to the second column.
+            # The original entry id column duplicates to ENTRY_ORIG_ID column.
+            exp_df.iloc[:, 1] = exp_df.iloc[:, 1].astype(str)
+            exp_df['ENTRY_ORIG_ID'] = exp_df.iloc[:, 1]
+            exp_df.iloc[:, 1] = exp_df.iloc[:, 1].apply(
+                lambda id: unknown_id_to_ko(id, c))
 
             # create directory for this timepoint
             basename = f"exp_timepoint_{cnt}"
@@ -505,21 +544,25 @@ if __name__ == '__main__':
 
             # real types start from the third columns
             def _create_exp_object(x, exp_type):
+                """
+                create Expression object for each input row
+                """
                 eid_str = x.iloc[1]
 
                 if eid_str and not '-' in eid_str:
                     eids = eid_str.split(' ')
                     for eid in eids:
-                        Expression(eid, exp_type, float(x[exp_type]), x.iloc[0])
+                        Expression(eid, x['ENTRY_ORIG_ID'], exp_type, float(
+                            x[exp_type]), x.iloc[0])
 
-            exp_types = exp_df.columns.values.tolist()[2:]
             for exp_type in exp_types:
                 idxs = (exp_df[exp_type].notnull() &
                         exp_df.iloc[:, 1].notnull())
                 df = exp_df[idxs]
                 df.apply(_create_exp_object, args=[exp_type], axis=1)
 
-            logger.info(f'{len(Expression.get_instances())} gene expression data loaded.')
+            logger.info(
+                f'{len(Expression.get_instances())} gene expression data loaded.')
 
             kegg_entry = None
             for exp in Expression.get_instances():
@@ -537,9 +580,15 @@ if __name__ == '__main__':
             logger.info(f'{len(KeggEntry.get_instances())} entries added.')
 
             for kegg_entry in KeggEntry.get_instances():
-                # Keep the max number of types. While we render a enzyme box,
+                # Keep the max number of types. While we render a enzyme/compound box,
                 # we will divide the box by this number.
-                types = list(set(types + list(kegg_entry.get_types())))
+                if kegg_entry.ent_type == "enzyme":
+                    ec_types = list(
+                        set(ec_types + list(kegg_entry.get_types())))
+                elif kegg_entry.ent_type == "compound":
+                    cpd_types = list(
+                        set(cpd_types + list(kegg_entry.get_types())))
+
                 kegg_maps.add_entry(kegg_entry)
 
                 # gather input data for entry_datatable
@@ -599,22 +648,13 @@ if __name__ == '__main__':
             logger.debug(
                 f'JSON file for {kegg_maps.get_map_count()} KEGG maps saved.')
 
-            # Not saving name of type belongs to "compound" to settings[]['exp_type'].
-            # Removing "compound" will prevent an empty compound sub-block
-            # being created on the web page.
-            cpd_type = None
-            for t in types:
-                if t.casefold() == "compound".casefold() or t.casefold() == "cpd".casefold():
-                    cpd_type = t
-            if cpd_type:
-                types.remove(cpd_type)
-
             # settings of the current
             settings[str(cnt)] = {}
             settings[str(cnt)]['name'] = basename
             settings[str(cnt)]['desc'] = timepoint_name
             settings[str(cnt)]['dir'] = basename
-            settings[str(cnt)]['exp_type'] = sorted(types)
+            settings[str(cnt)]['ec_type'] = sorted(ec_types)
+            settings[str(cnt)]['cpd_type'] = sorted(cpd_types)
             settings[str(cnt)]['org_type'] = kegg_maps.org_type
             cnt += 1
 

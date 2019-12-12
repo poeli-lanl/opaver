@@ -322,7 +322,7 @@
                 <div class="input-group-text" id="btnGroupAddon">min</div>
               </div>
               <input id="scalebar-min" type="text" value="-2" style="width: 2em; text-align: center;">
-              <span class="border-top border-bottom" style="width: 80px; height: 30px;"><svg id="scalebar-color" width="100%" height="100%"></svg></span>
+              <span style="width: 80px; height: 30px;"><svg id="scalebar-color" width="100%" height="100%"></svg></span>
               <input id="scalebar-max" type="text" value="2" style="width: 2em; text-align: center;">
               <div class="input-group-append">
                   <div class="input-group-text" id="btnGroupAddon">max</div>
@@ -352,9 +352,16 @@
                 </button> -->
                 <div class="input-group input-group-sm btn-group-sm mr-2 shadow" role="group" aria-label="entry group" data-toggle="tooltip" data-placement="top" title="Expression data types">
                     <div class="input-group-prepend">
-                      <div class="input-group-text" id="btnGroupAddon">DGE(s)</div>
+                      <div class="input-group-text" id="btnGroupAddon">Entry</div>
                     </div>
-                    <div id="entry-type-identifier" class="ml-auto"></div>
+                    <div id="entry-ec-type-identifier" class="ml-auto"></div>
+                </div>
+
+                <div class="input-group input-group-sm btn-group-sm mr-2 shadow" role="group" aria-label="entry group" data-toggle="tooltip" data-placement="top" title="Expression data types">
+                    <div class="input-group-prepend">
+                      <div class="input-group-text" id="btnGroupAddon">CPD</div>
+                    </div>
+                    <div id="entry-cpd-type-identifier" class="ml-auto"></div>
                 </div>
             </div>
           </div>
@@ -476,7 +483,7 @@
     // let loadSettings = $.getJSON(settings_json)
     $(document).ready(function() {
       // init controllers
-      addController("keggmap", mapid, `data/${data}`, tc, color, scaleMin, scaleMax);
+      addController(mapdiv, mapid, `data/${data}`, tc, color, scaleMin, scaleMax);
       // init datatables
       $('#exp-datatable').DataTable( {
         "ajax": `data/${data}/exp_datatable.json`,
@@ -494,10 +501,13 @@
       let gene_map_url = `data/${data}/exp_gene_analysis.json`;
       analysis_chart(gene_map_url)
 
-      //$('[data-toggle="tooltip"]').tooltip()
+      // Display error message for datatable
       $.fn.dataTable.ext.errMode = function ( settings, helpPage, message ) { 
         alertError(message)
       };
+
+      let test = new highlightBlock('#'+mapdiv, '.entry-name')
+      test.enable()
     });
   </script>
 
