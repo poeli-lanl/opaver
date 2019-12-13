@@ -2,14 +2,14 @@
 
 OPaver is a web-based tool to integrate multiple types (e.g. transcriptomics and proteomics) and time series data to KEGG maps. OPaver is written in Python3 and leveraging Python's http.server module to provide a web-based interface for users. The image below is a preview screenshot for OPaver. A live demo is available at [https://poeli.gitlab.io/opaver-demo](https://poeli.gitlab.io/opaver-demo).
 
-<img src='images/opaver_screenshot.png'/>
+<img src='public/images/opaver_screenshot.png'/>
 
 -------------------------------------------------------------------
 ## DEPENDENCY
 
 In order to run OPaver correctly, your system requires to have following dependencies installed correctly.
 
-- Python 3.5+
+- Python >= 3.5
 - Pandas >= 0.23
 - xlrd >= 0.9.0 (optional for supporting Excel as input)
 
