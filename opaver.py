@@ -12,7 +12,7 @@ import logging
 import warnings
 from collections import OrderedDict
 
-__version__ = "0.5.2"
+__version__ = "0.6.0"
 
 
 def parse_params(__version__):
@@ -28,6 +28,14 @@ def parse_params(__version__):
     eg.add_argument(
         '-s', '--show', metavar='OUTDIR', nargs='?', type=str,
         help="""Open OPaver GUI for a OPaver pre-computed dataset.""")
+
+    p.add_argument(
+        '-org', '--organism', metavar='STR', type=str, default='auto',
+        help="""Specify a KEGG organism for the specific input ID of the gene [default: auto]""")
+
+    p.add_argument(
+        '-cpd', '--cpddb', metavar='STR', type=str, default='cpd',
+        help="""Specify a chemical DB for the specific input ID of the compound [default: cpd]""")
 
     p.add_argument(
         '-t', '--timepoint', metavar='STR', nargs='*', type=str, default=[],
@@ -419,7 +427,7 @@ def start_http_server(proj, port):
                 sys.exit(0)
 
 
-def unknown_id_to_ko(id, c):
+def auto_id_conversion(id, org, cpddb, c):
     """
     convert non KO/EC/CPD number to KO number
     """
@@ -431,23 +439,61 @@ def unknown_id_to_ko(id, c):
             re.search('^\d+\.\d+\.', id):
         return id
     else:
-        sql = "SELECT id FROM ko_info WHERE NAME like ? OR NAME like ? OR NAME like ?"
-        c.execute(sql, (f"%, {id}", id, f"{id}, %"))
-        rows = c.fetchall()
-        ko_list = [row[0] for row in rows]
+        # other DBs' compound id
+        params = []
+        if id.startswith(cpddb):
+            # an ID belongs to other chemical dbs is specified
+            params = [x.strip() for x in id.split(':')]
+            sql = f"SELECT DISTINCT ID FROM 'cpd_dblinks_{cpddb}' WHERE DB like ? and CID like ?"
+        elif org.lower() == "ec" and ':' in id:
+            # an ORG is specified in ID [ORG:xxx]
+            params = [x.strip() for x in id.split(':')]
+            sql = f"SELECT DISTINCT ID FROM 'ec_genes_{params[0]}' WHERE ORG like ? and GENE like ?"
+        elif org.lower() == "ko" and ':' in id:
+            # an ORG is specified in ID [ORG:xxx]
+            params = [x.strip() for x in id.split(':')]
+            sql = f"SELECT DISTINCT ID FROM 'ko_genes_{params[0]}' WHERE ORG like ? and GENE like ?"
+        elif org.lower() != "ko" and org.lower() != "ec":
+            # a specific ORG is given
+            params = (org, id)
+            sql = f"SELECT DISTINCT ID FROM 'ko_genes_{org}' WHERE ORG like ? and GENE like ?"
+        elif org.lower() == "ec":
+            # search term from general EC info
+            params = [f"%, {id}", id, f"{id}, %"]
+            sql = f"SELECT DISTINCT ID FROM ec_info WHERE NAME like ? OR NAME like ? OR NAME like ?"
+        elif org.lower() == "ko":
+            # search term from general KO info
+            params = [f"%, {id}", id, f"{id}, %"]
+            sql = f"SELECT DISTINCT ID FROM ec_info WHERE NAME like ? OR NAME like ? OR NAME like ?"
+        else:
+            logger.error("")
 
-        if len(ko_list) > 0:
-            converted = " ".join(ko_list)
+        try:
+            c.execute(sql, params)
+        except sqlite3.Error as e:
+            logger.error("Database error: %s" % e)
+        except Exception as e:
+            logger.error("Exception in _query: %s" % e)
+            
+        rows = c.fetchall()
+        converted_id_list = [row[0] for row in rows]
+        converted_id_list = list(set(converted_id_list))
+
+
+        if len(converted_id_list) > 0:
+            converted = " ".join(converted_id_list)
             logger.warning(f"Input entry id [{id}] converted to [{converted}]")
             return converted
         else:
-            logger.warning(f"No associated KOs found for {id}.")
+            logger.warning(f"No associated ID found for {id}.")
             return np.nan
 
 
 if __name__ == '__main__':
     warnings.simplefilter(action='ignore', category=FutureWarning)
     argvs = parse_params(__version__)
+    org = argvs.organism
+    cpddb = argvs.cpddb
 
     log_level = logging.INFO
     if argvs.debug:
@@ -531,7 +577,7 @@ if __name__ == '__main__':
             exp_df.iloc[:, 1] = exp_df.iloc[:, 1].astype(str)
             exp_df['ENTRY_ORIG_ID'] = exp_df.iloc[:, 1]
             exp_df.iloc[:, 1] = exp_df.iloc[:, 1].apply(
-                lambda id: unknown_id_to_ko(id, c))
+                lambda id: auto_id_conversion(id, org, cpddb, c))
 
             # create directory for this timepoint
             basename = f"exp_timepoint_{cnt}"

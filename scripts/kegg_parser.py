@@ -10,24 +10,125 @@ import json
 import logging
 
 
-class KeggInfoRecord(object):
+class DbAccess():
+    """
+    access sqlite3 db
+    """
+
+    def __init__(self, db):
+        self.db = db
+        self.conn = None
+        self.c = None
+
+    def init_db(self, overwrite=False):
+        if os.path.exists(self.db) and overwrite:
+            os.remove(self.db)
+
+        try:
+            self.conn = sqlite3.connect(self.db)
+            self.c = self.conn.cursor()
+
+            self.c.execute("""
+            CREATE TABLE IF NOT EXISTS kegg_pathway(
+            ID         CHAR(5)     NOT NULL,
+            NAME       CHAR(200)   NOT NULL,
+            PRIMARY KEY (ID)
+            );
+            """)
+
+            self.c.execute("""
+            CREATE TABLE IF NOT EXISTS ec_info(
+            ID        CHAR(20)    NOT NULL, /* ec id */
+            NAME      CHAR(30)    NULL, /* ec name */
+            CLASS     CHAR(30)    NULL, /* ec class */
+            COMMENT   CHAR(200)   NULL,
+            PATHWAY   CHAR(200)   NULL,
+            PRIMARY KEY (ID)
+            );
+            """)
+
+            self.c.execute("""
+            CREATE TABLE IF NOT EXISTS ko_info(
+            ID        CHAR(6)     NOT NULL, /* ko id */
+            NAME      CHAR(100)   NULL, /* ko name */
+            DEF       CHAR(200)   NULL, /* ko definition */
+            PATHWAY   CHAR(200)   NULL,
+            PRIMARY KEY (ID)
+            );
+            """)
+
+            self.c.execute("""
+            CREATE TABLE IF NOT EXISTS c_info(
+            ID        CHAR(6)    NOT NULL, /* Compound id */
+            NAME      CHAR(100)   NULL, /* Compound name */
+            FORMULA   CHAR(100)   NULL,
+            PATHWAY   CHAR(200)   NULL,
+            PRIMARY KEY (ID)
+            );
+            """)
+
+        except sqlite3.Error as e:
+            logger.error("Database error: %s" % e)
+        except Exception as e:
+            logger.error("Exception in _query: %s" % e)
+
+    def init_org_genes_table(self, tablename):
+        try:
+            self.c.execute(f"""
+            CREATE TABLE IF NOT EXISTS '{tablename}'(
+            ID        CHAR(20)   NOT NULL, /* EC# */
+            ORG       CHAR(10)   NULL, /* ORG letters */
+            GENE      CHAR(20)   NULL, /* GENE symbol */
+            PRIMARY KEY (ID, ORG, GENE)
+            );
+            """)
+        except sqlite3.Error as e:
+            logger.error("Database error: %s" % e)
+        except Exception as e:
+            logger.error("Exception in _query: %s" % e)
+
+        return True
+
+
+    def init_dblink_table(self, tablename):
+        self.c.execute(f"""
+        CREATE TABLE IF NOT EXISTS '{tablename}'(
+        ID       CHAR(20)   NOT NULL, /* C# */
+        DB       CHAR(10)   NULL, /* Other DB */
+        CID      CHAR(20)   NULL, /* corresponding ID */
+        PRIMARY KEY (ID, DB, CID)
+        );
+        """)
+
+        return True
+
+
+    def close_db(self):
+        self.conn.commit()
+        self.conn.close()
+
+
+class KeggInfoRecord(DbAccess):
     """
     parsing kegg info from KEGG info file
     """
 
-    def __init__(self):
+    def __init__(self, db):
+        DbAccess.__init__(self, db)
         self.df = pd.DataFrame()
+        self.init_db()
 
     def add_record(self, file):
-        logger.info(f"parsing {file}...")
+        logger.info(f"parsing {file} ({len(self.df)})")
 
         if os.stat(file).st_size == 0:
-            logger.warn(f"Skipped empty file: {file}...")
+            logger.warn(f"Skipped empty file: {file}")
             return
 
         def string_to_dict(s):
             d = {}
             for text in s:
+                text = text.strip()
                 key, vals = text.split(': ')
                 d[key] = vals.split()
             return d
@@ -39,32 +140,38 @@ class KeggInfoRecord(object):
 
         df.columns = ['HEADER', 'TEXT']
         df['HEADER'] = df['HEADER'].fillna(method='ffill')
-        df['TEXT'] = df['TEXT'].astype(str).apply(lambda x: " ".join(x.split()))
+        df['TEXT'] = df['TEXT'].astype(str).apply(
+            lambda x: " ".join(x.split()))
         df = df.groupby(['HEADER'])['TEXT'].apply(
-            lambda x: '%NEWLINE%'.join(x)).reset_index()
+            lambda x: '          '.join(x)).reset_index()
         df = df.set_index(['HEADER'])
-        df = df.T
+        df = df.T.reset_index()
 
         if 'PATHWAY' in df:
             df['PATHWAY'] = df['PATHWAY'].str.findall("\d{5}")
         if 'DBLINKS' in df:
             df['DBLINKS'] = df['DBLINKS'].str.split(
-                '%NEWLINE%').apply(string_to_dict)
+                '          ').apply(string_to_dict)
         if 'GENES' in df:
-            df['GENES'] = df['GENES'].str.replace('[\(\)]',' ')
-            df['GENES'] = df['GENES'].str.split('%NEWLINE%').apply(string_to_dict)
+            df['GENES'] = df['GENES'].str.replace('[\(\)]', ' ')
+            df['GENES'] = df['GENES'].str.split(
+                '          ').apply(string_to_dict)
         if 'ENZYME' in df:
             df['ENZYME'] = df['ENZYME'].str.split()
         if 'REACTION' in df:
-            df['REACTION'] = df['REACTION'].str.split() 
-
-        df['ENTRY_ID'] = ent_id
-        df['ENTRY_TYPE'] = ent_type
+            df['REACTION'] = df['REACTION'].str.split()
 
         # find all string columns and convert the string with new lines to a list
         for col in df.columns:
             if isinstance(df[col][0], str):
-                df[col] = df[col].str.split('%NEWLINE%')
+                df[col] = df[col].str.split('          ')
+
+        # add ENTRY id and type
+        df['ENTRY_ID'] = ent_id
+        df['ENTRY_TYPE'] = ent_type
+
+        df['ID'] = ent_id
+        df = df.set_index(['ID'])
 
         self.df = self.df.append(df, sort=False)
 
@@ -73,6 +180,101 @@ class KeggInfoRecord(object):
 
     def to_dict(self, **kwargs):
         return self.df.to_dict('records', **kwargs)
+
+    def prepare_values(self, df, col, db_prefix):
+        """prepare_values
+        param:df: pandas.df
+        param:col: column name
+
+        return: np.array of list of tuples
+        """
+        def _row_values(row, col):
+            d = row[col]
+            id = row['ENTRY_ID']
+            return [(id, x, y) for x in d for y in d[x]]
+
+        d = {}
+        for value_sets in df.apply(_row_values, args=[col], axis=1).values:
+            for value_set in value_sets:
+                (id, v1, v2) = value_set
+                if not f'{db_prefix}_{v1}' in d:
+                    d[f'{db_prefix}_{v1}'] = []
+                d[f'{db_prefix}_{v1}'].append(value_set)
+
+        return d
+
+    def prepare_genes_tables(self, df, col, db_prefix):
+        """prepare_tables
+        param:df: pandas.df
+        param:col: column name
+        return: true
+        """
+        uniq_orgs = []
+
+        orglists = df.apply(lambda x: list(set(x[col])), axis=1).to_list()
+        for orglist in orglists:
+            uniq_orgs = list(set(uniq_orgs + orglist))
+
+        for org in uniq_orgs:
+            self.init_org_genes_table(f"{db_prefix}_{org}")
+
+        return True
+
+    def prepare_dblinks_tables(self, df, col, db_prefix):
+        """prepare_tables
+        param:df: pandas.df
+        param:col: column name
+        return: true
+        """
+        uniq_dbs = []
+
+        db_lists = df.apply(lambda x: list(set(x[col])), axis=1).to_list()
+        for db_list in db_lists:
+            uniq_dbs = list(set(uniq_dbs + db_list))
+
+        for db in uniq_dbs:
+            self.init_dblink_table(f"{db_prefix}_{db}")
+
+        return True
+
+    def insert_ko_genes(self):
+        idx = self.df['GENES'].notnull()
+        # prepare table
+        self.prepare_genes_tables(self.df[idx], 'GENES', 'ko_genes')
+        # prepare values
+        table_value_dict = self.prepare_values(
+            self.df[idx], 'GENES', 'ko_genes')
+
+        for tablename in table_value_dict:
+            sql = f'INSERT OR IGNORE INTO "{tablename}" VALUES (?, ?, ?)'
+            self.c.executemany(sql, table_value_dict[tablename])
+
+    def insert_ec_genes(self):
+        idx = self.df['GENES'].notnull()
+        # prepare table
+        self.prepare_genes_tables(self.df[idx], 'GENES', 'ec_genes')
+        # prepare values
+        table_value_dict = self.prepare_values(
+            self.df[idx], 'GENES', 'ec_genes')
+
+        for tablename in table_value_dict:
+            sql = f'INSERT OR IGNORE INTO "{tablename}" VALUES (?, ?, ?)'
+            self.c.executemany(sql, table_value_dict[tablename])
+
+    def insert_cpd_dblinks(self):
+        idx = self.df['DBLINKS'].notnull()
+        # prepare table
+        self.prepare_dblinks_tables(self.df[idx], 'DBLINKS', 'cpd_dblinks')
+        # prepare values
+        table_value_dict = self.prepare_values(
+            self.df[idx], 'DBLINKS', 'cpd_dblinks')
+        
+        for tablename in table_value_dict:
+            sql = f'INSERT OR IGNORE INTO "{tablename}" VALUES (?, ?, ?)'
+            self.c.executemany(sql, table_value_dict[tablename])
+
+    def __del__(self):
+        self.close_db()
 
 
 if __name__ == "__main__":
@@ -89,43 +291,62 @@ if __name__ == "__main__":
     handler.setFormatter(formatter)
     logger.addHandler(handler)
 
-    # KO
-    ko_json = KeggInfoRecord()
+    kegg_db_path = 'test/kegg_info.db'
 
-    dir_path = "kegg_raw/kegg_info_ko"
+
+    # CPD
+    dir_path = "kegg_raw/kegg_info_cpd"
+    outfile = "KEGG_cpd_info.json.gz"
+
+    cpd_record = KeggInfoRecord(kegg_db_path)
+
     for filename in os.listdir(dir_path):
-        ko_json.add_record(f"{dir_path}/{filename}")
-    
-    outfile = "KEGG_ko_json.json.gz"
+        if filename.endswith(".txt"):
+            cpd_record.add_record(f"{dir_path}/{filename}")
+
     logger.info(f"Writting {outfile}")
-    ko_json.to_json(outfile, compression='gzip')
+    cpd_record.to_json(outfile, compression='gzip')
 
-    test = ko_json.to_dict()
-    print(json.dumps(test, indent=4))
+    logger.info(f"Storing db:dblinks")
+    cpd_record.insert_cpd_dblinks()
 
-    del ko_json
-
-    # # EC
-    # ec_json = KeggInfoRecord()
-
-    # dir_path = "kegg_raw/kegg_info_ec"
-    # for filename in os.listdir(dir_path):
-    #     ec_json.add_record(f"{dir_path}/{filename}")
-    
-    # outfile = "KEGG_ec_json.json.gz"
-    # logger.info(f"Writting {outfile}")
-    # ec_json.to_dict(outfile, compression='gzip')
-    # del ec_json
+    del cpd_record
 
 
-    # # CPD
-    # cpd_json = KeggInfoRecord()
+    # EC
+    dir_path = "kegg_raw/kegg_info_ec"
+    outfile = "KEGG_ec_info.json.gz"
 
-    # dir_path = "kegg_raw/kegg_info_cpd"
-    # for filename in os.listdir(dir_path):
-    #     cpd_json.add_record(f"{dir_path}/{filename}")
-    
-    # outfile = "KEGG_cpd_json.json.gz"
-    # logger.info(f"Writting {outfile}")
-    # cpd_json.to_dict(outfile, compression='gzip')
-    # del cpd_json
+    ec_record = KeggInfoRecord(kegg_db_path)
+
+    for filename in os.listdir(dir_path):
+        if filename.endswith(".txt"):
+            ec_record.add_record(f"{dir_path}/{filename}")
+
+    logger.info(f"Writting {outfile}")
+    ec_record.to_json(outfile, compression='gzip')
+
+    logger.info(f"Storing db:ec_genes")
+    ec_record.insert_ec_genes()
+
+    del ec_record
+
+    # KO
+    dir_path = "kegg_raw/kegg_info_ko"
+    outfile = "KEGG_ko_info.json.gz"
+
+    ko_record = KeggInfoRecord(kegg_db_path)
+
+    for filename in os.listdir(dir_path):
+        if filename.endswith(".txt"):
+            ko_record.add_record(f"{dir_path}/{filename}")
+
+    logger.info(f"Writting {outfile}")
+    ko_record.to_json(outfile, compression='gzip')
+
+    logger.info(f"Storing db:ko_genes")
+    ko_record.insert_ko_genes()
+
+    del ko_record
+
+    logger.info(f"Done.")
