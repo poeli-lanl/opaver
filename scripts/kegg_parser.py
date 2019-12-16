@@ -73,19 +73,14 @@ class DbAccess():
             logger.error("Exception in _query: %s" % e)
 
     def init_org_genes_table(self, tablename):
-        try:
-            self.c.execute(f"""
-            CREATE TABLE IF NOT EXISTS '{tablename}'(
-            ID        CHAR(20)   NOT NULL, /* EC# */
-            ORG       CHAR(10)   NULL, /* ORG letters */
-            GENE      CHAR(20)   NULL, /* GENE symbol */
-            PRIMARY KEY (ID, ORG, GENE)
-            );
-            """)
-        except sqlite3.Error as e:
-            logger.error("Database error: %s" % e)
-        except Exception as e:
-            logger.error("Exception in _query: %s" % e)
+        self.c.execute(f"""
+        CREATE TABLE IF NOT EXISTS '{tablename}'(
+        ID        CHAR(20)   NOT NULL, /* EC# */
+        ORG       CHAR(10)   NULL, /* ORG letters */
+        GENE      CHAR(20)   NULL, /* GENE symbol */
+        PRIMARY KEY (ID, ORG, GENE)
+        );
+        """)
 
         return True
 

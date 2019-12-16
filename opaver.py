@@ -30,12 +30,12 @@ def parse_params(__version__):
         help="""Open OPaver GUI for a OPaver pre-computed dataset.""")
 
     p.add_argument(
-        '-org', '--organism', metavar='STR', type=str, default='auto',
-        help="""Specify a KEGG organism for the specific input ID of the gene [default: auto]""")
+        '-org', '--org', metavar='STR', type=str, default='KO',
+        help="""Specify a general db EC/KO or a KEGG organism for the specific input ID of the gene [default: EC]""")
 
     p.add_argument(
-        '-cpd', '--cpddb', metavar='STR', type=str, default='cpd',
-        help="""Specify a chemical DB for the specific input ID of the compound [default: cpd]""")
+        '-cdb', '--cdb', metavar='STR', type=str, default='CPD',
+        help="""Specify a chemical DB for the specific input ID of the compound [default: CPD]""")
 
     p.add_argument(
         '-t', '--timepoint', metavar='STR', nargs='*', type=str, default=[],
@@ -203,19 +203,21 @@ class KeggEntry:
 class PathwayMap:
     """ The class of a KEGG reference map """
 
-    def __init__(self, mapid, c):
+    def __init__(self, mapid, map_org, c):
         self.mapid = mapid  # path:map#
         self.c = c
         self.name = ""
         self.entry = {}
-        self.org_type = ""
+        self.org_type = map_org
 
     def add_entry(self, entry):
         self.entry[entry.id] = entry
         logger.debug(entry.id)
 
-        if entry.ent_type == "enzyme" and self.org_type == "":
-            self.org_type = entry.org_type
+        if entry.ent_type == "enzyme":
+            if self.org_type != entry.org_type:
+                logger.error( f"Inconsistent ID type found -- map{self.mapid} is {self.org_type} but {entry.id} entered.")
+                sys.exit()
 
         if self.name == "":
             sql = "SELECT * FROM kegg_pathway WHERE ID=?"
@@ -234,20 +236,19 @@ class PathwayMap:
 class KeggMaps:
     """ The collection of kegg maps """
 
-    def __init__(self, c):
+    def __init__(self, map_org, c):
         self.c = c
         self.maps = {}
-        self.org_type = ""
+        self.org_type = map_org
 
     def add_entry(self, entry):
         for mapid in entry.get_pathway().split(', '):
             if mapid == "":
                 continue
             if not mapid in self.maps:
-                self.maps[mapid] = PathwayMap(mapid, self.c)
+                self.maps[mapid] = PathwayMap(mapid, self.org_type, self.c)
 
             self.maps[mapid].add_entry(entry)
-            self.org_type = self.maps[mapid].org_type
 
     def get_maps(self):
         return self.maps.values()
@@ -427,7 +428,7 @@ def start_http_server(proj, port):
                 sys.exit(0)
 
 
-def auto_id_conversion(id, org, cpddb, c):
+def auto_id_conversion(id, org, cdb, c):
     """
     convert non KO/EC/CPD number to KO number
     """
@@ -441,32 +442,36 @@ def auto_id_conversion(id, org, cpddb, c):
     else:
         # other DBs' compound id
         params = []
-        if id.startswith(cpddb):
+        if id.startswith(cdb):
             # an ID belongs to other chemical dbs is specified
             params = [x.strip() for x in id.split(':')]
-            sql = f"SELECT DISTINCT ID FROM 'cpd_dblinks_{cpddb}' WHERE DB like ? and CID like ?"
+            sql = f"SELECT DISTINCT ID FROM 'cpd_dblinks_{cdb}' WHERE DB like ? and CID like ?"
+            logger.debug(f'searching cpd_dblinks_{cdb}')
         elif org.lower() == "ec" and ':' in id:
             # an ORG is specified in ID [ORG:xxx]
             params = [x.strip() for x in id.split(':')]
             sql = f"SELECT DISTINCT ID FROM 'ec_genes_{params[0]}' WHERE ORG like ? and GENE like ?"
+            logger.debug(f'searching ec_genes_{params[0]}')
         elif org.lower() == "ko" and ':' in id:
             # an ORG is specified in ID [ORG:xxx]
             params = [x.strip() for x in id.split(':')]
             sql = f"SELECT DISTINCT ID FROM 'ko_genes_{params[0]}' WHERE ORG like ? and GENE like ?"
+            logger.debug(f'searching ko_genes_{params[0]}')
         elif org.lower() != "ko" and org.lower() != "ec":
             # a specific ORG is given
             params = (org, id)
             sql = f"SELECT DISTINCT ID FROM 'ko_genes_{org}' WHERE ORG like ? and GENE like ?"
+            logger.debug(f'searching ko_genes_{params[0]}')
         elif org.lower() == "ec":
             # search term from general EC info
             params = [f"%, {id}", id, f"{id}, %"]
             sql = f"SELECT DISTINCT ID FROM ec_info WHERE NAME like ? OR NAME like ? OR NAME like ?"
+            logger.debug(f'searching ec_info')
         elif org.lower() == "ko":
             # search term from general KO info
             params = [f"%, {id}", id, f"{id}, %"]
-            sql = f"SELECT DISTINCT ID FROM ec_info WHERE NAME like ? OR NAME like ? OR NAME like ?"
-        else:
-            logger.error("")
+            sql = f"SELECT DISTINCT ID FROM ko_info WHERE NAME like ? OR NAME like ? OR NAME like ?"
+            logger.debug(f'searching ko_info')
 
         try:
             c.execute(sql, params)
@@ -492,8 +497,8 @@ def auto_id_conversion(id, org, cpddb, c):
 if __name__ == '__main__':
     warnings.simplefilter(action='ignore', category=FutureWarning)
     argvs = parse_params(__version__)
-    org = argvs.organism
-    cpddb = argvs.cpddb
+    org = argvs.org.lower()
+    cdb = argvs.cdb
 
     log_level = logging.INFO
     if argvs.debug:
@@ -577,7 +582,7 @@ if __name__ == '__main__':
             exp_df.iloc[:, 1] = exp_df.iloc[:, 1].astype(str)
             exp_df['ENTRY_ORIG_ID'] = exp_df.iloc[:, 1]
             exp_df.iloc[:, 1] = exp_df.iloc[:, 1].apply(
-                lambda id: auto_id_conversion(id, org, cpddb, c))
+                lambda id: auto_id_conversion(id, org, cdb, c))
 
             # create directory for this timepoint
             basename = f"exp_timepoint_{cnt}"
@@ -586,7 +591,7 @@ if __name__ == '__main__':
                 os.makedirs(timepoint_outdir)
 
             # KeggMaps for the current timepoint
-            kegg_maps = KeggMaps(c)
+            kegg_maps = KeggMaps(org, c)
 
             # real types start from the third columns
             def _create_exp_object(x, exp_type):
