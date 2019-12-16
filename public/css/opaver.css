@@ -57,6 +57,21 @@ div.collapse-item {
 	border-radius: 50%;
 }
 
+.compound-area .cpd-type-whole{
+	width: 14px;
+	height: 14px;
+	border: 0.5px solid rgb(106, 106, 106);
+	border-top-left-radius: 14px;
+	border-bottom-left-radius: 14px;
+	border-top-right-radius: 14px;
+	border-bottom-right-radius: 14px;
+	position: absolute;
+
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
 .compound-area .cpd-type-0{
 	width: 7px;
 	height: 14px;

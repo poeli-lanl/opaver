@@ -5,12 +5,15 @@ Opaver_test:
     - apt-get update && apt-get install -y curl
     - conda install pandas xlrd coverage coveralls
     - tar xzf kegg_info.tar.gz
+    - rm kegg_info/kegg_info.db
+    - curl -o kegg_info/kegg_info.db.gz https://edge-dl.lanl.gov/opaver/kegg_info.db.gz
+    - gzip -d kegg_info/kegg_info.db.gz
     - mkdir test_output
   script:
-    - coverage run ./opaver.py -e test/test_dataset/FC_WC.xlsx -o test_output/test1 -n
-    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC.xlsx -o test_output/test8 &
+    - coverage run ./opaver.py -e test/test_dataset/FC_WC.xlsx -org ec -o test_output/test1 -n
+    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC.xlsx -org ec -o test_output/test1 &
     - sleep 7
-    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC.xlsx -o test_output/test9
+    - coverage run -a ./opaver.py -e test/test_dataset/FC_WC.xlsx -org ec -o test_output/test2 -n
     - curl -sSf "http://localhost:5005/?data=test9" > /dev/null
     - coverage run -a ./opaver.py -s test_output/test1 -p 5006 &
     - sleep 7

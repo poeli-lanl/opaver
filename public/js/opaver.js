@@ -465,7 +465,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 							tabledom.append(tbodydom);
 							tooltipcontent.append(tabledom);
 
-							// Interates all expression types, adding following objects:
+							// Integrates all expression types, adding following objects:
 							// 1) a block filling with color
 							// 2) counter icon
 							// 3) table for all expression data
@@ -483,14 +483,21 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 									let block;
 									
 									if (entry_type == "compound"){
-										w_block = 7
-										block = $(`<div class="cpd-type-${index}">`);
-										block.attr("data-type", type)
-										block.css("left", (w_block*index) + "px");
-										block.css("top", ey + 1 + "px");
-										//block.css("width", w_block + 1 + "px");
-										//block.css("height", (h + 1) + "px");
-										block.addClass(blockid)
+										// For the compound entry, opaver supports up to 2 types.
+										if (index < 2){
+											// The first type presents in left-half circle and the second presents in the right-half.
+											w_block = 7
+											block = $(`<div class="cpd-type-${index}">`);
+											block.attr("data-type", type)
+											block.css("left", (w_block*index) + "px");
+											block.css("top", ey + 1 + "px");
+											block.addClass(blockid)
+											// If there is only one type, replace to the whole circle
+											if(types.length==1){
+												block.removeClass(`cpd-type-${index}`)
+												block.addClass(`cpd-type-whole`)
+											}	
+										}
 									}
 									else{
 										block = $('<div class="type-block">')
