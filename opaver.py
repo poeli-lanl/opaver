@@ -121,43 +121,56 @@ class KeggEntry:
         self.id = eid
         self.c = c
         self.exp = {}
-        self.name = ""
-        self.e_class = ""
-        self.formula = ""
-        self.pathway = ""
+        self.name = None
+        self.e_class = None
+        self.formula = None
+        self.pathway = None
         self.definition = ""
         self.dict = {}
-        self.org_type = ""
+        self.org_type = None
 
-        if self.id.startswith('C'):
+        if re.search('^C\d{5}', self.id):
             self.ent_type = "compound"
         else:
             self.ent_type = "enzyme"
 
         # entry of compound
-        if self.id.startswith('C'):
-            sql = "SELECT * FROM c_info WHERE ID=?"
-            self.c.execute(sql, (self.id,))
-            (eid, self.name, self.formula, self.pathway) = self.c.fetchone()
-            self.org_type = "compound"
-        # entry of KO
-        elif self.id.startswith('K'):
-            sql = "SELECT * FROM ko_info WHERE ID=?"
-            self.c.execute(sql, (self.id,))
-            (eid, self.name, self.definition, self.pathway) = self.c.fetchone()
-            self.org_type = "ko"
-        # entry of EC
-        else:
-            sql = "SELECT * FROM ec_info WHERE ID=?"
-            self.c.execute(sql, (self.id,))
-            (eid, self.name, self.e_class, self.definition,
-                self.pathway) = self.c.fetchone()
-            self.org_type = "ec"
+        try:
+            if re.search('^C\d{5}', self.id):
+                sql = "SELECT * FROM c_info WHERE ID=?"
+                self.c.execute(sql, (self.id,))
+                (eid, self.name, self.formula, self.pathway) = self.c.fetchone()
+                self.org_type = "compound"
+            # entry of KO
+            elif re.search('^K\d{5}', self.id):
+                sql = "SELECT * FROM ko_info WHERE ID=?"
+                self.c.execute(sql, (self.id,))
+                (eid, self.name, self.definition, self.pathway) = self.c.fetchone()
+                self.org_type = "ko"
+            # entry of EC
+            elif re.search('^\d+\.\d+\.', self.id):
+                sql = "SELECT * FROM ec_info WHERE ID=?"
+                self.c.execute(sql, (self.id,))
+                (eid, self.name, self.e_class, self.definition,
+                    self.pathway) = self.c.fetchone()
+                self.org_type = "ec"
+            else:
+                logger.warning(f"Skipped entry - unrecognized id: {self.id}.")
+                del self
+                return None
 
-        if self.pathway == "":
-            logger.warning(f"No pathway maps found for the entry {self.id}.")
+            if self.pathway == "":
+                logger.warning(f"No pathway maps found for the entry {self.id}.")
+                del self
+            else:
+                self.__class__._member_dict[eid] = self
 
-        self.__class__._member_dict[eid] = self
+        except sqlite3.Error as e:
+            logger.error(f"Database error: {e}")
+        except Exception as e:
+            logger.error(f"Failed to init KeggEntry object. EID: {eid}, Exception in query: {e}.")
+            del self
+
 
     def add_exp(self, exp):
         if not exp.exp_type in self.exp:
@@ -184,7 +197,7 @@ class KeggEntry:
         self.dict['info']['definition'] = self.definition
         self.dict['info']['pathway'] = self.pathway
 
-        if self.id.startswith('C'):
+        if self.ent_type == "enzyme":
             self.dict['info']['formula'] = self.formula
 
         # build dicts for different types
@@ -203,12 +216,12 @@ class KeggEntry:
 class PathwayMap:
     """ The class of a KEGG reference map """
 
-    def __init__(self, mapid, map_org, c):
+    def __init__(self, mapid, map_type, c):
         self.mapid = mapid  # path:map#
         self.c = c
         self.name = ""
         self.entry = {}
-        self.org_type = map_org
+        self.org_type = map_type
 
     def add_entry(self, entry):
         self.entry[entry.id] = entry
@@ -216,7 +229,7 @@ class PathwayMap:
 
         if entry.ent_type == "enzyme":
             if self.org_type != entry.org_type:
-                logger.error( f"Inconsistent ID type found -- map{self.mapid} is {self.org_type} but {entry.id} entered.")
+                logger.error( f"Inconsistent ID type found -- map{self.mapid} is '{self.org_type}' but '{entry.id}' entered.")
                 sys.exit()
 
         if self.name == "":
@@ -236,10 +249,10 @@ class PathwayMap:
 class KeggMaps:
     """ The collection of kegg maps """
 
-    def __init__(self, map_org, c):
+    def __init__(self, map_type, c):
         self.c = c
         self.maps = {}
-        self.org_type = map_org
+        self.org_type = map_type
 
     def add_entry(self, entry):
         for mapid in entry.get_pathway().split(', '):
@@ -294,14 +307,14 @@ class GeneCollection:
         comb_maps = self.maps[exp.exp_name]+maps
         self.maps[exp.exp_name] = list(set(comb_maps))
 
-        if exp.exp_id.startswith('K'):
+        if re.search('^K\d{5}', exp.exp_id):
             ent = KeggEntry.get_by_key(exp.exp_id)
             try:
                 ec_parts = ent.definition.split('EC:')[1].split('.')
                 self.ec_cate[exp.exp_name] = f"EC{ec_parts[0]}.{ec_parts[1]}"
             except:
                 logger.debug(f"No EC number found for {exp.exp_id}")
-        elif exp.exp_id.startswith('C'):
+        elif re.search('^C\d{5}', exp.exp_id):
             self.ec_cate[exp.exp_name] = "Compound.Cpd"
         else:
             ec_parts = exp.exp_id.split('.')
@@ -498,6 +511,7 @@ if __name__ == '__main__':
     warnings.simplefilter(action='ignore', category=FutureWarning)
     argvs = parse_params(__version__)
     org = argvs.org.lower()
+    map_org = 'ec' if org=='ec' else 'ko'
     cdb = argvs.cdb
 
     log_level = logging.INFO
@@ -591,7 +605,7 @@ if __name__ == '__main__':
                 os.makedirs(timepoint_outdir)
 
             # KeggMaps for the current timepoint
-            kegg_maps = KeggMaps(org, c)
+            kegg_maps = KeggMaps(map_org, c)
 
             # real types start from the third columns
             def _create_exp_object(x, exp_type):
@@ -623,10 +637,12 @@ if __name__ == '__main__':
                 else:
                     kegg_entry = KeggEntry.get_by_key(exp.exp_id)
 
-                kegg_entry.add_exp(exp)
-
-                maps = kegg_entry.get_pathway().split(', ')
-                gene_collection.add_exp(exp, timepoint_name, maps, c)
+                try:
+                    kegg_entry.add_exp(exp)
+                    maps = kegg_entry.get_pathway().split(', ')
+                    gene_collection.add_exp(exp, timepoint_name, maps, c)
+                except:
+                    continue
 
             logger.info(f'{len(KeggEntry.get_instances())} entries added.')
 

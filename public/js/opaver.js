@@ -681,7 +681,8 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 						wrapper_dom.appendTo($(`#${mapdiv}`));
 					}
 					//dealing with maps graphics //skip the title block of current map
-					else if (entry_type == "map" && !$(this).attr("name").startsWith("TITLE")) {
+					//else if (entry_type == "map" && $(this).attr("name")!="undefined" && !$(this).attr("name").startsWith("TITLE")) {
+						else if (entry_type == "map") {
 						let name = $(this).attr("name");
 						let url = $(this).parent().attr("link");
 						let entry_name = $(this).parent().attr("name");
