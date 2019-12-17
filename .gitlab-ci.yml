@@ -6,7 +6,7 @@ Opaver_test:
     - conda install pandas xlrd coverage coveralls
     - tar xzf kegg_info.tar.gz
     - rm kegg_info/kegg_info.db
-    - curl -o kegg_info/kegg_info.db.gz https://edge-dl.lanl.gov/opaver/kegg_info.db.gz
+    - curl -o kegg_info/kegg_info.db.gz https://gitlab.com/poeli/opaver-demo/raw/master/kegg_info.db.gz
     - gzip -d kegg_info/kegg_info.db.gz
     - mkdir test_output
   script:
