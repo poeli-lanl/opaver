@@ -130,7 +130,11 @@ div.collapse-item {
 	border: 1px solid #000;
 	color: #000 !important;
 	font-weight: 400 !important;
-	text-shadow: none;
+	text-shadow:
+	   -1px -1px 0 #EEE,  
+	    1px -1px 0 #EEE,
+	   -1px  1px 0 #EEE,
+	    1px  1px 0 #EEE;
 	position: absolute;
 	z-index: 10;
 	vertical-align: middle;
