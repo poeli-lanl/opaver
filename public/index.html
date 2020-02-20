@@ -110,18 +110,33 @@
   
       <!-- Controller - Badge Menu -->
       <li class="nav-item">
-          <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBadge" aria-expanded="true" aria-controls="collapseBadge">
-            <i class="fab fa-fw fa-confluence"></i>
-            <span>Display Badge</span>
-          </a>
-          <div id="collapseBadge" class="collapse" aria-labelledby="headingBadge" data-parent="#accordionSidebar">
-            <div id="badge-handler" class="bg-white py-2 collapse-inner rounded">
-              <h6 class="collapse-header">Show # of genes:</h6>
-              <div class="collapse-item active" data-value="y">Yes</div>
-              <div class="collapse-item" data-value="n">No</div>
-            </div>
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBadge" aria-expanded="true" aria-controls="collapseBadge">
+          <i class="fab fa-fw fa-confluence"></i>
+          <span>Display Badge</span>
+        </a>
+        <div id="collapseBadge" class="collapse" aria-labelledby="headingBadge" data-parent="#accordionSidebar">
+          <div id="badge-handler" class="bg-white py-2 collapse-inner rounded">
+            <h6 class="collapse-header">Show # of genes:</h6>
+            <div class="collapse-item active" data-value="y">Yes</div>
+            <div class="collapse-item" data-value="n">No</div>
           </div>
-        </li>
+        </div>
+      </li>
+
+      <!-- Controller - Gene name -->
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseName" aria-expanded="true" aria-controls="collapseBadge">
+          <i class="fab fa-fw fa-confluence"></i>
+          <span>Display Name</span>
+        </a>
+        <div id="collapseName" class="collapse" aria-labelledby="headingName" data-parent="#accordionSidebar">
+          <div id="name-handler" class="bg-white py-2 collapse-inner rounded">
+            <h6 class="collapse-header">Display ID or Gene:</h6>
+            <div class="collapse-item active" data-value="id">ID</div>
+            <div class="collapse-item" data-value="name">Gene name</div>
+          </div>
+        </div>
+      </li>
 
       <!-- Divider -->
       <hr class="sidebar-divider">

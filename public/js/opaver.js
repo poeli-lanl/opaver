@@ -5,6 +5,7 @@ let prev_mapid = []
 let pie_chart_data = {}
 let display_exp_val_pref = {}
 let display_badge = true
+let display_gene_name = false
 let exp_color
 
 let is_global_overview_map = (mapid) => {
@@ -101,6 +102,27 @@ function addController(mapdiv, mapid, proj_dir, tc, color, scaleMin, scaleMax) {
 		$(this).parent().find("div").removeClass('active');
 		$(this).addClass('active');
 		//drawMap(mapdiv, id, display_badge, proj_dir, t, hm);
+	});
+
+	// Display gene-name-handler
+	$('#name-handler > div').on("click", function () {
+		temp = $(this).attr("data-value")
+		if( temp=="id"){
+			display_gene_name = false
+			$('.enzyme-area-number-tag').each(function(){
+				let text = $(this).attr('data-id')
+				$(this).first().html(text)
+			})
+		}
+		else{
+			display_gene_name = true
+			$('.enzyme-area-number-tag').each(function(){
+				let text = $(this).attr('data-gene')
+				$(this).first().html(text)
+			})
+		}
+		$(this).parent().find("div").removeClass('active');
+		$(this).addClass('active');
 	});
 
 	// timepoint changer
@@ -377,10 +399,11 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 						if (ids.length>1){
 							entry_name = `${ids[0]}..`
 						}
+						let entry_gene = entry_name
 
-						let wrapper_dom;
 						// Each enzyme has a wrapper-block that holds available expression block
 						// and provide tooltips
+						let wrapper_dom;
 						if (entry_type == "compound"){
 							wrapper_dom = $(`<a class='compound-area entry-block' data-timepoint='${mapid}-${tc}' href='${url}' target='new' title='${name}' alt='${name}' style='left: ${x-2}px; top: ${y-2}px;'></a>`);
 						}
@@ -424,6 +447,17 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 							// 	let hl = new highlightBlock('#'+mapdiv)
 							// 	hl.enable(id)
 							// });
+
+							if(annojson[id].info.name.length > 6){
+								entry_gene = annojson[id].info.name.substring(0, 5);
+								if(entry_gene.endsWith(',') || entry_gene.endsWith(', ')){
+									entry_gene = entry_gene.substring(0, 4)
+								}
+								entry_gene += ".."
+							}
+							else{
+								entry_gene = annojson[id].info.name
+							}
 
 							tooltipcontent.append(idtag);
 							let tabledom = $('<table class="gene-info ui-responsive">');
@@ -653,11 +687,17 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 
 						// Add EC/KO name tag
 						if (ids.length && is_global_overview_map(mapid) == false && entry_type != "compound") {
-							let ec_tag_dom = $(`<div><div>${entry_name}</div></div>`)
+							let text = entry_name
+							if(display_gene_name){
+								text = entry_gene
+							}
+							let ec_tag_dom = $(`<div><div>${text}</div></div>`)
 							ec_tag_dom.addClass("enzyme-area-number-tag");
 							ec_tag_dom.css("top", "1px");
 							ec_tag_dom.css("width", w + 1 + "px");
 							ec_tag_dom.css("height", h + 1 + "px");
+							ec_tag_dom.attr("data-id", entry_name);
+							ec_tag_dom.attr("data-gene", entry_gene);
 							wrapper_dom.append(ec_tag_dom)
 						}
 
