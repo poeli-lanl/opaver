@@ -1,0 +1,152 @@
+{
+    "K00030": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT3G09810": {
+                "diff": 0.487196840436367,
+                "orig_id": "AT3G09810"
+            }
+        },
+        "info": {
+            "definition": "isocitrate dehydrogenase (NAD+) [EC:1.1.1.41]",
+            "formula": null,
+            "name": "IDH3",
+            "pathway": "00020, 01100, 01110, 01120, 01130, 01200, 01210, 01230",
+            "type": "enzyme"
+        }
+    },
+    "K00993": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT1G13560": {
+                "diff": -0.609883974043032,
+                "orig_id": "AT1G13560"
+            }
+        },
+        "info": {
+            "definition": "ethanolaminephosphotransferase [EC:2.7.8.1]",
+            "formula": null,
+            "name": "EPT1",
+            "pathway": "00440, 00564, 00565, 01100, 01110",
+            "type": "enzyme"
+        }
+    },
+    "K01188": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT1G60260": {
+                "diff": -0.714167108121995,
+                "orig_id": "AT1G60260"
+            }
+        },
+        "info": {
+            "definition": "beta-glucosidase [EC:3.2.1.21]",
+            "formula": null,
+            "name": "E3.2.1.21",
+            "pathway": "00460, 00500, 00940, 01100, 01110",
+            "type": "enzyme"
+        }
+    },
+    "K01593": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT2G20340": {
+                "diff": -1.0255116288782098,
+                "orig_id": "AT2G20340"
+            }
+        },
+        "info": {
+            "definition": "aromatic-L-amino-acid/L-tryptophan decarboxylase [EC:4.1.1.28 4.1.1.105]",
+            "formula": null,
+            "name": "DDC, TDC",
+            "pathway": "00350, 00360, 00380, 00901, 00950, 00965, 01100, 01110, 04361, 04726, 04728, 05030, 05031, 05034",
+            "type": "enzyme"
+        }
+    },
+    "K01623": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT4G26530": {
+                "diff": -1.67888592043026,
+                "orig_id": "AT4G26530"
+            }
+        },
+        "info": {
+            "definition": "fructose-bisphosphate aldolase, class I [EC:4.1.2.13]",
+            "formula": null,
+            "name": "ALDO",
+            "pathway": "00010, 00030, 00051, 00680, 00710, 01100, 01110, 01120, 01130, 01200, 01230, 04066",
+            "type": "enzyme"
+        }
+    },
+    "K06001": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT5G38530": {
+                "diff": 0.639423523557932,
+                "orig_id": "AT5G38530"
+            }
+        },
+        "info": {
+            "definition": "tryptophan synthase beta chain [EC:4.2.1.20]",
+            "formula": null,
+            "name": "trpB",
+            "pathway": "00260, 00400, 01100, 01110, 01130, 01230",
+            "type": "enzyme"
+        }
+    },
+    "K06892": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT3G13610": {
+                "diff": 2.8936514173324706,
+                "orig_id": "AT3G13610"
+            }
+        },
+        "info": {
+            "definition": "feruloyl-CoA 6-hydroxylase [EC:1.14.11.61]",
+            "formula": null,
+            "name": "E1.14.11.61",
+            "pathway": "00940, 01110",
+            "type": "enzyme"
+        }
+    },
+    "K13545": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT4G37000": {
+                "diff": -0.389948101525414,
+                "orig_id": "AT4G37000"
+            }
+        },
+        "info": {
+            "definition": "red chlorophyll catabolite reductase [EC:1.3.7.12]",
+            "formula": null,
+            "name": "RCCR, ACD2",
+            "pathway": "00860, 01110",
+            "type": "enzyme"
+        }
+    },
+    "K14454": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT5G11520": {
+                "diff": 0.7516521750651841,
+                "orig_id": "AT5G11520"
+            }
+        },
+        "info": {
+            "definition": "aspartate aminotransferase, cytoplasmic [EC:2.6.1.1]",
+            "formula": null,
+            "name": "GOT1",
+            "pathway": "00220, 00250, 00270, 00330, 00350, 00360, 00400, 00710, 00950, 00960, 01100, 01110, 01120, 01130, 01200, 01210, 01230",
+            "type": "enzyme"
+        }
+    },
+    "K19222": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT1G48320": {
+                "diff": 0.8556615716145842,
+                "orig_id": "AT1G48320"
+            }
+        },
+        "info": {
+            "definition": "1,4-dihydroxy-2-naphthoyl-CoA hydrolase [EC:3.1.2.28]",
+            "formula": null,
+            "name": "menI, DHNAT",
+            "pathway": "00130, 01100, 01110",
+            "type": "enzyme"
+        }
+    }
+}

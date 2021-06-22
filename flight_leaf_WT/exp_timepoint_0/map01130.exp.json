@@ -1,0 +1,77 @@
+{
+    "K00030": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT3G09810": {
+                "diff": 0.487196840436367,
+                "orig_id": "AT3G09810"
+            }
+        },
+        "info": {
+            "definition": "isocitrate dehydrogenase (NAD+) [EC:1.1.1.41]",
+            "formula": null,
+            "name": "IDH3",
+            "pathway": "00020, 01100, 01110, 01120, 01130, 01200, 01210, 01230",
+            "type": "enzyme"
+        }
+    },
+    "K00820": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT3G24090": {
+                "diff": 1.1484408852494599,
+                "orig_id": "AT3G24090"
+            }
+        },
+        "info": {
+            "definition": "glutamine---fructose-6-phosphate transaminase (isomerizing) [EC:2.6.1.16]",
+            "formula": null,
+            "name": "glmS, GFPT",
+            "pathway": "00250, 00520, 01100, 01130, 04931",
+            "type": "enzyme"
+        }
+    },
+    "K01623": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT4G26530": {
+                "diff": -1.67888592043026,
+                "orig_id": "AT4G26530"
+            }
+        },
+        "info": {
+            "definition": "fructose-bisphosphate aldolase, class I [EC:4.1.2.13]",
+            "formula": null,
+            "name": "ALDO",
+            "pathway": "00010, 00030, 00051, 00680, 00710, 01100, 01110, 01120, 01130, 01200, 01230, 04066",
+            "type": "enzyme"
+        }
+    },
+    "K06001": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT5G38530": {
+                "diff": 0.639423523557932,
+                "orig_id": "AT5G38530"
+            }
+        },
+        "info": {
+            "definition": "tryptophan synthase beta chain [EC:4.2.1.20]",
+            "formula": null,
+            "name": "trpB",
+            "pathway": "00260, 00400, 01100, 01110, 01130, 01230",
+            "type": "enzyme"
+        }
+    },
+    "K14454": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT5G11520": {
+                "diff": 0.7516521750651841,
+                "orig_id": "AT5G11520"
+            }
+        },
+        "info": {
+            "definition": "aspartate aminotransferase, cytoplasmic [EC:2.6.1.1]",
+            "formula": null,
+            "name": "GOT1",
+            "pathway": "00220, 00250, 00270, 00330, 00350, 00360, 00400, 00710, 00950, 00960, 01100, 01110, 01120, 01130, 01200, 01210, 01230",
+            "type": "enzyme"
+        }
+    }
+}

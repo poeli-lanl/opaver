@@ -1,0 +1,17 @@
+{
+    "K12261": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT5G17380": {
+                "diff": 0.6959077229616989,
+                "orig_id": "AT5G17380"
+            }
+        },
+        "info": {
+            "definition": "2-hydroxyacyl-CoA lyase 1 [EC:4.1.-.-]",
+            "formula": null,
+            "name": "HACL1",
+            "pathway": "04146",
+            "type": "enzyme"
+        }
+    }
+}

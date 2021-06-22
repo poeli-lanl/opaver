@@ -1,0 +1,17 @@
+{
+    "K02731": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT3G51260": {
+                "diff": 0.42097443896452,
+                "orig_id": "AT3G51260"
+            }
+        },
+        "info": {
+            "definition": "20S proteasome subunit alpha 4 [EC:3.4.25.1]",
+            "formula": null,
+            "name": "PSMA7",
+            "pathway": "03050",
+            "type": "enzyme"
+        }
+    }
+}

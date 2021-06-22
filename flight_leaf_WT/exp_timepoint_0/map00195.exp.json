@@ -1,0 +1,17 @@
+{
+    "K08901": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT3G01440": {
+                "diff": -1.42883411226109,
+                "orig_id": "AT3G01440"
+            }
+        },
+        "info": {
+            "definition": "photosystem II oxygen-evolving enhancer protein 3",
+            "formula": null,
+            "name": "psbQ",
+            "pathway": "00195",
+            "type": "enzyme"
+        }
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "K01593": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT2G20340": {
+                "diff": -1.0255116288782098,
+                "orig_id": "AT2G20340"
+            }
+        },
+        "info": {
+            "definition": "aromatic-L-amino-acid/L-tryptophan decarboxylase [EC:4.1.1.28 4.1.1.105]",
+            "formula": null,
+            "name": "DDC, TDC",
+            "pathway": "00350, 00360, 00380, 00901, 00950, 00965, 01100, 01110, 04361, 04726, 04728, 05030, 05031, 05034",
+            "type": "enzyme"
+        }
+    },
+    "K11868": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT2G30770": {
+                "diff": 2.6899987267858703,
+                "orig_id": "AT2G30770"
+            }
+        },
+        "info": {
+            "definition": "indoleacetaldoxime dehydratase [EC:4.99.1.6]",
+            "formula": null,
+            "name": "CYP71A13",
+            "pathway": "00380, 01100",
+            "type": "enzyme"
+        }
+    }
+}

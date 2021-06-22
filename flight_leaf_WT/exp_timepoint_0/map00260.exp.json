@@ -1,0 +1,17 @@
+{
+    "K06001": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT5G38530": {
+                "diff": 0.639423523557932,
+                "orig_id": "AT5G38530"
+            }
+        },
+        "info": {
+            "definition": "tryptophan synthase beta chain [EC:4.2.1.20]",
+            "formula": null,
+            "name": "trpB",
+            "pathway": "00260, 00400, 01100, 01110, 01130, 01230",
+            "type": "enzyme"
+        }
+    }
+}

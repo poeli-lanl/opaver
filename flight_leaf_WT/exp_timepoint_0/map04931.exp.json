@@ -1,0 +1,17 @@
+{
+    "K00820": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT3G24090": {
+                "diff": 1.1484408852494599,
+                "orig_id": "AT3G24090"
+            }
+        },
+        "info": {
+            "definition": "glutamine---fructose-6-phosphate transaminase (isomerizing) [EC:2.6.1.16]",
+            "formula": null,
+            "name": "glmS, GFPT",
+            "pathway": "00250, 00520, 01100, 01130, 04931",
+            "type": "enzyme"
+        }
+    }
+}

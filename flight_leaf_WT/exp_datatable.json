@@ -1,0 +1,517 @@
+{
+    "data": [
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT2G40940",
+            "id": "K14509",
+            "difference": 0.7863998633160458,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "ETR, ERS",
+            "map": "04016, 04075"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G04310",
+            "id": "K14509",
+            "difference": 1.455922203454,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "ETR, ERS",
+            "map": "04016, 04075"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT3G23150",
+            "id": "K14509",
+            "difference": 1.0545334249688,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "ETR, ERS",
+            "map": "04016, 04075"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G16460",
+            "id": "K01011",
+            "difference": -0.525396694520495,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "TST, MPST, sseA",
+            "map": "00270, 00920, 01100, 01120, 04122"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G60890",
+            "id": "K00889",
+            "difference": 1.03893173364607,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "PIP5K",
+            "map": "00562, 01100, 04011, 04070, 04072, 04139, 04144, 04666, 04810, 05135, 05231"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G16230",
+            "id": "K03921",
+            "difference": 1.36901308904041,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "FAB2, SSI2, desA1",
+            "map": "00061, 01040, 01100, 01212"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT2G23380",
+            "id": "K11430",
+            "difference": 0.9264837504761909,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "EZH2",
+            "map": "00310, 05206"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G13490",
+            "id": "K05863",
+            "difference": 1.33866587755434,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "SLC25A4S, ANT",
+            "map": "04020, 04022, 04217, 04218, 05012, 05016, 05164, 05166"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT3G01440",
+            "id": "K08901",
+            "difference": -1.42883411226109,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "psbQ",
+            "map": "00195"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT4G26530",
+            "id": "K01623",
+            "difference": -1.67888592043026,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "ALDO",
+            "map": "00010, 00030, 00051, 00680, 00710, 01100, 01110, 01120, 01130, 01200, 01230, 04066"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G45300",
+            "id": "K01177",
+            "difference": -0.5488873919934331,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "E3.2.1.2",
+            "map": "00500, 01100"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G15490",
+            "id": "K00012",
+            "difference": 0.7510701576608041,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "UGDH, ugd",
+            "map": "00040, 00053, 00520, 01100"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT4G39400",
+            "id": "K13415",
+            "difference": -0.802396449294932,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "BRI1",
+            "map": "04075"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G17170",
+            "id": "K00799",
+            "difference": 1.62093854242371,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "GST, gst",
+            "map": "00480, 00980, 00982, 00983, 01100, 01524, 05200, 05204, 05225, 05418"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G78380",
+            "id": "K00799",
+            "difference": 0.871732779421203,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "GST, gst",
+            "map": "00480, 00980, 00982, 00983, 01100, 01524, 05200, 05204, 05225, 05418"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G04240",
+            "id": "K14484",
+            "difference": -1.3086956524631899,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "IAA",
+            "map": "04075"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G42020",
+            "id": "K09490",
+            "difference": 1.2643776401245401,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "HSPA5, BIP",
+            "map": "03060, 04141, 04918, 05020"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G28540",
+            "id": "K09490",
+            "difference": 0.882645521842444,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "HSPA5, BIP",
+            "map": "03060, 04141, 04918, 05020"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT3G13560",
+            "id": "K19892",
+            "difference": 1.24468215850266,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "GN4",
+            "map": "00500, 01100"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G29310",
+            "id": "K10956",
+            "difference": 0.6979909514030419,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "SEC61A",
+            "map": "03060, 04141, 04145, 05110"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT2G30770",
+            "id": "K11868",
+            "difference": 2.6899987267858703,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "CYP71A13",
+            "map": "00380, 01100"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT2G20340",
+            "id": "K01593",
+            "difference": -1.0255116288782098,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "DDC, TDC",
+            "map": "00350, 00360, 00380, 00901, 00950, 00965, 01100, 01110, 04361, 04726, 04728, 05030, 05031, 05034"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G26230",
+            "id": "K04077",
+            "difference": -0.9505083013031529,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "groEL, HSPD1",
+            "map": "03018, 04212, 04940, 05134, 05152"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G17980",
+            "id": "K14376",
+            "difference": -1.06219627602612,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "PAP",
+            "map": "03015"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G13560",
+            "id": "K00993",
+            "difference": -0.609883974043032,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "EPT1",
+            "map": "00440, 00564, 00565, 01100, 01110"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G78570",
+            "id": "K12450",
+            "difference": 0.5933073938145219,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "RHM",
+            "map": "00520, 01100"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G57940",
+            "id": "K05391",
+            "difference": -0.522748140910717,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "CNGC",
+            "map": "04626"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT3G24090",
+            "id": "K00820",
+            "difference": 1.1484408852494599,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "glmS, GFPT",
+            "map": "00250, 00520, 01100, 01130, 04931"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT4G17050",
+            "id": "K14977",
+            "difference": -0.44749783144947997,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "ylbA, UGHY",
+            "map": "00230, 01100, 01120"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT2G23790",
+            "id": "K20858",
+            "difference": 1.0226612065115501,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "MCU",
+            "map": "04020, 04218, 04621"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT3G62600",
+            "id": "K09517",
+            "difference": 0.93641485857982,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "DNAJB11",
+            "map": "04141"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G51830",
+            "id": "K00847",
+            "difference": 0.7996387853039492,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "E2.7.1.4, scrK",
+            "map": "00051, 00500, 00520, 01100"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT2G42590",
+            "id": "K06630",
+            "difference": -0.399150347639611,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "YWHAE",
+            "map": "04011, 04110, 04114, 04151, 04390, 04391, 04722, 05160, 05203"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT3G13610",
+            "id": "K06892",
+            "difference": 2.8936514173324706,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "E1.14.11.61",
+            "map": "00940, 01110"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G03730",
+            "id": "K14510",
+            "difference": 0.598545390070905,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "CTR1",
+            "map": "04016, 04075"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G17380",
+            "id": "K12261",
+            "difference": 0.6959077229616989,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "HACL1",
+            "map": "04146"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT4G22910",
+            "id": "K03364",
+            "difference": 0.9556507844067241,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "CDH1",
+            "map": "04110, 04111, 04120, 04914"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G77510",
+            "id": "K09580",
+            "difference": 1.13229755515676,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "PDIA1, P4HB",
+            "map": "04141"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT4G24920",
+            "id": "K07342",
+            "difference": 0.796498840017585,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "SEC61G, SSS1, secE",
+            "map": "03060, 04141, 04145, 05110"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G04980",
+            "id": "K09584",
+            "difference": 1.2429442017540602,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "PDIA6, TXNDC7",
+            "map": "04141"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT3G51980",
+            "id": "K09562",
+            "difference": 0.6171524028595229,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "HSPBP1, FES1",
+            "map": "04141"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G03160",
+            "id": "K09523",
+            "difference": 0.89437901823195,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "DNAJC3",
+            "map": "04141, 05164"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT3G55630",
+            "id": "K01930",
+            "difference": -0.9485675385547249,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "FPGS",
+            "map": "00790, 01100, 01523"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G48320",
+            "id": "K19222",
+            "difference": 0.8556615716145842,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "menI, DHNAT",
+            "map": "00130, 01100, 01110"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT2G43570",
+            "id": "K01183",
+            "difference": 1.78122952311698,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "E3.2.1.14",
+            "map": "00520, 01100"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G38530",
+            "id": "K06001",
+            "difference": 0.639423523557932,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "trpB",
+            "map": "00260, 00400, 01100, 01110, 01130, 01230"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G54130",
+            "id": "K00951",
+            "difference": 0.7144743053684641,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "relA",
+            "map": "00230, 01100"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT3G51260",
+            "id": "K02731",
+            "difference": 0.42097443896452,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "PSMA7",
+            "map": "03050"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT2G25940",
+            "id": "K01369",
+            "difference": 2.21028347956381,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "LGMN",
+            "map": "04142, 04612"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT4G16660",
+            "id": "K09486",
+            "difference": 0.6940525361791949,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "HYOU1",
+            "map": "04141"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT2G35160",
+            "id": "K11420",
+            "difference": 1.08479984463006,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "EHMT",
+            "map": "00310, 04211"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT3G09810",
+            "id": "K00030",
+            "difference": 0.487196840436367,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "IDH3",
+            "map": "00020, 01100, 01110, 01120, 01130, 01200, 01210, 01230"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G11520",
+            "id": "K14454",
+            "difference": 0.7516521750651841,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "GOT1",
+            "map": "00220, 00250, 00270, 00330, 00350, 00360, 00400, 00710, 00950, 00960, 01100, 01110, 01120, 01130, 01200, 01210, 01230"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT5G27730",
+            "id": "K10532",
+            "difference": -0.403255402190181,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "HGSNAT",
+            "map": "00531, 01100, 04142"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT2G16700",
+            "id": "K05765",
+            "difference": 0.757719430324232,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "CFL",
+            "map": "04360, 04666, 04810, 05133, 05170"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT4G37000",
+            "id": "K13545",
+            "difference": -0.389948101525414,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "RCCR, ACD2",
+            "map": "00860, 01110"
+        },
+        {
+            "time": "Significant_transcripts_Flight_Leaf_WT",
+            "gene": "AT1G60260",
+            "id": "K01188",
+            "difference": -0.714167108121995,
+            "type": "Significant_transcripts_Flight_Leaf_WT",
+            "name": "E3.2.1.21",
+            "map": "00460, 00500, 00940, 01100, 01110"
+        }
+    ]
+}

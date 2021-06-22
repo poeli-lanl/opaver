@@ -1,0 +1,32 @@
+{
+    "K00847": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT5G51830": {
+                "diff": 0.7996387853039492,
+                "orig_id": "AT5G51830"
+            }
+        },
+        "info": {
+            "definition": "fructokinase [EC:2.7.1.4]",
+            "formula": null,
+            "name": "E2.7.1.4, scrK",
+            "pathway": "00051, 00500, 00520, 01100",
+            "type": "enzyme"
+        }
+    },
+    "K01623": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT4G26530": {
+                "diff": -1.67888592043026,
+                "orig_id": "AT4G26530"
+            }
+        },
+        "info": {
+            "definition": "fructose-bisphosphate aldolase, class I [EC:4.1.2.13]",
+            "formula": null,
+            "name": "ALDO",
+            "pathway": "00010, 00030, 00051, 00680, 00710, 01100, 01110, 01120, 01130, 01200, 01230, 04066",
+            "type": "enzyme"
+        }
+    }
+}

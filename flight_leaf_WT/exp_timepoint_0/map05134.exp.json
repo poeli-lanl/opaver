@@ -1,0 +1,17 @@
+{
+    "K04077": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT1G26230": {
+                "diff": -0.9505083013031529,
+                "orig_id": "AT1G26230"
+            }
+        },
+        "info": {
+            "definition": "chaperonin GroEL",
+            "formula": null,
+            "name": "groEL, HSPD1",
+            "pathway": "03018, 04212, 04940, 05134, 05152",
+            "type": "enzyme"
+        }
+    }
+}

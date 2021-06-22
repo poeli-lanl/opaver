@@ -1,0 +1,17 @@
+{
+    "K20858": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT2G23790": {
+                "diff": 1.0226612065115501,
+                "orig_id": "AT2G23790"
+            }
+        },
+        "info": {
+            "definition": "calcium uniporter protein, mitochondrial",
+            "formula": null,
+            "name": "MCU",
+            "pathway": "04020, 04218, 04621",
+            "type": "enzyme"
+        }
+    }
+}

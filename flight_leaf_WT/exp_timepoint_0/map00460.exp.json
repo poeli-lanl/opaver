@@ -1,0 +1,17 @@
+{
+    "K01188": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT1G60260": {
+                "diff": -0.714167108121995,
+                "orig_id": "AT1G60260"
+            }
+        },
+        "info": {
+            "definition": "beta-glucosidase [EC:3.2.1.21]",
+            "formula": null,
+            "name": "E3.2.1.21",
+            "pathway": "00460, 00500, 00940, 01100, 01110",
+            "type": "enzyme"
+        }
+    }
+}

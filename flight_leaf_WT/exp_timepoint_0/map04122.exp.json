@@ -1,0 +1,17 @@
+{
+    "K01011": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT1G16460": {
+                "diff": -0.525396694520495,
+                "orig_id": "AT1G16460"
+            }
+        },
+        "info": {
+            "definition": "thiosulfate/3-mercaptopyruvate sulfurtransferase [EC:2.8.1.1 2.8.1.2]",
+            "formula": null,
+            "name": "TST, MPST, sseA",
+            "pathway": "00270, 00920, 01100, 01120, 04122",
+            "type": "enzyme"
+        }
+    }
+}

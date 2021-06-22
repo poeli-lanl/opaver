@@ -1,0 +1,70 @@
+{
+    "K13415": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT4G39400": {
+                "diff": -0.802396449294932,
+                "orig_id": "AT4G39400"
+            }
+        },
+        "info": {
+            "definition": "protein brassinosteroid insensitive 1 [EC:2.7.10.1 2.7.11.1]",
+            "formula": null,
+            "name": "BRI1",
+            "pathway": "04075",
+            "type": "enzyme"
+        }
+    },
+    "K14484": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT1G04240": {
+                "diff": -1.3086956524631899,
+                "orig_id": "AT1G04240"
+            }
+        },
+        "info": {
+            "definition": "auxin-responsive protein IAA",
+            "formula": null,
+            "name": "IAA",
+            "pathway": "04075",
+            "type": "enzyme"
+        }
+    },
+    "K14509": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT1G04310": {
+                "diff": 1.455922203454,
+                "orig_id": "AT1G04310"
+            },
+            "AT2G40940": {
+                "diff": 0.7863998633160458,
+                "orig_id": "AT2G40940"
+            },
+            "AT3G23150": {
+                "diff": 1.0545334249688,
+                "orig_id": "AT3G23150"
+            }
+        },
+        "info": {
+            "definition": "ethylene receptor [EC:2.7.13.-]",
+            "formula": null,
+            "name": "ETR, ERS",
+            "pathway": "04016, 04075",
+            "type": "enzyme"
+        }
+    },
+    "K14510": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT5G03730": {
+                "diff": 0.598545390070905,
+                "orig_id": "AT5G03730"
+            }
+        },
+        "info": {
+            "definition": "serine/threonine-protein kinase CTR1 [EC:2.7.11.1]",
+            "formula": null,
+            "name": "CTR1",
+            "pathway": "04016, 04075",
+            "type": "enzyme"
+        }
+    }
+}

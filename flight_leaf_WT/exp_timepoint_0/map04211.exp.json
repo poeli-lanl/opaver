@@ -1,0 +1,17 @@
+{
+    "K11420": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT2G35160": {
+                "diff": 1.08479984463006,
+                "orig_id": "AT2G35160"
+            }
+        },
+        "info": {
+            "definition": "euchromatic histone-lysine N-methyltransferase [EC:2.1.1.43]",
+            "formula": null,
+            "name": "EHMT",
+            "pathway": "00310, 04211",
+            "type": "enzyme"
+        }
+    }
+}

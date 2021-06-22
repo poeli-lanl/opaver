@@ -1,0 +1,21 @@
+{
+    "K00799": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT1G17170": {
+                "diff": 1.62093854242371,
+                "orig_id": "AT1G17170"
+            },
+            "AT1G78380": {
+                "diff": 0.871732779421203,
+                "orig_id": "AT1G78380"
+            }
+        },
+        "info": {
+            "definition": "glutathione S-transferase [EC:2.5.1.18]",
+            "formula": null,
+            "name": "GST, gst",
+            "pathway": "00480, 00980, 00982, 00983, 01100, 01524, 05200, 05204, 05225, 05418",
+            "type": "enzyme"
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "K14376": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT1G17980": {
+                "diff": -1.06219627602612,
+                "orig_id": "AT1G17980"
+            }
+        },
+        "info": {
+            "definition": "poly(A) polymerase [EC:2.7.7.19]",
+            "formula": null,
+            "name": "PAP",
+            "pathway": "03015",
+            "type": "enzyme"
+        }
+    }
+}

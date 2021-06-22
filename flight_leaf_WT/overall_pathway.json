@@ -1,0 +1,716 @@
+[
+    {
+        "mapid": "04016",
+        "name": "MAPK signaling pathway - plant",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "04075",
+        "name": "Plant hormone signal transduction",
+        "sum_act": 4,
+        "tc_act": "4"
+    },
+    {
+        "mapid": "00270",
+        "name": "Cysteine and methionine metabolism",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "00920",
+        "name": "Sulfur metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "01100",
+        "name": "Metabolic pathways",
+        "sum_act": 24,
+        "tc_act": "24"
+    },
+    {
+        "mapid": "01120",
+        "name": "Microbial metabolism in diverse environments",
+        "sum_act": 5,
+        "tc_act": "5"
+    },
+    {
+        "mapid": "04122",
+        "name": "Sulfur relay system",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00562",
+        "name": "Inositol phosphate metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04011",
+        "name": "MAPK signaling pathway - yeast",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "04070",
+        "name": "Phosphatidylinositol signaling system",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04072",
+        "name": "Phospholipase D signaling pathway",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04139",
+        "name": "Mitophagy - yeast",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04144",
+        "name": "Endocytosis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04666",
+        "name": "Fc gamma R-mediated phagocytosis",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "04810",
+        "name": "Regulation of actin cytoskeleton",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "05135",
+        "name": "Yersinia infection",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05231",
+        "name": "Choline metabolism in cancer",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00061",
+        "name": "Fatty acid biosynthesis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "01040",
+        "name": "Biosynthesis of unsaturated fatty acids",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "01212",
+        "name": "Fatty acid metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00310",
+        "name": "Lysine degradation",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "05206",
+        "name": "MicroRNAs in cancer",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04020",
+        "name": "Calcium signaling pathway",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "04022",
+        "name": "cGMP-PKG signaling pathway",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04217",
+        "name": "Necroptosis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04218",
+        "name": "Cellular senescence",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "05012",
+        "name": "Parkinson disease",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05016",
+        "name": "Huntington disease",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05164",
+        "name": "Influenza A",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "05166",
+        "name": "Human T-cell leukemia virus 1 infection",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00195",
+        "name": "Photosynthesis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00010",
+        "name": "Glycolysis / Gluconeogenesis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00030",
+        "name": "Pentose phosphate pathway",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00051",
+        "name": "Fructose and mannose metabolism",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "00680",
+        "name": "Methane metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00710",
+        "name": "Carbon fixation in photosynthetic organisms",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "01110",
+        "name": "Biosynthesis of secondary metabolites",
+        "sum_act": 10,
+        "tc_act": "10"
+    },
+    {
+        "mapid": "01130",
+        "name": "Biosynthesis of antibiotics",
+        "sum_act": 5,
+        "tc_act": "5"
+    },
+    {
+        "mapid": "01200",
+        "name": "Carbon metabolism",
+        "sum_act": 3,
+        "tc_act": "3"
+    },
+    {
+        "mapid": "01230",
+        "name": "Biosynthesis of amino acids",
+        "sum_act": 4,
+        "tc_act": "4"
+    },
+    {
+        "mapid": "04066",
+        "name": "HIF-1 signaling pathway",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00500",
+        "name": "Starch and sucrose metabolism",
+        "sum_act": 4,
+        "tc_act": "4"
+    },
+    {
+        "mapid": "00040",
+        "name": "Pentose and glucuronate interconversions",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00053",
+        "name": "Ascorbate and aldarate metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00520",
+        "name": "Amino sugar and nucleotide sugar metabolism",
+        "sum_act": 5,
+        "tc_act": "5"
+    },
+    {
+        "mapid": "00480",
+        "name": "Glutathione metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00980",
+        "name": "Metabolism of xenobiotics by cytochrome P450",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00982",
+        "name": "Drug metabolism - cytochrome P450",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00983",
+        "name": "Drug metabolism - other enzymes",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "01524",
+        "name": "Platinum drug resistance",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05200",
+        "name": "Pathways in cancer",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05204",
+        "name": "Chemical carcinogenesis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05225",
+        "name": "Hepatocellular carcinoma",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05418",
+        "name": "Fluid shear stress and atherosclerosis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "03060",
+        "name": "Protein export",
+        "sum_act": 3,
+        "tc_act": "3"
+    },
+    {
+        "mapid": "04141",
+        "name": "Protein processing in endoplasmic reticulum",
+        "sum_act": 9,
+        "tc_act": "9"
+    },
+    {
+        "mapid": "04918",
+        "name": "Thyroid hormone synthesis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05020",
+        "name": "Prion diseases",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04145",
+        "name": "Phagosome",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "05110",
+        "name": "Vibrio cholerae infection",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "00380",
+        "name": "Tryptophan metabolism",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "00350",
+        "name": "Tyrosine metabolism",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "00360",
+        "name": "Phenylalanine metabolism",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "00901",
+        "name": "Indole alkaloid biosynthesis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00950",
+        "name": "Isoquinoline alkaloid biosynthesis",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "00965",
+        "name": "Betalain biosynthesis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04361",
+        "name": "Axon regeneration",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04726",
+        "name": "Serotonergic synapse",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04728",
+        "name": "Dopaminergic synapse",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05030",
+        "name": "Cocaine addiction",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05031",
+        "name": "Amphetamine addiction",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05034",
+        "name": "Alcoholism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "03018",
+        "name": "RNA degradation",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04212",
+        "name": "Longevity regulating pathway - worm",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04940",
+        "name": "Type I diabetes mellitus",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05134",
+        "name": "Legionellosis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05152",
+        "name": "Tuberculosis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "03015",
+        "name": "mRNA surveillance pathway",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00440",
+        "name": "Phosphonate and phosphinate metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00564",
+        "name": "Glycerophospholipid metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00565",
+        "name": "Ether lipid metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04626",
+        "name": "Plant-pathogen interaction",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00250",
+        "name": "Alanine, aspartate and glutamate metabolism",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "04931",
+        "name": "Insulin resistance",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00230",
+        "name": "Purine metabolism",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "04621",
+        "name": "NOD-like receptor signaling pathway",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04110",
+        "name": "Cell cycle",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "04114",
+        "name": "Oocyte meiosis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04151",
+        "name": "PI3K-Akt signaling pathway",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04390",
+        "name": "Hippo signaling pathway",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04391",
+        "name": "Hippo signaling pathway - fly",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04722",
+        "name": "Neurotrophin signaling pathway",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05160",
+        "name": "Hepatitis C",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05203",
+        "name": "Viral carcinogenesis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00940",
+        "name": "Phenylpropanoid biosynthesis",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "04146",
+        "name": "Peroxisome",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04111",
+        "name": "Cell cycle - yeast",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04120",
+        "name": "Ubiquitin mediated proteolysis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04914",
+        "name": "Progesterone-mediated oocyte maturation",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00790",
+        "name": "Folate biosynthesis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "01523",
+        "name": "Antifolate resistance",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00130",
+        "name": "Ubiquinone and other terpenoid-quinone biosynthesis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00260",
+        "name": "Glycine, serine and threonine metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00400",
+        "name": "Phenylalanine, tyrosine and tryptophan biosynthesis",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "03050",
+        "name": "Proteasome",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04142",
+        "name": "Lysosome",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "04612",
+        "name": "Antigen processing and presentation",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04211",
+        "name": "Longevity regulating pathway",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00020",
+        "name": "Citrate cycle (TCA cycle)",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "01210",
+        "name": "2-Oxocarboxylic acid metabolism",
+        "sum_act": 2,
+        "tc_act": "2"
+    },
+    {
+        "mapid": "00220",
+        "name": "Arginine biosynthesis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00330",
+        "name": "Arginine and proline metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00960",
+        "name": "Tropane, piperidine and pyridine alkaloid biosynthesis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00531",
+        "name": "Glycosaminoglycan degradation",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "04360",
+        "name": "Axon guidance",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05133",
+        "name": "Pertussis",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "05170",
+        "name": "Human immunodeficiency virus 1 infection",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00860",
+        "name": "Porphyrin and chlorophyll metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    },
+    {
+        "mapid": "00460",
+        "name": "Cyanoamino acid metabolism",
+        "sum_act": 1,
+        "tc_act": "1"
+    }
+]

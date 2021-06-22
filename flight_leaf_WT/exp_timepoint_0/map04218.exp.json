@@ -1,0 +1,32 @@
+{
+    "K05863": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT5G13490": {
+                "diff": 1.33866587755434,
+                "orig_id": "AT5G13490"
+            }
+        },
+        "info": {
+            "definition": "solute carrier family 25 (mitochondrial adenine nucleotide translocator), member 4/5/6/31",
+            "formula": null,
+            "name": "SLC25A4S, ANT",
+            "pathway": "04020, 04022, 04217, 04218, 05012, 05016, 05164, 05166",
+            "type": "enzyme"
+        }
+    },
+    "K20858": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT2G23790": {
+                "diff": 1.0226612065115501,
+                "orig_id": "AT2G23790"
+            }
+        },
+        "info": {
+            "definition": "calcium uniporter protein, mitochondrial",
+            "formula": null,
+            "name": "MCU",
+            "pathway": "04020, 04218, 04621",
+            "type": "enzyme"
+        }
+    }
+}

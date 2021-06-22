@@ -1,0 +1,32 @@
+{
+    "K03364": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT4G22910": {
+                "diff": 0.9556507844067241,
+                "orig_id": "AT4G22910"
+            }
+        },
+        "info": {
+            "definition": "cell division cycle 20-like protein 1, cofactor of APC complex",
+            "formula": null,
+            "name": "CDH1",
+            "pathway": "04110, 04111, 04120, 04914",
+            "type": "enzyme"
+        }
+    },
+    "K06630": {
+        "Significant_transcripts_Flight_Leaf_WT": {
+            "AT2G42590": {
+                "diff": -0.399150347639611,
+                "orig_id": "AT2G42590"
+            }
+        },
+        "info": {
+            "definition": "14-3-3 protein epsilon",
+            "formula": null,
+            "name": "YWHAE",
+            "pathway": "04011, 04110, 04114, 04151, 04390, 04391, 04722, 05160, 05203",
+            "type": "enzyme"
+        }
+    }
+}
