@@ -625,7 +625,7 @@ if __name__ == '__main__':
             
                 cnt += 1
 
-        logger.info(f"Total {len(exp_dfs)} input timepoint found.")
+        logger.info(f"Total {len(timepoints)} input timepoint found.")
 
         # settgins of timepoint for OPaver webpage
         settings = {}

@@ -131,7 +131,10 @@ class KeggInfoRecord(DbAccess):
         # parse record to df
         df = pd.read_fwf(file, widths=[12, 500], comment="///")
         # get record type
-        *k, ent_id, ent_type = df.columns[1].split()
+        if 'Global' or 'Drug' in df.columns[1]:
+            ent_id, *k, ent_type = df.columns[1].split()
+        else:
+            *k, ent_id, ent_type = df.columns[1].split()
 
         df.columns = ['HEADER', 'TEXT']
         df['HEADER'] = df['HEADER'].fillna(method='ffill')
@@ -244,6 +247,24 @@ class KeggInfoRecord(DbAccess):
             sql = f'INSERT OR IGNORE INTO "{tablename}" VALUES (?, ?, ?)'
             self.c.executemany(sql, table_value_dict[tablename])
 
+        # add entries to 'ko_info' table
+        for ind,row in self.df.iterrows():
+            try:
+                pathways = ', '.join([x for x in row['PATHWAY']])
+            except TypeError:
+                pathways = ''
+            try:
+                definition = row['DEFINITION'][0]
+            except TypeError:
+                definition = None
+            try:
+                name = row['NAME'][0]
+            except TypeError:
+                name = None
+            params = [row['ENTRY_ID'],name,definition,pathways]
+            sql = f'INSERT OR IGNORE INTO "ko_info" VALUES (?, ?, ?, ?)'
+            self.c.execute(sql, params)
+
     def insert_ec_genes(self):
         idx = self.df['GENES'].notnull()
         # prepare table
@@ -256,6 +277,24 @@ class KeggInfoRecord(DbAccess):
             sql = f'INSERT OR IGNORE INTO "{tablename}" VALUES (?, ?, ?)'
             self.c.executemany(sql, table_value_dict[tablename])
 
+        # add entries to 'ec_info' table
+        for _,row in self.df.iterrows():
+            try:
+                pathways = ', '.join([x for x in row['PATHWAY']])
+            except TypeError:
+                pathways = ''
+            try:
+                cmp_class = row['CLASS'][-1]
+            except TypeError:
+                cmp_class = None
+            try:
+                comment = row['COMMENT'][0]
+            except TypeError:
+                comment = None
+            params = [row['ENTRY_ID'],row['NAME'][-1],cmp_class,comment,pathways]
+            sql = f'INSERT OR IGNORE INTO "ec_info" VALUES (?, ?, ?, ?, ?)'
+            self.c.execute(sql, params)
+
     def insert_cpd_dblinks(self):
         idx = self.df['DBLINKS'].notnull()
         # prepare table
@@ -267,6 +306,27 @@ class KeggInfoRecord(DbAccess):
         for tablename in table_value_dict:
             sql = f'INSERT OR IGNORE INTO "{tablename}" VALUES (?, ?, ?)'
             self.c.executemany(sql, table_value_dict[tablename])
+
+        # add entries to 'c_info' table
+        for _,row in self.df.iterrows():
+            try:
+                pathways = ', '.join([x for x in row['PATHWAY']])
+            except TypeError:
+                pathways = ''
+            try:
+                formula = row['FORMULA'][0]
+            except TypeError:
+                formula = None
+            params = [row['ENTRY_ID'],row['NAME'][-1],formula,pathways]
+            sql = 'INSERT OR IGNORE INTO "c_info" VALUES (?, ?, ?, ?)'
+            self.c.execute(sql, params)
+
+    def insert_pathways(self):
+        for _,row in self.df.iterrows():
+            id = row['ENTRY_ID'][3:]
+            params = [id,row['NAME'][-1]]
+            sql = 'INSERT OR IGNORE INTO "kegg_pathway" VALUES (?, ?)'
+            self.c.execute(sql,params)
 
     def __del__(self):
         self.close_db()
@@ -286,11 +346,10 @@ if __name__ == "__main__":
     handler.setFormatter(formatter)
     logger.addHandler(handler)
 
-    kegg_db_path = 'test/kegg_info.db'
-
+    kegg_db_path = 'kegg_info.db'
 
     # CPD
-    dir_path = "kegg_raw/kegg_info_cpd"
+    dir_path = "kegg_info/kegg_info_cpd"
     outfile = "KEGG_cpd_info.json.gz"
 
     cpd_record = KeggInfoRecord(kegg_db_path)
@@ -307,9 +366,8 @@ if __name__ == "__main__":
 
     del cpd_record
 
-
     # EC
-    dir_path = "kegg_raw/kegg_info_ec"
+    dir_path = "kegg_info/kegg_info_ec"
     outfile = "KEGG_ec_info.json.gz"
 
     ec_record = KeggInfoRecord(kegg_db_path)
@@ -327,7 +385,7 @@ if __name__ == "__main__":
     del ec_record
 
     # KO
-    dir_path = "kegg_raw/kegg_info_ko"
+    dir_path = "kegg_info/kegg_info_ko"
     outfile = "KEGG_ko_info.json.gz"
 
     ko_record = KeggInfoRecord(kegg_db_path)
@@ -343,5 +401,21 @@ if __name__ == "__main__":
     ko_record.insert_ko_genes()
 
     del ko_record
+
+    # Pathway
+    dir_path = "kegg_info/kegg_info_pathway"
+    outfile = "KEGG_pathway_info.json.gz"
+
+    ko_record = KeggInfoRecord(kegg_db_path)
+
+    for filename in os.listdir(dir_path):
+        if filename.endswith(".txt"):
+            ko_record.add_record(f"{dir_path}/{filename}")
+
+    logger.info(f"Writting {outfile}")
+    ko_record.to_json(outfile, compression='gzip')
+
+    logger.info(f"Storing db:kegg_pathway")
+    ko_record.insert_pathways()
 
     logger.info(f"Done.")
