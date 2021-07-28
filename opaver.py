@@ -10,22 +10,31 @@ import re
 import json
 import logging
 import warnings
-from collections import OrderedDict
+from collections import OrderedDict, defaultdict
+from itertools import zip_longest
 
 __version__ = "0.6.0"
-
 
 def parse_params(__version__):
     p = ap.ArgumentParser(
         prog=sys.argv[0], description=f"Omics Pathway Viewer (OPaver) v{__version__}")
 
-    eg = p.add_mutually_exclusive_group(required=True)
+    # argument for transcriptomic data
+    p.add_argument(
+        '-trans', '--transcriptomic', metavar='FILE', nargs='*', type=str, default=[],
+        help="""Transcriptional differential expression data table in plain text format.""")
 
-    eg.add_argument(
-        '-e', '--expression', metavar='FILE', nargs='*', type=str, default=None,
-        help="""Expression data in plain text or excel format (.xls and .xlsx).""")
+    # argument for proteomic data
+    p.add_argument(
+        '-prot', '--proteomic', metavar='FILE', nargs='*', type=str, default=[],
+        help="""Protein differential abundance data table in plain text format.""")
 
-    eg.add_argument(
+    # argument for metabolomic data
+    p.add_argument(
+        '-metab', '--metabolomic', metavar='FILE', nargs='*', type=str, default=[],
+        help="""Metabolomic differential abundance data table in plain text format.""")
+
+    p.add_argument(
         '-s', '--show', metavar='OUTDIR', nargs='?', type=str,
         help="""Open OPaver GUI for a OPaver pre-computed dataset.""")
 
@@ -159,7 +168,7 @@ class KeggEntry:
                 del self
                 return None
 
-            if self.pathway == "":
+            if self.pathway == "" or self.pathway == None:
                 logger.warning(f"No pathway maps found for the entry {self.id}.")
                 del self
             else:
@@ -507,6 +516,32 @@ def auto_id_conversion(id, org, cdb, c):
             return np.nan
 
 
+def get_omic_data(in_file,timepoint_name,org,cdb,c,omic_type = ''):
+    # import the file to pandas df
+    df = pd.read_csv(in_file,sep=None,engine='python',index_col=0).reset_index()
+    # identify the column containing fold change values and remove all others (except IDs)
+    col_name = None
+    for col in df.columns[1:]:
+        if ('FC' or 'Fold' or 'Change') in col:
+            col_name = col
+            continue
+        else:
+            df.drop(col, axis=1, inplace=True)
+    # remove any rows with missing entries
+    df.dropna(inplace=True)
+    # for the transcriptomic expression data provided by Erik (might need to change)
+    df.iloc[:,0] = [id.split('.')[0] for id in df.iloc[:,0]]
+    # modify column names for easy reference and integration with rest of program
+    df.rename({col_name:f'{timepoint_name}_{omic_type}'}, axis=1, inplace=True)
+    df.rename({df.columns[0]:'ENTRY_ORIG_ID'}, axis=1, inplace=True)
+    # convert IDs to those compatible with KEGG
+    df['ID'] = df.iloc[:,0].apply(lambda id: auto_id_conversion(id,org,cdb,c))
+    # order columns
+    df = df[['ID',f"{timepoint_name}_{omic_type}",'ENTRY_ORIG_ID']]
+
+    return df
+
+
 if __name__ == '__main__':
     warnings.simplefilter(action='ignore', category=FutureWarning)
     argvs = parse_params(__version__)
@@ -530,7 +565,7 @@ if __name__ == '__main__':
 
     # If expression files are specified, starting to process input files.
     # Otherwise, starting http server and load specified output directory to OPaver.
-    if argvs.expression == None and argvs.show:
+    if not argvs.transcriptomic and not argvs.proteomic and not argvs.metabolomic and argvs.show:
         start_http_server(argvs.show, argvs.port)
     else:
         # KEGG info db
@@ -542,27 +577,52 @@ if __name__ == '__main__':
             os.makedirs(argvs.outdir)
 
         # load expression data of timepoint
-        exp_dfs = OrderedDict()
+        omics_dict = defaultdict(None)
+        timepoints = defaultdict(list)
 
-        if argvs.expression[0].endswith('xls') or argvs.expression[0].endswith('xlsx'):
+        # load the omics datasets
+        if argvs.transcriptomic[0].endswith('xls') or argvs.transcriptomic[0].endswith('xlsx'):
             logger.info(f"Excel file input detected.")
-            exp_dfs = pd.read_excel(argvs.expression[0], sheet_name=None)
+            # added 'engine='openpyxl'' due to xlrd no longer supporting .xlsx filetype
+            exp_dfs = pd.read_excel(argvs.transcriptomic[0], sheet_name=None, engine='openpyxl')
         else:
             logger.info(f"Plain text input detected.")
             cnt = 0
-            for exp_file in argvs.expression:
-                logger.info(f"Processing input file {exp_file}...")
-                timepoint_name = ""
-                if len(argvs.expression) == len(argvs.timepoint):
+            # iterate over each set of omics data corresponding to a given timepoint
+            for trans,prot,metab in zip_longest(argvs.transcriptomic,argvs.proteomic,argvs.metabolomic):
+                # get timepoint names defined at command line; else use defaults
+                if argvs.timepoint:
                     timepoint_name = argvs.timepoint[cnt]
                 else:
-                    basename = os.path.basename(exp_file)
-                    basename = os.path.splitext(basename)[0]
-                    timepoint_name = basename
-                # real types start from the third columns
+                    logger.info(f"No timepoint names specified. Time0, Time1, etc. will be used as default.")
+                    timepoint_name = f"Time{cnt}"
                 logger.info(f"timepoint name: {timepoint_name}...")
-                exp_dfs[timepoint_name] = pd.read_csv(
-                    exp_file, sep=None, engine='python')
+                # check for the different omic data types
+                if trans:
+                    logger.info("Transcriptomic data detected. Checking IDs...")
+                    # store timepoint specific omic type for later reference
+                    timepoints[timepoint_name].append(f"{timepoint_name}_trans")
+                    # reformat input to meet the requirements for the rest of the program
+                    t_mod = get_omic_data(trans,timepoint_name,org,cdb,c,omic_type = 'trans')
+                    # store omic data type for later reference
+                    omics_dict[f'{timepoint_name}_trans'] = t_mod.to_dict()
+                if prot:
+                    logger.info("Proteomic data detected. Checking IDs...")
+                    # store timepoint specific omic type for later reference
+                    timepoints[timepoint_name].append(f"{timepoint_name}_prot")
+                    # reformat input to meet the requirements for the rest of the program
+                    p_mod = get_omic_data(prot,timepoint_name,org,cdb,c,omic_type = 'prot')
+                    # store omic data type for later reference
+                    omics_dict[f'{timepoint_name}_prot'] = p_mod.to_dict()
+                if metab:
+                    logger.info("Metabolomic data detected. Checking IDs...")
+                    # store timepoint specific omic type for later reference
+                    timepoints[timepoint_name].append(f"{timepoint_name}_metab")
+                    # reformat input to meet the requirements for the rest of the program
+                    m_mod = get_omic_data(metab,timepoint_name,org,cdb,c,omic_type = 'metab')
+                    # store omic data type for later reference
+                    omics_dict[f'{timepoint_name}_metab'] = m_mod.to_dict()
+            
                 cnt += 1
 
         logger.info(f"Total {len(exp_dfs)} input timepoint found.")
@@ -577,26 +637,15 @@ if __name__ == '__main__':
         cpd_types = []
 
         # load expression data of timepoint
-        for timepoint_name in exp_dfs:
+        for timepoint_name in timepoints:
             logger.info(f"Processing timepoint {cnt}: {timepoint_name}...")
 
             # clean up classes: Expression, KeggEntry
             Expression.empty_instances()
             KeggEntry.empty_instances()
 
-            # get the dataframe of current timepoint
-            exp_df = exp_dfs[timepoint_name]
-
-            # get all entry types from the column names
-            exp_types = exp_df.columns.values.tolist()[2:]
-
-            # Handling unknown ids at the second column.
-            # The converted ids store back to the second column.
-            # The original entry id column duplicates to ENTRY_ORIG_ID column.
-            exp_df.iloc[:, 1] = exp_df.iloc[:, 1].astype(str)
-            exp_df['ENTRY_ORIG_ID'] = exp_df.iloc[:, 1]
-            exp_df.iloc[:, 1] = exp_df.iloc[:, 1].apply(
-                lambda id: auto_id_conversion(id, org, cdb, c))
+            # get all omic types for current timepoint
+            omic_types = timepoints[timepoint_name]
 
             # create directory for this timepoint
             basename = f"exp_timepoint_{cnt}"
@@ -604,30 +653,33 @@ if __name__ == '__main__':
             if not os.path.exists(timepoint_outdir):
                 os.makedirs(timepoint_outdir)
 
-            # KeggMaps for the current timepoint
-            kegg_maps = KeggMaps(map_org, c)
+            # iterate over each omics dataframe for current timepoint
+            for omic_type in omic_types:
+                omic_df = pd.DataFrame.from_dict(omics_dict[omic_type])
 
-            # real types start from the third columns
-            def _create_exp_object(x, exp_type):
-                """
-                create Expression object for each input row
-                """
-                eid_str = x.iloc[1]
+                # real types start from the third columns
+                def _create_exp_object(x, exp_type):
+                    """
+                    create Expression object for each input row
+                    """
+                    eid_str = x.iloc[0]
 
-                if eid_str and not '-' in eid_str:
-                    eids = eid_str.split(' ')
-                    for eid in eids:
-                        Expression(eid, x['ENTRY_ORIG_ID'], exp_type, float(
-                            x[exp_type]), x.iloc[0])
+                    if eid_str and not '-' in eid_str:
+                        eids = eid_str.split(' ')
+                        for eid in eids:
+                            Expression(eid, x['ENTRY_ORIG_ID'], exp_type, float(
+                                x[exp_type]), x.iloc[0])
 
-            for exp_type in exp_types:
-                idxs = (exp_df[exp_type].notnull() &
-                        exp_df.iloc[:, 1].notnull())
-                df = exp_df[idxs]
-                df.apply(_create_exp_object, args=[exp_type], axis=1)
+                idxs = (omic_df[omic_type].notnull() &
+                        omic_df.iloc[:, 0].notnull())
+                df = omic_df[idxs]
+                df.apply(_create_exp_object, args=[omic_type], axis=1)
 
             logger.info(
                 f'{len(Expression.get_instances())} gene expression data loaded.')
+
+            # KeggMaps for the current timepoint
+            kegg_maps = KeggMaps(map_org, c)
 
             kegg_entry = None
             for exp in Expression.get_instances():
@@ -697,7 +749,7 @@ if __name__ == '__main__':
                 # dict for overall pwy json
                 if not mapid in overall_pwy:
                     overall_pwy[mapid] = {}
-                    timepoint_names = exp_dfs.keys()
+                    timepoint_names = timepoints.keys()
                     # init a dict with values 0 for the number of active genes for all timepoint
                     overall_pwy[mapid]['active'] = dict.fromkeys(
                         timepoint_names, 0)
