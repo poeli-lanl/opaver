@@ -165,7 +165,8 @@ function addController(mapdiv, mapid, proj_dir, tc, color, scaleMin, scaleMax) {
 		let loadPwy = $.getJSON(pwy_url, function (data) {
 			// add pathway map down-select menu
 			data = data.sort(function (a, b) {
-				return Number(b.sum_act) - Number(a.sum_act);
+				// sort maps by significance instead of total features
+				return Number(b.sum_sig) - Number(a.sum_sig);
 			});
 
 			let selectdom = $('#pathway-selector');
@@ -180,7 +181,7 @@ function addController(mapdiv, mapid, proj_dir, tc, color, scaleMin, scaleMax) {
 					if (mapid == idx) {
 						select_flag = "selected";
 					}
-					let odom = $(`<option id="map_selec${idx}" value="${idx}" ${select_flag}>${idx} ${pwy.name} (${pwy.tc_act})</option>`);
+					let odom = $(`<option id="map_selec${idx}" value="${idx}" ${select_flag}>${idx} ${pwy.name} (${pwy.sum_sig})</option>`);
 					selectdom.append(odom);
 				}
 			});
@@ -378,10 +379,10 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 						let url = $(this).parent().attr("link");
 						let name = $(this).parent().attr("name");
 						let cid = $(this).attr("name");
-						let w = Number($(this).attr("width")) + 2
-						let h = Number($(this).attr("height")) + 2
-						let x = $(this).attr("x") - 1 - w / 2;
-						let y = $(this).attr("y") - 2 - h / 2;
+						let w = Number($(this).attr("width")) + 2		// setting for width of enzyme blocks
+						let h = Number($(this).attr("height")) + 2		// setting for height of enzyme blocks
+						let x = $(this).attr("x") - 1 - w / 2;			// setting for x coordinate of block
+						let y = $(this).attr("y") - 2 - h / 2;			// setting for y coordinate of block
 						let w_block = w / ec_types.length
 						let types = (entry_type == "compound" ? cpd_types: ec_types)
 
@@ -418,6 +419,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 
 						// type counts
 						let type_vals = {}
+						let type_sigs = {}		// added dictionary to capture significance values for badge icon implementation
 						let type_doms_list = []
 						let icon_doms_list = []
 
@@ -511,6 +513,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 								if (typeof(type_vals[type])=="undefined"){
 									// Init the dict using type as the key
 									type_vals[type] = []
+									type_sigs[type] = []		// do the same for the significance values
 
 									let ex = w_block * index;
 									let ey = 1;
@@ -569,6 +572,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 									$('<tr>').append($('<th>').html('Entry'))
 										.append( $('<th>').html('ID') )
 										.append($('<th>').html('Differential Expression'))
+										.append($('<th>').html('Significance Value'))			// added column for significance value to tooltip table
 										.appendTo(theaddom);
 
 									// check if a saved preferred value is available for this type
@@ -583,7 +587,9 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 									
 									$.each(annojson[id][type], function (input_ent, ent_info) {
 										let diff = Number(ent_info.diff)
+										let sig = ent_info.sig_value		// capture significance value in variable
 										type_vals[type].push(diff)
+										type_sigs[type].push(sig)		// add significance value to type in dictionary
 
 										let url_input_ent = `<a href="https://www.ncbi.nlm.nih.gov/gene/?term=${input_ent}" target="_new">${input_ent}</a>`;
 										let exp_val_dom;
@@ -622,6 +628,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 											.append($('<td>').html(url_input_ent))
 											.append($('<td>').html(ent_info.orig_id))
 											.append($(`<td>`).append(exp_val_dom))
+											.append($('<td>').html(sig))		// add significance value to tooltip table
 											.appendTo(tbodydom);
 
 										// counting up- or down-regulation genes
@@ -668,19 +675,46 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 						})
 
 						// Finalize GENE BADGES and appendTo sub-block
+					//	$.each(icon_doms_list, (idx, counterIcon) => {
+						//	let type = counterIcon.attr("data-type")
+						//	if (type_vals[type].length > 1){
+								// determining if there is a conflict of up- and down-regulation
+						//		if (type_vals[type].some(v => v < 0) & type_vals[type].some(v => v > 0)){
+						//			counterIcon.removeClass("badge-primary");
+						//			counterIcon.addClass("badge-warning");						
+						//		}
+						//		counterIcon.html(type_vals[type].length)
+						//		if (display_badge==false){ counterIcon.hide() }
+						//		counterIcon.appendTo(wrapper_dom)
+						//	}
+						//	else{
+						//		counterIcon.remove()
+						//	}
+					//	})
+
+						// Finalize GENE BADGES for significance values and appendTo sub-block
 						$.each(icon_doms_list, (idx, counterIcon) => {
 							let type = counterIcon.attr("data-type")
-							if (type_vals[type].length > 1){
+							// if one of the features assigned to an expression block is significant, add badge
+							if (type_sigs[type].some(v => v <= 0.05)){
+								counterIcon.html("*")
+								counterIcon.appendTo(wrapper_dom)
+							}
+							// accounts for instances where significance values are not specified
+							if (type_sigs[type].every(v => v == undefined)){
+								counterIcon.remove()
+							}
+							if (type_vals[type].length > 1) {
 								// determining if there is a conflict of up- and down-regulation
 								if (type_vals[type].some(v => v < 0) & type_vals[type].some(v => v > 0)){
 									counterIcon.removeClass("badge-primary");
-									counterIcon.addClass("badge-warning");						
+									counterIcon.addClass("badge-warning");
+									counterIcon.html("!")						
 								}
-								counterIcon.html(type_vals[type].length)
-								if (display_badge==false){ counterIcon.hide() }
-								counterIcon.appendTo(wrapper_dom)
 							}
-							else{
+							if (display_badge==false){ counterIcon.hide() }
+							// if every feature assigned to expression block is not significant, remove badge
+							if (type_sigs[type].every(v => v > 0.05)) {
 								counterIcon.remove()
 							}
 						})

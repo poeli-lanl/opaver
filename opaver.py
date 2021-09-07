@@ -96,11 +96,12 @@ class Expression:
     def empty_instances(cls):
         cls._member_list = []
 
-    def __init__(self, exp_id, exp_orig_id, exp_type, exp_val, exp_name=""):
+    def __init__(self, exp_id, exp_orig_id, exp_type, exp_val, exp_sig, exp_name=""):
         self.exp_id = exp_id
         self.exp_orig_id = exp_orig_id
         self.exp_type = exp_type
         self.exp_val = exp_val
+        self.exp_sig = exp_sig
         self.exp_name = exp_name
         self.__class__._member_list.append(self)
 
@@ -180,7 +181,6 @@ class KeggEntry:
             logger.error(f"Failed to init KeggEntry object. EID: {eid}, Exception in query: {e}.")
             del self
 
-
     def add_exp(self, exp):
         if not exp.exp_type in self.exp:
             self.exp[exp.exp_type] = []
@@ -207,6 +207,7 @@ class KeggEntry:
         self.dict['info']['pathway'] = self.pathway
 
         if self.ent_type == "enzyme":
+            # supposed to be 'class' here instead of formula; formula for compound entries?
             self.dict['info']['formula'] = self.formula
 
         # build dicts for different types
@@ -217,6 +218,7 @@ class KeggEntry:
             for exp in self.get_exp_by_type(exp_type):
                 self.dict[exp_type][exp.exp_name] = {}
                 self.dict[exp_type][exp.exp_name]["diff"] = exp.exp_val
+                self.dict[exp_type][exp.exp_name]["sig_value"] = exp.exp_sig
                 self.dict[exp_type][exp.exp_name]["orig_id"] = exp.exp_orig_id
 
         return self.dict
@@ -250,6 +252,20 @@ class PathwayMap:
             except:
                 logger.warning(f"SKIPPED: {entry.id} not found!")
                 return False
+
+    # add for storing the total number of significantly changing features in json output; used for sorting maps
+    def get_significant_count(self):
+        total_sig = 0
+        for _,ent in self.entry.items():
+            for exp_type in ent.get_types():
+                exp_sigs = [exp.exp_sig for exp in ent.get_exp_by_type(exp_type)]
+                # only consider the last entry due to it being carried throughout the rest of the program; might want to change to have all expression values represented
+                if not exp_sigs[-1]:
+                    continue
+                elif exp_sigs[-1] <= 0.05:
+                    total_sig += 1
+        
+        return total_sig
 
     def get_entry(self):
         return self.entry.values()
@@ -520,24 +536,31 @@ def get_omic_data(in_file,timepoint_name,org,cdb,c,omic_type = ''):
     # import the file to pandas df
     df = pd.read_csv(in_file,sep=None,engine='python',index_col=0).reset_index()
     # identify the column containing fold change values and remove all others (except IDs)
-    col_name = None
+    fc_col = None
+    sig_col = None
     for col in df.columns[1:]:
-        if ('FC' or 'Fold' or 'Change') in col:
-            col_name = col
+        if any(x in col for x in ['Fold', 'FC', 'Change']):
+            fc_col = col
+            continue
+        elif any(x in col for x in ['fdr', 'FDR', 'Pvalue', 'pvalue']):
+            sig_col = col
             continue
         else:
             df.drop(col, axis=1, inplace=True)
     # remove any rows with missing entries
     df.dropna(inplace=True)
-    # for the transcriptomic expression data provided by Erik (might need to change)
-    df.iloc[:,0] = [id.split('.')[0] for id in df.iloc[:,0]]
     # modify column names for easy reference and integration with rest of program
-    df.rename({col_name:f'{timepoint_name}_{omic_type}'}, axis=1, inplace=True)
+    df.rename({fc_col:f'{timepoint_name}_{omic_type}'}, axis=1, inplace=True)
     df.rename({df.columns[0]:'ENTRY_ORIG_ID'}, axis=1, inplace=True)
+    if sig_col:
+        df.rename({sig_col:'sig_value'},axis=1, inplace=True)
     # convert IDs to those compatible with KEGG
     df['ID'] = df.iloc[:,0].apply(lambda id: auto_id_conversion(id,org,cdb,c))
     # order columns
-    df = df[['ID',f"{timepoint_name}_{omic_type}",'ENTRY_ORIG_ID']]
+    if sig_col:
+        df = df[['ID', f"{timepoint_name}_{omic_type}", 'sig_value', 'ENTRY_ORIG_ID']]
+    else:
+        df = df[['ID', f"{timepoint_name}_{omic_type}", 'ENTRY_ORIG_ID']]
 
     return df
 
@@ -602,32 +625,26 @@ if __name__ == '__main__':
                     logger.info("Transcriptomic data detected. Checking IDs...")
                     # store timepoint specific omic type for later reference
                     timepoints[timepoint_name].append(f"{timepoint_name}_trans")
-                    # reformat input to meet the requirements for the rest of the program
-                    t_mod = get_omic_data(trans,timepoint_name,org,cdb,c,omic_type = 'trans')
                     # store omic data type for later reference
-                    omics_dict[f'{timepoint_name}_trans'] = t_mod.to_dict()
+                    omics_dict[f'{timepoint_name}_trans'] = get_omic_data(trans,timepoint_name,org,cdb,c,omic_type = 'trans').to_dict()
                 if prot:
                     logger.info("Proteomic data detected. Checking IDs...")
                     # store timepoint specific omic type for later reference
                     timepoints[timepoint_name].append(f"{timepoint_name}_prot")
-                    # reformat input to meet the requirements for the rest of the program
-                    p_mod = get_omic_data(prot,timepoint_name,org,cdb,c,omic_type = 'prot')
                     # store omic data type for later reference
-                    omics_dict[f'{timepoint_name}_prot'] = p_mod.to_dict()
+                    omics_dict[f'{timepoint_name}_prot'] = get_omic_data(prot,timepoint_name,org,cdb,c,omic_type = 'prot').to_dict()
                 if metab:
                     logger.info("Metabolomic data detected. Checking IDs...")
                     # store timepoint specific omic type for later reference
                     timepoints[timepoint_name].append(f"{timepoint_name}_metab")
-                    # reformat input to meet the requirements for the rest of the program
-                    m_mod = get_omic_data(metab,timepoint_name,org,cdb,c,omic_type = 'metab')
                     # store omic data type for later reference
-                    omics_dict[f'{timepoint_name}_metab'] = m_mod.to_dict()
+                    omics_dict[f'{timepoint_name}_metab'] = get_omic_data(metab,timepoint_name,org,cdb,c,omic_type = 'metab').to_dict()
             
                 cnt += 1
 
         logger.info(f"Total {len(timepoints)} input timepoint found.")
 
-        # settgins of timepoint for OPaver webpage
+        # settings of timepoint for OPaver webpage
         settings = {}
         overall_pwy = {}
         entry_datatable = {"data": []}
@@ -663,12 +680,17 @@ if __name__ == '__main__':
                     create Expression object for each input row
                     """
                     eid_str = x.iloc[0]
+                    # check if there is a significance value for this omics type
+                    try:
+                        sig_val = x['sig_value']
+                    except KeyError:
+                        sig_val = None
 
                     if eid_str and not '-' in eid_str:
                         eids = eid_str.split(' ')
                         for eid in eids:
                             Expression(eid, x['ENTRY_ORIG_ID'], exp_type, float(
-                                x[exp_type]), x.iloc[0])
+                                x[exp_type]), sig_val, x.iloc[0])
 
                 idxs = (omic_df[omic_type].notnull() &
                         omic_df.iloc[:, 0].notnull())
@@ -718,6 +740,7 @@ if __name__ == '__main__':
                             "gene": exp.exp_name,
                             "id": exp.exp_id,
                             "difference": exp.exp_val,
+                            "sig_value": exp.exp_sig,
                             "type": exp.exp_type,
                             "name": kegg_entry.name,
                             "map": kegg_entry.pathway
@@ -741,7 +764,8 @@ if __name__ == '__main__':
                 mapid = pathway_map.mapid
                 if mapid == "":
                     continue
-
+                
+                # where was this information used?
                 out_pathway_list[mapid] = {}
                 out_pathway_list[mapid]["active"] = len(out_entry)
                 out_pathway_list[mapid]["name"] = pathway_map.name
@@ -750,24 +774,25 @@ if __name__ == '__main__':
                 if not mapid in overall_pwy:
                     overall_pwy[mapid] = {}
                     timepoint_names = timepoints.keys()
-                    # init a dict with values 0 for the number of active genes for all timepoint
+                    # init dicts with values 0 for the number of active and significant genes for all timepoints
                     overall_pwy[mapid]['active'] = dict.fromkeys(
+                        timepoint_names, 0)
+                    overall_pwy[mapid]['sig'] = dict.fromkeys(
                         timepoint_names, 0)
                     overall_pwy[mapid]['name'] = pathway_map.name
 
                 overall_pwy[mapid]['active'][timepoint_name] = len(out_entry)
-
+                overall_pwy[mapid]['sig'][timepoint_name] = pathway_map.get_significant_count()
                 # save expression data of a map to JSON file
                 with open(out_path_json, 'w') as fp:
                     json.dump(out_entry, fp, indent=4, sort_keys=True)
                     fp.close()
 
-                logger.debug(f'JSON file for mapd{mapid} saved.')
-
+                logger.debug(f'JSON file for mapid{mapid} saved.')
             logger.debug(
                 f'JSON file for {kegg_maps.get_map_count()} KEGG maps saved.')
 
-            # settings of the current
+            # settings of the current timepoint
             settings[str(cnt)] = {}
             settings[str(cnt)]['name'] = basename
             settings[str(cnt)]['desc'] = timepoint_name
@@ -792,10 +817,14 @@ if __name__ == '__main__':
         for mapid, value in overall_pwy.items():
             tc_active = [value['active'][tc]
                          for tc in sorted(value['active'].keys())]
+            tc_significant = [value['sig'][tc]
+                              for tc in sorted(value['sig'].keys())]
             overall_pwy_list.append({
                 "mapid": mapid,
                 "sum_act": sum(tc_active),
                 "tc_act": '/'.join(map(str, tc_active)),
+                "sum_sig": sum(tc_significant),
+                "tc_sig": '/'.join(map(str,tc_significant)),
                 "name": value['name']
             })
         with open(out_overall_pwy_json, 'w') as fp:

@@ -102,7 +102,7 @@ class highlightBlock {
 class expColor {
 	//class for generate color based on colorscale
 
-	constructor(min_fold, max_fold, interpolator = "RdYlGn-r") {
+	constructor(min_fold, max_fold, interpolator = "RdYlGn") {
 		this.min_fold = Number(min_fold)
 		this.max_fold = Number(max_fold)
 		this.inverse = false
@@ -114,7 +114,7 @@ class expColor {
 				this.inverse = true
 			}
 		} catch (error) {
-			interpolator = "RdYlGn-r"
+			interpolator = "RdYlGn"
 			d3i = `interpolate${interpolator}`
 			this.inverse = true
 			alertError(`Color interpolator "${interpolator}" is invalid.`)
