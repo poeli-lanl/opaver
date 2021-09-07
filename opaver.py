@@ -262,7 +262,7 @@ class PathwayMap:
                 # only consider the last entry due to it being carried throughout the rest of the program; might want to change to have all expression values represented
                 if not exp_sigs[-1]:
                     continue
-                elif exp_sigs[-1] <= 0.05:
+                elif exp_sigs[-1] <= 0.01:
                     total_sig += 1
         
         return total_sig

@@ -696,7 +696,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 						$.each(icon_doms_list, (idx, counterIcon) => {
 							let type = counterIcon.attr("data-type")
 							// if one of the features assigned to an expression block is significant, add badge
-							if (type_sigs[type].some(v => v <= 0.05)){
+							if (type_sigs[type].some(v => v <= 0.01)){
 								counterIcon.html("*")
 								counterIcon.appendTo(wrapper_dom)
 							}
@@ -714,7 +714,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 							}
 							if (display_badge==false){ counterIcon.hide() }
 							// if every feature assigned to expression block is not significant, remove badge
-							if (type_sigs[type].every(v => v > 0.05)) {
+							if (type_sigs[type].every(v => v > 0.01)) {
 								counterIcon.remove()
 							}
 						})
