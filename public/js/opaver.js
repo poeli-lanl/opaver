@@ -255,6 +255,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 
 	let ec_types = settings_data[tc].ec_type
 	let cpd_types = settings_data[tc].cpd_type
+	let sig_threshold = settings_data[tc].sig
 	let tc_dir = settings_data[tc].dir
 	let expjson = `${proj_dir}/${tc_dir}/map${mapid}.exp.json`;
 	let loadKGML;
@@ -696,7 +697,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 						$.each(icon_doms_list, (idx, counterIcon) => {
 							let type = counterIcon.attr("data-type")
 							// if one of the features assigned to an expression block is significant, add badge
-							if (type_sigs[type].some(v => v <= 0.01)){
+							if (type_sigs[type].some(v => v <= sig_threshold)){
 								counterIcon.html("*")
 								counterIcon.appendTo(wrapper_dom)
 							}
@@ -704,7 +705,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 							if (type_sigs[type].every(v => v == undefined)){
 								counterIcon.remove()
 							}
-							if (type_vals[type].length > 1) {
+							if (type_sigs[type].filter(v => v <= sig_threshold).length > 1) {
 								// determining if there is a conflict of up- and down-regulation
 								if (type_vals[type].some(v => v < 0) & type_vals[type].some(v => v > 0)){
 									counterIcon.removeClass("badge-primary");
@@ -714,7 +715,7 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 							}
 							if (display_badge==false){ counterIcon.hide() }
 							// if every feature assigned to expression block is not significant, remove badge
-							if (type_sigs[type].every(v => v > 0.01)) {
+							if (type_sigs[type].every(v => v > sig_threshold)) {
 								counterIcon.remove()
 							}
 						})

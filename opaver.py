@@ -59,6 +59,10 @@ def parse_params(__version__):
         help="KEGG SQLite3 db [default: kegg_info/kegg_info.db]")
 
     p.add_argument(
+        '-sig', '--significance', type=float, nargs='?', default=None,
+        help="Threshold for determining significant features [default: None]")
+
+    p.add_argument(
         '-o', '--outdir', metavar='PATH', type=str, default='./',
         help="Output directory [default: ./opaver_output]")
 
@@ -207,7 +211,8 @@ class KeggEntry:
         self.dict['info']['pathway'] = self.pathway
 
         if self.ent_type == "enzyme":
-            # supposed to be 'class' here instead of formula; formula for compound entries?
+            self.dict['info']['class'] = self.e_class
+        elif self.ent_type == "compound":
             self.dict['info']['formula'] = self.formula
 
         # build dicts for different types
@@ -215,11 +220,26 @@ class KeggEntry:
             if not exp_type in self.dict:
                 self.dict[exp_type] = {}
 
+            # to handle more gene expression entries (with significance cutoff), select the most significant feature out of those that map to the same KO ID
+            previous_sig = float('inf')
+            previous_exp = -1
             for exp in self.get_exp_by_type(exp_type):
-                self.dict[exp_type][exp.exp_name] = {}
-                self.dict[exp_type][exp.exp_name]["diff"] = exp.exp_val
-                self.dict[exp_type][exp.exp_name]["sig_value"] = exp.exp_sig
-                self.dict[exp_type][exp.exp_name]["orig_id"] = exp.exp_orig_id
+                # compare significance values and keep the feature with the lowest value
+                if exp.exp_sig and float(exp.exp_sig) < previous_sig:
+                    self.dict[exp_type][exp.exp_name] = {}
+                    self.dict[exp_type][exp.exp_name]["diff"] = exp.exp_val
+                    self.dict[exp_type][exp.exp_name]["sig_value"] = exp.exp_sig
+                    self.dict[exp_type][exp.exp_name]["orig_id"] = exp.exp_orig_id
+                    previous_sig = float(exp.exp_sig)
+                # if significance values are not provided, compare expression values and keep the feature with the highest absolute value
+                elif not exp.exp_sig and abs(float(exp.exp_val)) > previous_exp:
+                    self.dict[exp_type][exp.exp_name] = {}
+                    self.dict[exp_type][exp.exp_name]["diff"] = exp.exp_val
+                    self.dict[exp_type][exp.exp_name]["sig_value"] = exp.exp_sig
+                    self.dict[exp_type][exp.exp_name]["orig_id"] = exp.exp_orig_id
+                    previous_exp = float(exp.exp_val)
+                else:
+                    continue
 
         return self.dict
 
@@ -254,15 +274,15 @@ class PathwayMap:
                 return False
 
     # add for storing the total number of significantly changing features in json output; used for sorting maps
-    def get_significant_count(self):
+    def get_significant_count(self, sig_threshold):
         total_sig = 0
         for _,ent in self.entry.items():
             for exp_type in ent.get_types():
                 exp_sigs = [exp.exp_sig for exp in ent.get_exp_by_type(exp_type)]
                 # only consider the last entry due to it being carried throughout the rest of the program; might want to change to have all expression values represented
-                if not exp_sigs[-1]:
+                if all(val is None for val in exp_sigs):
                     continue
-                elif exp_sigs[-1] <= 0.01:
+                elif min(exp_sigs) <= sig_threshold:
                     total_sig += 1
         
         return total_sig
@@ -562,6 +582,9 @@ def get_omic_data(in_file,timepoint_name,org,cdb,c,omic_type = ''):
     else:
         df = df[['ID', f"{timepoint_name}_{omic_type}", 'ENTRY_ORIG_ID']]
 
+    if omic_type == 'trans':
+        df.to_csv('deg_mapped.txt',sep = '\t',na_rep='NA')
+
     return df
 
 
@@ -782,7 +805,7 @@ if __name__ == '__main__':
                     overall_pwy[mapid]['name'] = pathway_map.name
 
                 overall_pwy[mapid]['active'][timepoint_name] = len(out_entry)
-                overall_pwy[mapid]['sig'][timepoint_name] = pathway_map.get_significant_count()
+                overall_pwy[mapid]['sig'][timepoint_name] = pathway_map.get_significant_count(argvs.significance)
                 # save expression data of a map to JSON file
                 with open(out_path_json, 'w') as fp:
                     json.dump(out_entry, fp, indent=4, sort_keys=True)
@@ -800,6 +823,7 @@ if __name__ == '__main__':
             settings[str(cnt)]['ec_type'] = sorted(ec_types)
             settings[str(cnt)]['cpd_type'] = sorted(cpd_types)
             settings[str(cnt)]['org_type'] = kegg_maps.org_type
+            settings[str(cnt)]['sig'] = argvs.significance
             cnt += 1
 
         # saving settings.json

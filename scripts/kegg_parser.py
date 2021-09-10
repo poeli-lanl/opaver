@@ -129,7 +129,7 @@ class KeggInfoRecord(DbAccess):
             return d
 
         # parse record to df
-        df = pd.read_fwf(file, widths=[12, 500], comment="///")
+        df = pd.read_fwf(file, widths=[12, 10000], comment="///")   # previous width for second column (i.e., 500) was cutting off some entries in cases where many genes IDs mapped to the same KO ID
         # get record type
         if 'Global' or 'Drug' in df.columns[1]:
             ent_id, *k, ent_type = df.columns[1].split()
