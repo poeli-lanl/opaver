@@ -175,6 +175,7 @@ class KeggInfoRecord(DbAccess):
 
     def to_dict(self, **kwargs):
         return self.df.to_dict('records', **kwargs)
+        
 
     def prepare_values(self, df, col, db_prefix):
         """prepare_values
@@ -289,42 +290,42 @@ if __name__ == "__main__":
     kegg_db_path = 'test/kegg_info.db'
 
 
-    # CPD
-    dir_path = "kegg_raw/kegg_info_cpd"
-    outfile = "KEGG_cpd_info.json.gz"
+    # # CPD
+    # dir_path = "kegg_raw/kegg_info_cpd"
+    # outfile = "KEGG_cpd_info.json.gz"
 
-    cpd_record = KeggInfoRecord(kegg_db_path)
+    # cpd_record = KeggInfoRecord(kegg_db_path)
 
-    for filename in os.listdir(dir_path):
-        if filename.endswith(".txt"):
-            cpd_record.add_record(f"{dir_path}/{filename}")
+    # for filename in os.listdir(dir_path):
+    #     if filename.endswith(".txt"):
+    #         cpd_record.add_record(f"{dir_path}/{filename}")
 
-    logger.info(f"Writting {outfile}")
-    cpd_record.to_json(outfile, compression='gzip')
+    # logger.info(f"Writting {outfile}")
+    # cpd_record.to_json(outfile, compression='gzip')
 
-    logger.info(f"Storing db:dblinks")
-    cpd_record.insert_cpd_dblinks()
+    # logger.info(f"Storing db:dblinks")
+    # cpd_record.insert_cpd_dblinks()
 
-    del cpd_record
+    # del cpd_record
 
 
-    # EC
-    dir_path = "kegg_raw/kegg_info_ec"
-    outfile = "KEGG_ec_info.json.gz"
+    # # EC
+    # dir_path = "kegg_raw/kegg_info_ec"
+    # outfile = "KEGG_ec_info.json.gz"
 
-    ec_record = KeggInfoRecord(kegg_db_path)
+    # ec_record = KeggInfoRecord(kegg_db_path)
 
-    for filename in os.listdir(dir_path):
-        if filename.endswith(".txt"):
-            ec_record.add_record(f"{dir_path}/{filename}")
+    # for filename in os.listdir(dir_path):
+    #     if filename.endswith(".txt"):
+    #         ec_record.add_record(f"{dir_path}/{filename}")
 
-    logger.info(f"Writting {outfile}")
-    ec_record.to_json(outfile, compression='gzip')
+    # logger.info(f"Writting {outfile}")
+    # ec_record.to_json(outfile, compression='gzip')
 
-    logger.info(f"Storing db:ec_genes")
-    ec_record.insert_ec_genes()
+    # logger.info(f"Storing db:ec_genes")
+    # ec_record.insert_ec_genes()
 
-    del ec_record
+    # del ec_record
 
     # KO
     dir_path = "kegg_raw/kegg_info_ko"
@@ -338,6 +339,8 @@ if __name__ == "__main__":
 
     logger.info(f"Writting {outfile}")
     ko_record.to_json(outfile, compression='gzip')
+
+    logger.info(json.dumps(ko_record.to_dict(), indent=4))
 
     logger.info(f"Storing db:ko_genes")
     ko_record.insert_ko_genes()

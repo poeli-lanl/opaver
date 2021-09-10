@@ -13,9 +13,11 @@ let is_global_overview_map = (mapid) => {
 }
 
 let _ctrl_params = () => {
-	id = $('#home-pathway-id').text()
-	t = $('#timepoint-selector > div.active').attr("data-value")
-	hm = $('#conflicts-handler > div.active').attr("data-value")
+	let id = $("#pathway-selector option:selected").val()
+	console.log(id)
+	//id = $('#home-pathway-id').text()
+	let t = $('#timepoint-selector > div.active').attr("data-value")
+	let hm = $('#conflicts-handler > div.active').attr("data-value")
 	return [id, Number(t), hm]
 }
 
@@ -170,7 +172,7 @@ function addController(mapdiv, mapid, proj_dir, tc, color, scaleMin, scaleMax) {
 
 			let selectdom = $('#pathway-selector');
 			$.each(data, function (idx, pwy) {
-				idx = pwy.mapid;
+				idx = String(pwy.mapid);
 				let note = "";
 				// add non-overview map only
 				if (is_global_overview_map(idx) == false) {
@@ -184,11 +186,10 @@ function addController(mapdiv, mapid, proj_dir, tc, color, scaleMin, scaleMax) {
 					selectdom.append(odom);
 				}
 			});
+			$('#pathway-selector').selectpicker('refresh');
 		});
 
 		$.when(loadPwy).done(function () {
-			$('#pathway-selector').selectpicker('refresh');
-
 			$('#pathway-selector').on("change", function () {
 				// when mapid selected, re-draw the kegg map
 				mapid = $('#pathway-selector').val()
@@ -250,7 +251,7 @@ function addController(mapdiv, mapid, proj_dir, tc, color, scaleMin, scaleMax) {
 
 function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 	settings_data = JSON.parse(localStorage.getItem('settings'))
-	mapid = mapid;        //initial map
+	// mapid = mapid;        //initial map
 
 	let ec_types = settings_data[tc].ec_type
 	let cpd_types = settings_data[tc].cpd_type
