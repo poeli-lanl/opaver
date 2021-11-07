@@ -51,18 +51,24 @@ class KeggmapEcBlock:
         if key in cls._member_list:
             cls._member_list[key].ko = ko.lstrip("ko:").split(" ko:")
 
+    @classmethod
+    def add_ec(cls, mapid, x, y, ec):
+        key = f"{mapid}-{x}-{y}"
+        ec_list = ec.lstrip("ec:").split(" ec:")
+        for ec in ec_list:
+            if not key in self.__class__._member_list:
+                self.__class__._member_list[key] = {}
+                if not ec in self.__class__._member_ec:
+                    self.__class__._member_list[key] = self
+                    self.__class__._member_ec.append(ec)
+
+
     def __init__(self, mapid, x, y, ec):
         self.mapid = mapid
         self.x = x
         self.y = y
         self.ec = ec
         self.ko = []
-        key = f"{mapid}-{x}-{y}"
-        # add a unique EC numer
-        if not key in self.__class__._member_list:
-            if not ec in self.__class__._member_ec:
-                self.__class__._member_list[key] = self
-                self.__class__._member_ec.append(ec)
 
     def get_ec_ko(self):
         return {self.ec: self.ko}

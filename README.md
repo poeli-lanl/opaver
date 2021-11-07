@@ -11,25 +11,36 @@ In order to run OPaver correctly, your system requires to have following depende
 
 - Python >= 3.5
 - Pandas >= 0.23
-- xlrd >= 0.9.0 (optional for supporting Excel as input)
+- xlrd == 1.2.0 (optional for supporting Excel as input)
 
 -------------------------------------------------------------------
 ## INSTALLATION
 
-OPaver includes a pre-compiled KEEG file `kegg_info.tar.gz`. Please untar the file before you run OPaver.
+Clone opaver from the repo:
 
 ```bash
 git clone https://gitlab.com/poeli/opaver.git
 cd opaver
+```
+
+Please donwload a pre-compiled tar.gz file `kegg_info.tar.gz` that includes KEGG pathway info.
+
+```bash
+curl -o kegg_info/kegg_info.db.gz https://edge-dl.lanl.gov/opaver/kegg_info.tar.gz
 tar -xzf kegg_info.tar.gz
 ```
 
-If your input is KEGG organism specific gene name, an extended database is required:
+(OPTIONAL) If your input includes KEGG gene names/other chemistry database, an extended database is required:
 
 ```bash
 curl -o kegg_info/kegg_info.db.gz https://edge-dl.lanl.gov/opaver/kegg_info.db.gz
 rm kegg_info/kegg_info.db && gzip -d kegg_info/kegg_info.db.gz
 ```
+
+-------------------------------------------------------------------
+## UPDATE KEGG DATABASE
+
+Required KEGG database and files in `kegg_info/` can be updated using the script `scripts/update_kegg_info.sh`.
 
 -------------------------------------------------------------------
 ## QUICK START

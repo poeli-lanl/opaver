@@ -32,7 +32,12 @@ function analysis_chart(gene_map_url) {
 
     // init the first KEGG path map (display the top one)
     let [id, t, hm] = _ctrl_params()
-    id = res.labels[0]
+    if(mapid){
+      id = mapid
+    }
+    else{
+      id = res.labels[0]
+    }
     $('#pathway-selector').selectpicker('val', id);
     drawMap(mapdiv, id, display_badge, proj_dir, t, hm);
 

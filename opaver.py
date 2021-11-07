@@ -4,8 +4,7 @@ import pandas as pd
 import sqlite3
 import numpy as np
 import sys
-import os
-import io
+import os, errno
 import re
 import json
 import logging
@@ -13,7 +12,6 @@ import warnings
 from collections import OrderedDict
 
 __version__ = "0.6.0"
-
 
 def parse_params(__version__):
     p = ap.ArgumentParser(
@@ -134,8 +132,8 @@ class KeggEntry:
         else:
             self.ent_type = "enzyme"
 
-        # entry of compound
         try:
+            # entry of compound
             if re.search('^C\d{5}', self.id):
                 sql = "SELECT * FROM c_info WHERE ID=?"
                 self.c.execute(sql, (self.id,))
@@ -159,7 +157,7 @@ class KeggEntry:
                 del self
                 return None
 
-            if self.pathway == "":
+            if self.pathway==None or self.pathway == "":
                 logger.warning(f"No pathway maps found for the entry {self.id}.")
                 del self
             else:
@@ -389,6 +387,15 @@ class GeneCollection:
 
         return ordered_maps_dict
 
+def symlink_force(target, link_name):
+    try:
+        os.symlink(target, link_name)
+    except OSError as e:
+        if e.errno == errno.EEXIST:
+            os.remove(link_name)
+            os.symlink(target, link_name)
+        else:
+            raise e
 
 def start_http_server(proj, port):
     """ Start a http_server """
@@ -410,7 +417,7 @@ def start_http_server(proj, port):
     proj_symlink = f"{web_data_dir}/{proj_name}"
     if os.path.exists(proj_symlink):
         os.remove(proj_symlink)
-    os.symlink(proj_path, proj_symlink)
+    symlink_force(proj_path, proj_symlink)
 
     # starting http server
     Handler = http.server.SimpleHTTPRequestHandler

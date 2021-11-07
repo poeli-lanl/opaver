@@ -1,0 +1,4 @@
+pandas
+numpy
+click
+xlrd==1.2.0

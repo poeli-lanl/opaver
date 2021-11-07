@@ -484,14 +484,14 @@
   <script src="js/opaver.js"></script>
 
   <script>
-    let mapdiv   = "keggmap"
-    let data     = GetURLParameter("data") || prompt("Enter a project in 'data/': ")
-    let tc       = GetURLParameter("tc") || 0
-    let mapid    = GetURLParameter("mapid")
-    let color    = GetURLParameter("color")
-    let scaleMin = GetURLParameter("scaleMin") || -2
-    let scaleMax = GetURLParameter("scaleMax") || 2
-    let proj_dir = `data/${data}`
+    var mapdiv   = "keggmap"
+    var data     = GetURLParameter("data") || prompt("Enter a project in 'data/': ")
+    var tc       = GetURLParameter("tc") || 0
+    var mapid    = GetURLParameter("mapid")
+    var color    = GetURLParameter("color")
+    var scaleMin = GetURLParameter("scaleMin") || -2
+    var scaleMax = GetURLParameter("scaleMax") || 2
+    var proj_dir = `data/${data}`
   
     // // loading time course settings from settings.json file
     // let settings_json = proj_dir + '/settings.json';
