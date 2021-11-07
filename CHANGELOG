@@ -1,14 +1,13 @@
+v0.6
+ - Fixed scripts to pull KEGG data and generate sqlite db
+
 v0.5.3
  - Fast, usually finishing a run < 10 secs.
  - Internet connection free. Pathview dependency has been removed.
  - Support both EC/KO/CPD number.
  - bugs fixed and performance improvement
 
-
 v0.5.2
- - Fast, usually finishing a run < 10 secs.
- - Internet connection free. Pathview dependency has been removed.
- - Support both EC/KO/CPD number.
  - One script covers everything — from input to open the GUI in your browser.
  - Provide more interactive options — zoom in/out, setup min/max of scale, previous maps…
  - Ranked KEGG maps chart

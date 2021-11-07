@@ -13,7 +13,6 @@ from collections import OrderedDict
 
 __version__ = "0.6.0"
 
-
 def parse_params(__version__):
     p = ap.ArgumentParser(
         prog=sys.argv[0], description=f"Omics Pathway Viewer (OPaver) v{__version__}")
@@ -133,8 +132,8 @@ class KeggEntry:
         else:
             self.ent_type = "enzyme"
 
-        # entry of compound
         try:
+            # entry of compound
             if re.search('^C\d{5}', self.id):
                 sql = "SELECT * FROM c_info WHERE ID=?"
                 self.c.execute(sql, (self.id,))
@@ -158,7 +157,7 @@ class KeggEntry:
                 del self
                 return None
 
-            if self.pathway == "":
+            if self.pathway==None or self.pathway == "":
                 logger.warning(f"No pathway maps found for the entry {self.id}.")
                 del self
             else:
