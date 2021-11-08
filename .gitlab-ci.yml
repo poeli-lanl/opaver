@@ -5,9 +5,9 @@ Opaver_test:
     - apt-get update && apt-get install -y curl
     - conda install coverage coveralls
     - pip install -r requirements.txt 
-    - curl -O https://gitlab.com/poeli/opaver-demo/raw/master/kegg_info.tar.gz
+    - curl -O https://edge-dl.lanl.gov/opaver/kegg_info.tar.gz
     - tar xzf kegg_info.tar.gz
-    - curl -o kegg_info/kegg_info.db.gz https://gitlab.com/poeli/opaver-demo/raw/master/kegg_info.db.gz
+    - curl -o kegg_info/kegg_info.db.gz https://edge-dl.lanl.gov/opaver/kegg_info.db.gz
     - rm kegg_info/kegg_info.db && gzip -d kegg_info/kegg_info.db.gz
     - mkdir test_output
   script:
