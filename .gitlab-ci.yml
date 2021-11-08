@@ -3,8 +3,9 @@ Opaver_test:
   image: continuumio/miniconda3
   before_script:
     - apt-get update && apt-get install -y curl
-    - conda install pandas xlrd coverage coveralls
-    - curl -o kegg_info/kegg_info.db.gz https://gitlab.com/poeli/opaver-demo/raw/master/kegg_info.tar.gz
+    - conda install coverage coveralls
+    - pip install -r requirements.txt 
+    - curl -O https://gitlab.com/poeli/opaver-demo/raw/master/kegg_info.tar.gz
     - tar xzf kegg_info.tar.gz
     - curl -o kegg_info/kegg_info.db.gz https://gitlab.com/poeli/opaver-demo/raw/master/kegg_info.db.gz
     - rm kegg_info/kegg_info.db && gzip -d kegg_info/kegg_info.db.gz
