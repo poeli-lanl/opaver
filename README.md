@@ -26,11 +26,11 @@ cd opaver
 Please donwload a pre-compiled tar.gz file `kegg_info.tar.gz` that includes KEGG pathway info.
 
 ```bash
-curl -o kegg_info/kegg_info.db.gz https://edge-dl.lanl.gov/opaver/kegg_info.tar.gz
+curl -O https://edge-dl.lanl.gov/opaver/kegg_info.tar.gz
 tar -xzf kegg_info.tar.gz
 ```
 
-(OPTIONAL) If your input includes KEGG gene names/other chemistry database, an extended database is required:
+(OPTIONAL) If your input includes KEGG gene names/other chemistry database, an extensive KEGG db is required:
 
 ```bash
 curl -o kegg_info/kegg_info.db.gz https://edge-dl.lanl.gov/opaver/kegg_info.db.gz
