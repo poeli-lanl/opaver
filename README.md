@@ -9,8 +9,10 @@ OPaver is a web-based tool to integrate multiple types (e.g. transcriptomics and
 
 In order to run OPaver correctly, your system requires to have following dependencies installed correctly.
 
-- Python >= 3.5
+- Python >= 3.6
 - Pandas >= 0.23
+- click
+- openpyxl
 - xlrd == 1.2.0 (optional for supporting Excel as input)
 
 -------------------------------------------------------------------
@@ -21,6 +23,12 @@ Clone opaver from the repo:
 ```bash
 git clone https://gitlab.com/poeli/opaver.git
 cd opaver
+```
+
+Install requirements using pip:
+
+```bash
+pip install -r requirements.txt
 ```
 
 Please donwload a pre-compiled tar.gz file `kegg_info.tar.gz` that includes KEGG pathway info.
