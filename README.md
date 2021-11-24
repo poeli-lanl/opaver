@@ -86,9 +86,9 @@ You can specify the corresponding names of the time series using `--timepoint` o
 OPaver supports excel spreadsheet ending for both .xls and .xlsx formats. The structure above is also required for using Excel spreadsheet as input. Each `tab` represent a time course, and the name of the tab is used as the name of the time series. Examples are provided in the directory `test/test_dataset/`.
 
 -------------------------------------------------------------------
-## API
+## CHANGE SETTINGS
 
-The default display settings can be passed to OPaver's web-server using HTTP GET method as `[parameter]=[value]`.
+The display settings can be changed by passing parameters to OPaver's web-server using HTTP GET method as `[parameter]=[value]`.
 
 | Parameter | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -98,6 +98,22 @@ The default display settings can be passed to OPaver's web-server using HTTP GET
 | color     | The color scheme uses to highlight DGE values. OPaver supports any diverging color schemes in d3-scale-chromatic (e.g. `RdYlGn`); add `-r` to the end of the scheme name to reverse the color scale (e.g. `RdYlGn-r`). Examples are: <br/><img src="public/images/RdYlGn.png" width="100" height="20" alt="RdYlGn"/> RdYlGn<br/><img src="public/images/RdYlGn-inverse.png" width="100" height="20" alt="GnYlRd"/> RdYlGn-r <br/><img src="public/images/RdYlBu.png" width="100" height="20" alt="RdYlBu"/> RdYlBu <br/><img src="public/images/RdYlBu-inverse.png" width="100" height="20" alt="BuYlRd"/> RdYlBu-r <br/> The default color scheme is `RdYlGn-r`. For more color schemes, please refer to [d3/d3-scale-chromatic](https://github.com/d3/d3-scale-chromatic). |
 | scaleMin  | The DGE smaller than the certain value will be represented using the leftmost color on the scale-bar. The default is `-2`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | scaleMax  | The DGE greater than the certain value will be represented using the rightmost color on the scale-bar. The default is `2`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+
+-------------------------------------------------------------------
+## CHANGE DEFAULT SETTINGS
+
+The default settings can be changed by modifying the file `public/data/settings.json`.
+
+```json
+{
+    "mapdiv": "keggmap",
+    "tc": 0,
+    "mapid": "",
+    "color": "RdYlGn-r",
+    "scaleMin": -2,
+    "scaleMax": 2
+}
+```
 
 -------------------------------------------------------------------
 ## MORE EXAMPLES
