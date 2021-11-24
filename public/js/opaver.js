@@ -14,7 +14,6 @@ let is_global_overview_map = (mapid) => {
 
 let _ctrl_params = () => {
 	let id = $("#pathway-selector option:selected").val()
-	console.log(id)
 	//id = $('#home-pathway-id').text()
 	let t = $('#timepoint-selector > div.active').attr("data-value")
 	let hm = $('#conflicts-handler > div.active').attr("data-value")
@@ -282,6 +281,40 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 	// sync selectpicker to the same map
 	$('#pathway-selector').selectpicker('val', mapid);
 
+	// update type/method indicators
+	if( ec_types.length > 0 ){
+		$('#entry-ec-type-identifier').parent().show()
+		$(`#entry-ec-type-identifier > button`).remove()
+
+		//console.log('type/method indicators:', ec_types)
+
+		$(ec_types).each(function(idx, val){
+			let holder = $('#entry-ec-type-identifier')
+			let type_tag = $(`<button type="button" class="btn btn-sm btn-primary" disabled>`)
+			type_tag.html(val)
+			type_tag.appendTo(holder)
+		})
+	}
+	else {
+		$('#entry-ec-type-identifier').parent().hide()
+	}
+
+	if( cpd_types.length > 0 ){
+		$('#entry-cpd-type-identifier').parent().show()
+		$(`#entry-cpd-type-identifier > button`).remove()
+
+		$(cpd_types).each(function(idx, val){
+			let holder = $('#entry-cpd-type-identifier')
+			let type_tag = $(`<button type="button" class="btn btn-sm btn-primary" disabled>`)
+			type_tag.html(val)
+			type_tag.appendTo(holder)
+		})	
+	}
+	else {
+		$('#entry-cpd-type-identifier').parent().hide()
+	}
+
+
 	// when map changes
 	if (mapImg.attr("alt") != mapid) {
 		$(`#${mapdiv} a`).remove()
@@ -316,38 +349,6 @@ function drawMap(mapdiv, mapid, display_badge, proj_dir, tc, conflict_handler) {
 				$('#map-image').remove()
 			}
 		});
-
-		// update type/method indicators
-		if( ec_types.length > 0 ){
-			$('#entry-ec-type-identifier').parent().show()
-			$(`#entry-ec-type-identifier > button`).remove()
-
-			$(ec_types).each(function(idx, val){
-				let holder = $('#entry-ec-type-identifier')
-				let type_tag = $(`<button type="button" class="btn btn-sm btn-primary" disabled>`)
-				type_tag.html(val)
-				type_tag.appendTo(holder)
-			})
-		}
-		else {
-			$('#entry-ec-type-identifier').parent().hide()
-		}
-
-		if( cpd_types.length > 0 ){
-			$('#entry-cpd-type-identifier').parent().show()
-			$(`#entry-cpd-type-identifier > button`).remove()
-
-			$(cpd_types).each(function(idx, val){
-				let holder = $('#entry-cpd-type-identifier')
-				let type_tag = $(`<button type="button" class="btn btn-sm btn-primary" disabled>`)
-				type_tag.html(val)
-				type_tag.appendTo(holder)
-			})	
-		}
-		else {
-			$('#entry-cpd-type-identifier').parent().hide()
-		}
-
 
 		// update pie chart
 		anno_pie_chart(gene_map_analysis_data[mapid]['ec_stats']);

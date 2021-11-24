@@ -11,7 +11,7 @@ import logging
 import warnings
 from collections import OrderedDict
 
-__version__ = "0.6.0"
+__version__ = "0.6.1"
 
 def parse_params(__version__):
     p = ap.ArgumentParser(
@@ -580,12 +580,12 @@ if __name__ == '__main__':
         entry_datatable = {"data": []}
         gene_collection = GeneCollection()
         cnt = 0
-        ec_types = []
-        cpd_types = []
 
         # load expression data of timepoint
         for timepoint_name in exp_dfs:
             logger.info(f"Processing timepoint {cnt}: {timepoint_name}...")
+            ec_types = []
+            cpd_types = []
 
             # clean up classes: Expression, KeggEntry
             Expression.empty_instances()
