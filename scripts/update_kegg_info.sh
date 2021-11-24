@@ -30,7 +30,7 @@ Available options are:
 #### MAIN
 WGETOPT="--waitretry=1 -t 3"
 KEGGINFODIR="./kegg_info"
-SKIP="--nc"
+SKIP="-nc"
 
 while [ "$1" != "" ]; do
     case $1 in
