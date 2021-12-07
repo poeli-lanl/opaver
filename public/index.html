@@ -484,43 +484,63 @@
   <script src="js/opaver.js"></script>
 
   <script>
+    // default settings
     var mapdiv   = "keggmap"
     var data     = GetURLParameter("data") || prompt("Enter a project in 'data/': ")
-    var tc       = GetURLParameter("tc") || 0
+    var tc       = GetURLParameter("tc")
     var mapid    = GetURLParameter("mapid")
     var color    = GetURLParameter("color")
-    var scaleMin = GetURLParameter("scaleMin") || -2
-    var scaleMax = GetURLParameter("scaleMax") || 2
+    var scaleMin = GetURLParameter("scaleMin")
+    var scaleMax = GetURLParameter("scaleMax")
     var proj_dir = `data/${data}`
+    var settings_url = `data/settings.json`
   
+    // init page
+    async function init_page(url){
+      try {
+        const settings = await $.getJSON(url)
+
+        mapdiv   = mapdiv   || settings['mapdiv']
+        tc       = tc       || settings['tc']
+        mapid    = mapid    || settings['mapid']
+        color    = color    || settings['color']
+        scaleMin = scaleMin || settings['scaleMin']
+        scaleMax = scaleMax || settings['scaleMax']
+
+        // init controllers
+        await addController(mapdiv, mapid, proj_dir, tc, color, scaleMin, scaleMax);
+        // init datatables
+        $('#exp-datatable').DataTable( {
+          "ajax": `data/${data}/exp_datatable.json`,
+          "columns": [
+              { "data": "time" },
+              { "data": "gene" },
+              { "data": "type" },
+              { "data": "difference" },
+              { "data": "id" },
+              { "data": "name" },
+              { "data": "map" }
+          ]
+        });
+        // init barchart
+        let gene_map_url = `data/${data}/exp_gene_analysis.json`;
+        await analysis_chart(gene_map_url)
+
+        // Display error message for datatable
+        $.fn.dataTable.ext.errMode = function ( settings, helpPage, message ) { 
+          alertError(message)
+        };
+
+      } catch (error) {
+        console.log(error)
+      }
+    }
+
     // // loading time course settings from settings.json file
     // let settings_json = proj_dir + '/settings.json';
     // let loadSettings = $.getJSON(settings_json)
     $(document).ready(function() {
-      // init controllers
-      addController(mapdiv, mapid, `data/${data}`, tc, color, scaleMin, scaleMax);
-      // init datatables
-      $('#exp-datatable').DataTable( {
-        "ajax": `data/${data}/exp_datatable.json`,
-        "columns": [
-            { "data": "time" },
-            { "data": "gene" },
-            { "data": "type" },
-            { "data": "difference" },
-            { "data": "id" },
-            { "data": "name" },
-            { "data": "map" }
-        ]
-      });
-      // init barchart
-      let gene_map_url = `data/${data}/exp_gene_analysis.json`;
-      analysis_chart(gene_map_url)
-
-      // Display error message for datatable
-      $.fn.dataTable.ext.errMode = function ( settings, helpPage, message ) { 
-        alertError(message)
-      };
-
+      init_page(settings_url)
     });
   </script>
 
