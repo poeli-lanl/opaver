@@ -559,10 +559,10 @@ def get_omic_data(in_file,timepoint_name,org,cdb,c,omic_type = ''):
     fc_col = None
     sig_col = None
     for col in df.columns[1:]:
-        if any(x in col for x in ['Fold', 'FC', 'Change']):
+        if any(x in col.lower() for x in ['fold', 'fc', 'change']):
             fc_col = col
             continue
-        elif any(x in col for x in ['fdr', 'FDR', 'Pvalue', 'pvalue']):
+        elif any(x in col.lower() for x in ['fdr', 'pvalue']):
             sig_col = col
             continue
         else:
@@ -627,43 +627,37 @@ if __name__ == '__main__':
         timepoints = defaultdict(list)
 
         # load the omics datasets
-        if argvs.transcriptomic[0].endswith('xls') or argvs.transcriptomic[0].endswith('xlsx'):
-            logger.info(f"Excel file input detected.")
-            # added 'engine='openpyxl'' due to xlrd no longer supporting .xlsx filetype
-            exp_dfs = pd.read_excel(argvs.transcriptomic[0], sheet_name=None, engine='openpyxl')
-        else:
-            logger.info(f"Plain text input detected.")
-            cnt = 0
-            # iterate over each set of omics data corresponding to a given timepoint
-            for trans,prot,metab in zip_longest(argvs.transcriptomic,argvs.proteomic,argvs.metabolomic):
-                # get timepoint names defined at command line; else use defaults
-                if argvs.timepoint:
-                    timepoint_name = argvs.timepoint[cnt]
-                else:
-                    logger.info(f"No timepoint names specified. Time0, Time1, etc. will be used as default.")
-                    timepoint_name = f"Time{cnt}"
-                logger.info(f"timepoint name: {timepoint_name}...")
-                # check for the different omic data types
-                if trans:
-                    logger.info("Transcriptomic data detected. Checking IDs...")
-                    # store timepoint specific omic type for later reference
-                    timepoints[timepoint_name].append(f"{timepoint_name}_trans")
-                    # store omic data type for later reference
-                    omics_dict[f'{timepoint_name}_trans'] = get_omic_data(trans,timepoint_name,org,cdb,c,omic_type = 'trans').to_dict()
-                if prot:
-                    logger.info("Proteomic data detected. Checking IDs...")
-                    # store timepoint specific omic type for later reference
-                    timepoints[timepoint_name].append(f"{timepoint_name}_prot")
-                    # store omic data type for later reference
-                    omics_dict[f'{timepoint_name}_prot'] = get_omic_data(prot,timepoint_name,org,cdb,c,omic_type = 'prot').to_dict()
-                if metab:
-                    logger.info("Metabolomic data detected. Checking IDs...")
-                    # store timepoint specific omic type for later reference
-                    timepoints[timepoint_name].append(f"{timepoint_name}_metab")
-                    # store omic data type for later reference
-                    omics_dict[f'{timepoint_name}_metab'] = get_omic_data(metab,timepoint_name,org,cdb,c,omic_type = 'metab').to_dict()
-            
-                cnt += 1
+        cnt = 0
+        # iterate over each set of omics data corresponding to a given timepoint
+        for trans,prot,metab in zip_longest(argvs.transcriptomic,argvs.proteomic,argvs.metabolomic):
+            # get timepoint names defined at command line; else use defaults
+            if argvs.timepoint:
+                timepoint_name = argvs.timepoint[cnt]
+            else:
+                logger.info(f"No timepoint names specified. Time0, Time1, etc. will be used as default.")
+                timepoint_name = f"Time{cnt}"
+            logger.info(f"timepoint name: {timepoint_name}...")
+            # check for the different omic data types
+            if trans:
+                logger.info("Transcriptomic data detected. Checking IDs...")
+                # store timepoint specific omic type for later reference
+                timepoints[timepoint_name].append(f"{timepoint_name}_trans")
+                # store omic data type for later reference
+                omics_dict[f'{timepoint_name}_trans'] = get_omic_data(trans,timepoint_name,org,cdb,c,omic_type = 'trans').to_dict()
+            if prot:
+                logger.info("Proteomic data detected. Checking IDs...")
+                # store timepoint specific omic type for later reference
+                timepoints[timepoint_name].append(f"{timepoint_name}_prot")
+                # store omic data type for later reference
+                omics_dict[f'{timepoint_name}_prot'] = get_omic_data(prot,timepoint_name,org,cdb,c,omic_type = 'prot').to_dict()
+            if metab:
+                logger.info("Metabolomic data detected. Checking IDs...")
+                # store timepoint specific omic type for later reference
+                timepoints[timepoint_name].append(f"{timepoint_name}_metab")
+                # store omic data type for later reference
+                omics_dict[f'{timepoint_name}_metab'] = get_omic_data(metab,timepoint_name,org,cdb,c,omic_type = 'metab').to_dict()
+        
+            cnt += 1
 
         logger.info(f"Total {len(timepoints)} input timepoint found.")
 
